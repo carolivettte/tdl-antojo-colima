@@ -1,5 +1,5 @@
 {
-  "calculado_utc": "2026-11-28T22:29:38+00:00",
+  "calculado_utc": "2026-11-29T16:30:01+00:00",
   "resultados": [
     {
       "caracteristica": "Exactitud",
@@ -35,7 +35,7 @@
       "valor": 100.0,
       "umbral": ">= 100",
       "cumple": true,
-      "evidencia": "Archivos de bronce de fuentes oficiales (SNIIM-SE, INEGI): 46 de 46 referencias."
+      "evidencia": "Archivos de bronce de fuentes oficiales (SNIIM-SE, INEGI): 49 de 49 referencias."
     },
     {
       "caracteristica": "Actualidad",
@@ -44,7 +44,7 @@
       "valor": 100.0,
       "umbral": ">= 100",
       "cumple": true,
-      "evidencia": "Antigüedad de la última ingesta por fuente: denue: 19.6 días (máx. 365); denue_afluencia: 8.3 días (máx. 365); marco_geo: 8.3 días (máx. 365); sniim: 0.0 días (máx. 7)"
+      "evidencia": "Antigüedad de la última ingesta por fuente: denue: 20.3 días (máx. 365); denue_afluencia: 9.1 días (máx. 365); marco_geo: 9.1 días (máx. 365); sniim: 0.8 días (máx. 7)"
     },
     {
       "caracteristica": "Accesibilidad",
@@ -53,7 +53,7 @@
       "valor": 100.0,
       "umbral": ">= 100",
       "cumple": true,
-      "evidencia": "12 de 12 archivos de oro en UTF-8, formatos abiertos, públicos en el repositorio y en el tablero."
+      "evidencia": "13 de 13 archivos de oro en UTF-8, formatos abiertos, públicos en el repositorio y en el tablero."
     },
     {
       "caracteristica": "Conformidad",
@@ -77,10 +77,10 @@
       "caracteristica": "Eficiencia",
       "categoria": "Inherente y del sistema",
       "metrica": "Tamaño de la capa oro (MB)",
-      "valor": 0.97,
+      "valor": 1.07,
       "umbral": "<= 25",
       "cumple": true,
-      "evidencia": "0.97 MB para 4,550 filas (213 bytes por fila)."
+      "evidencia": "1.07 MB para 4,772 filas (224 bytes por fila)."
     },
     {
       "caracteristica": "Precisión",
@@ -98,7 +98,7 @@
       "valor": 100.0,
       "umbral": ">= 100",
       "cumple": true,
-      "evidencia": "4,504 de 4,504 filas de oro apuntan a bronce (directo o vía derivado_de); 10 de 10 archivos de bronce con SHA-256 íntegro."
+      "evidencia": "4,723 de 4,723 filas de oro apuntan a bronce (directo o vía derivado_de); 10 de 10 archivos de bronce con SHA-256 íntegro."
     },
     {
       "caracteristica": "Comprensibilidad",
@@ -107,16 +107,16 @@
       "valor": 100.0,
       "umbral": ">= 100",
       "cumple": true,
-      "evidencia": "115 de 115 columnas de oro con descripción en el diccionario."
+      "evidencia": "136 de 136 columnas de oro con descripción en el diccionario."
     },
     {
       "caracteristica": "Disponibilidad",
       "categoria": "Dependiente del sistema",
       "metrica": "Disponibilidad A de la captura (%)",
-      "valor": 98.88,
+      "valor": 98.92,
       "umbral": ">= 95",
       "cumple": true,
-      "evidencia": "A = MTBF / (MTBF + MTTR) de la captura diaria (scripts/fiabilidad.py), calculada el 2026-11-28."
+      "evidencia": "A = MTBF / (MTBF + MTTR) de la captura diaria (scripts/fiabilidad.py), calculada el 2026-11-29."
     },
     {
       "caracteristica": "Portabilidad",
@@ -125,7 +125,7 @@
       "valor": 100.0,
       "umbral": ">= 100",
       "cumple": true,
-      "evidencia": "12 de 12 archivos de oro en CSV o GeoJSON (RFC 7946, WGS84); sin formatos propietarios."
+      "evidencia": "14 de 14 archivos de oro en CSV o GeoJSON (RFC 7946, WGS84); sin formatos propietarios."
     },
     {
       "caracteristica": "Recuperabilidad",
