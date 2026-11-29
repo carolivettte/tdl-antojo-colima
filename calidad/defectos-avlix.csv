@@ -21,3 +21,7 @@ numero,fecha,tipo,fase_introducido,fase_eliminado,minutos_correccion,defecto_ori
 38,2026-11-20,sintaxis,codificacion,revision,3,,ruff encontro 28 hallazgos de estilo en el cuaderno del experimento (imports y varias instrucciones por linea); se corrigieron
 39,2026-11-20,requisitos,planeacion,revision,10,,La plantilla de auditoria suponia auditar la version e2 y la eficiencia de ISO 25010 medía el pipeline; el PDF pide auditar el estado de E1 con 25010 y 25012 y usar el experimento como evidencia de eficiencia; se corrigieron ambas
 40,2026-11-20,funcion,codificacion,pruebas,3,,scripts/iso25010.py fallaba con ModuleNotFoundError porque mide el tablero con streamlit y streamlit solo esta en tablero/requirements.txt; se documento el requisito y el script ahora dice que instalar
+49,2026-11-26,documentacion,codificacion,revision,6,,En el biplot las etiquetas de pct_micro y log_negocios se encimaban; se agregaron desplazamientos por variable
+50,2026-11-26,documentacion,codificacion,revision,5,,Los nombres de los centroides de los cinco grupos se encimaban en la grafica del plano PCA; se paso a una grafica aparte con zoom
+51,2026-11-26,documentacion,codificacion,revision,3,,El texto del cuaderno decia p = 0.0002 en la MANOVA por permutacion y el resultado real era 0.0004; se corrigio el texto
+52,2026-11-27,sintaxis,codificacion,revision,2,,ruff marco una linea de 132 caracteres en scripts/observabilidad.py; se partio

@@ -19,3 +19,10 @@ fecha,inicio,fin,interrupcion_min,fase,actividad
 2026-11-20,21:45,21:54,0,pruebas,Sesion 3 del experimento: 2^3 y bifactorial bloque 3
 2026-11-20,22:36,22:39,0,pruebas,Corrida de confirmacion (5 y 5 corridas intercaladas)
 2026-11-20,22:40,23:00,0,revision,Analisis del experimento; cambio del parser del extractor a lxml; medicion ISO 25010; tabla normativa; plantilla de auditoria; defectos 30 a 39
+2026-11-24,17:10,17:50,5,planeacion,Plan de E3 con la rubrica del PDF; eleccion de la unidad de analisis (celdas de 1 km por grupo de municipio) y de las 7 variables
+2026-11-25,20:10,21:40,10,codificacion,pipeline/multivariado.py: matriz por celda; Mardia y Henze-Zirkler; Mahalanobis; PCA; Box M; Pillai y MANOVA por permutacion
+2026-11-25,21:40,22:20,0,pruebas,Pruebas del modulo multivariado (8) contra resultados conocidos de scipy y statsmodels
+2026-11-26,20:00,21:35,10,codificacion,Cuaderno laboratorio/E3_multivariado.ipynb: normalidad; Q-Q de Mahalanobis; PCA con biplot; MANOVA con Wilks y Pillai; ANOVAs con Bonferroni
+2026-11-26,21:35,22:30,5,codificacion,Pestana Perfiles del tablero: plano PCA por cuadrantes; centroides; mapa; recomendaciones y tabla cruzada
+2026-11-27,12:30,13:20,5,codificacion,scripts/retrospectiva_psp.py; scripts/observabilidad.py con los 5 pilares; paso en captura.yml; defectos 49 a 52
+2026-11-27,13:20,14:05,0,revision,Revision del cuaderno y del tablero (etiquetas encimadas y texto del p-valor); retrospectiva PSP y tendencia
