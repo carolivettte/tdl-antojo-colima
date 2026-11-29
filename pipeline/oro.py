@@ -24,7 +24,7 @@ import pandas as pd
 
 from extractores.config import DATA, RAIZ
 from pipeline.catalogos import MUNICIPIOS, PRODUCTOS_SNIIM
-from pipeline.linaje import separar_origenes, unir_origenes
+from pipeline.linaje import origenes_por_grupo, separar_origenes, unir_origenes
 
 ORO = DATA / "oro"
 DICCIONARIO = RAIZ / "docs" / "E1" / "diccionario_oro.md"
@@ -44,15 +44,10 @@ def linaje_por(df: pd.DataFrame, claves) -> pd.DataFrame:
     """archivos_bronce + rango de fechas de ingesta por grupo, a partir de las columnas de plata."""
     captura = pd.to_datetime(df["capturado_utc"], utc=True, errors="coerce")
     tmp = df.assign(_captura=captura)
-    salida = (
-        tmp.groupby(claves)
-        .agg(
-            archivos_bronce=("archivo_origen", unir_origenes),
-            ingesta_min=("_captura", "min"),
-            ingesta_max=("_captura", "max"),
-        )
-        .reset_index()
-    )
+    # Optimización E3: mínimo y máximo con las funciones nativas de pandas y los orígenes en una sola pasada.
+    salida = tmp.groupby(claves).agg(ingesta_min=("_captura", "min"), ingesta_max=("_captura", "max"))
+    salida.insert(0, "archivos_bronce", origenes_por_grupo(tmp, claves).reindex(salida.index))
+    salida = salida.reset_index()
     for c in ("ingesta_min", "ingesta_max"):
         salida[c] = salida[c].dt.strftime("%Y-%m-%dT%H:%M:%SZ")
     return salida
@@ -100,10 +95,7 @@ def precios_mensuales(plata: pd.DataFrame) -> pd.DataFrame:
         for c, como in (("archivos_bronce", None), ("ingesta_min", "min"), ("ingesta_max", "max")) if con_linaje else ():
             antes, despues = g[c].ffill(), g[c].bfill()
             if como is None:
-                g[c] = [
-                    unir_origenes(pd.Series(separar_origenes(a) + separar_origenes(b)))
-                    for a, b in zip(antes, despues, strict=True)
-                ]
+                g[c] = [unir_origenes(separar_origenes(a) + separar_origenes(b)) for a, b in zip(antes, despues, strict=True)]
             else:
                 g[c] = pd.concat([antes, despues], axis=1).agg(como, axis=1)
         partes.append(g.reset_index())
@@ -147,7 +139,7 @@ def indice_costo_taco(mensual: pd.DataFrame, anio_base: int = ANIO_BASE) -> pd.D
     salida["insumos_imputados"] = salida["mes"].map(imputados).astype(object).fillna("")
     if "archivos_bronce" in mensual.columns:
         lin = mensual.groupby("mes").agg(
-            archivos_bronce=("archivos_bronce", lambda s: unir_origenes(pd.Series([a for v in s for a in separar_origenes(v)]))),
+            archivos_bronce=("archivos_bronce", lambda s: unir_origenes(a for v in s for a in separar_origenes(v))),
             ingesta_min=("ingesta_min", "min"),
             ingesta_max=("ingesta_max", "max"),
         )

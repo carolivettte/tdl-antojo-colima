@@ -49,18 +49,32 @@ def cargar(ruta=BITACORA) -> pd.DataFrame:
     return df
 
 
-def dias_esperados(ahora: pd.Timestamp) -> list[pd.Timestamp]:
+DIAS_SELLO = 14  # el Sello TDL pide disponibilidad ≥ 95 % en los últimos 14 días
+
+
+def dias_esperados(ahora: pd.Timestamp, inicio: pd.Timestamp = INICIO_OPERACION) -> list[pd.Timestamp]:
     """Días cuya ventana programada ya cerró (el día de hoy cuenta solo después de las 18:00 UTC)."""
     ultimo = ahora.normalize() if ahora.time() >= VENTANA[1] else ahora.normalize() - timedelta(days=1)
-    return list(pd.date_range(INICIO_OPERACION, ultimo, freq="D"))
+    return list(pd.date_range(inicio, ultimo, freq="D"))
 
 
-def evaluar(df: pd.DataFrame, ahora: pd.Timestamp, fuente: str = "sniim") -> dict:
+def ultimos_dias(df: pd.DataFrame, ahora: pd.Timestamp, n: int = DIAS_SELLO) -> dict:
+    """Las mismas métricas restringidas a los últimos n días esperados (criterio del Sello TDL)."""
+    ultimo = dias_esperados(ahora)[-1]
+    inicio = max(INICIO_OPERACION, ultimo - timedelta(days=n - 1))
+    r = evaluar(df, ahora, inicio=inicio)
+    return {
+        k: r[k]
+        for k in ("periodo", "dias_esperados", "dias_exitosos", "tasa_exito", "fallas", "mtbf_h", "mttr_h", "disponibilidad")
+    }
+
+
+def evaluar(df: pd.DataFrame, ahora: pd.Timestamp, fuente: str = "sniim", inicio: pd.Timestamp = INICIO_OPERACION) -> dict:
     sniim = df[df["fuente"] == fuente]
     exitos = sniim[sniim["estado"].isin(["ok", "vacio"])]
     programadas = sniim[sniim["tipo"] == "programada"]
     dias, fallas = [], []
-    for dia in dias_esperados(ahora):
+    for dia in dias_esperados(ahora, inicio):
         esperado = datetime.combine(dia.date(), HORA_ESPERADA, tzinfo=timezone.utc)
         del_dia = programadas[programadas["inicio_utc"].dt.normalize() == dia]
         ok = del_dia["estado"].isin(["ok", "vacio"]).any()
@@ -79,7 +93,7 @@ def evaluar(df: pd.DataFrame, ahora: pd.Timestamp, fuente: str = "sniim") -> dic
                     "horas_reparacion": round((fin - pd.Timestamp(esperado)).total_seconds() / 3600, 2),
                 }
             )
-    periodo_h = (ahora - INICIO_OPERACION).total_seconds() / 3600
+    periodo_h = (ahora - inicio).total_seconds() / 3600
     caido_h = sum(f["horas_reparacion"] for f in fallas)
     n = len(fallas)
     mtbf = (periodo_h - caido_h) / n if n else None
@@ -95,7 +109,7 @@ def evaluar(df: pd.DataFrame, ahora: pd.Timestamp, fuente: str = "sniim") -> dic
         "calculado_utc": ahora.isoformat(timespec="seconds"),
         "fuente": fuente,
         "periodo": {
-            "desde": INICIO_OPERACION.date().isoformat(),
+            "desde": inicio.date().isoformat(),
             "hasta": ahora.isoformat(timespec="minutes"),
             "horas": round(periodo_h, 1),
         },
@@ -155,6 +169,13 @@ def escribir_reporte(r: dict) -> None:
         f"| **MTTR** | **{r['mttr_h']} h** | tiempo de reparación total / fallas |",
         f"| **Disponibilidad A** | **{pct(r['disponibilidad'])}** | MTBF / (MTBF + MTTR) |",
         "",
+        f"## Últimos {DIAS_SELLO} días (criterio del Sello TDL: disponibilidad ≥ 95 %)",
+        "",
+        f"Del {r['ultimos_14_dias']['periodo']['desde']} al {r['ultimos_14_dias']['periodo']['hasta'][:10]}: "
+        f"{r['ultimos_14_dias']['dias_exitosos']} de {r['ultimos_14_dias']['dias_esperados']} días exitosos "
+        f"(**{pct(r['ultimos_14_dias']['tasa_exito'])}**), {len(r['ultimos_14_dias']['fallas'])} fallas, "
+        f"**disponibilidad A = {pct(r['ultimos_14_dias']['disponibilidad'])}**.",
+        "",
         "## Fallas",
         "",
         "| Día | Tipo | Hora esperada (UTC) | Restablecida (UTC) | Horas de reparación |",
@@ -187,7 +208,9 @@ def escribir_reporte(r: dict) -> None:
 
 
 def main() -> None:
-    r = evaluar(cargar(), pd.Timestamp.now(tz="UTC"))
+    df, ahora = cargar(), pd.Timestamp.now(tz="UTC")
+    r = evaluar(df, ahora)
+    r["ultimos_14_dias"] = ultimos_dias(df, ahora)
     JSON.write_text(json.dumps(r, ensure_ascii=False, indent=2), encoding="utf-8")
     escribir_reporte(r)
     print(f"Tasa de éxito {r['tasa_exito']}, MTBF {r['mtbf_h']} h, MTTR {r['mttr_h']} h, A {r['disponibilidad']}")

@@ -13,3 +13,6 @@ respaldos/
 # Banco del experimento E2: se regenera con python -m laboratorio.banco_sniim generar
 laboratorio/banco/paginas/
 laboratorio/banco/esperado.json
+
+# Paquetes del dataset (se suben como Release, no al repositorio)
+dist/

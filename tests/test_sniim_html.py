@@ -4,6 +4,7 @@ Las páginas están en tests/fixtures/ (fragmentos reales guardados el 2026-11-1
 al inicio de cada archivo). Todas las pruebas de este módulo bloquean la red: si algún código
 intentara conectarse a internet, la prueba fallaría.
 """
+
 import socket
 from datetime import date
 from pathlib import Path
@@ -72,9 +73,14 @@ def test_catalogo_real_elige_exactamente_los_8_insumos_sin_confundir_parecidos()
     assert nombres == set(PRODUCTOS_SNIIM)
     assert len(elegidos) == 8
     # Productos parecidos de la página real que NO deben entrar.
-    for parecido in ["Papaya Maradol - Primera", "Cebolla Bola grande - Primera",
-                     "Aguacate Hass adelantado - Primera", "Aguacate Hass - Calidad extra",
-                     "Limón c/semilla # 4 - Primera", "Tomate Bola - Primera"]:
+    for parecido in [
+        "Papaya Maradol - Primera",
+        "Cebolla Bola grande - Primera",
+        "Aguacate Hass adelantado - Primera",
+        "Aguacate Hass - Calidad extra",
+        "Limón c/semilla # 4 - Primera",
+        "Tomate Bola - Primera",
+    ]:
         assert parecido not in nombres
 
 

@@ -33,9 +33,24 @@ COLUMNAS_LINAJE = [
 ]
 
 
-def unir_origenes(serie: pd.Series) -> str:
-    """Lista ordenada y sin repetidos de archivos de bronce, separada por ';'."""
-    return SEPARADOR.join(sorted({str(v) for v in serie.dropna() if str(v)}))
+def _valido(v) -> bool:
+    return isinstance(v, str) and v != "" and v != "nan"
+
+
+def unir_origenes(valores) -> str:
+    """Lista ordenada y sin repetidos de archivos de bronce, separada por ';'.
+
+    Acepta una Series o cualquier iterable. Optimización E3: recorre los valores directamente en lugar de
+    crear una Series y llamar a dropna() en cada grupo (era el 10 % del tiempo del pipeline).
+    """
+    return SEPARADOR.join(sorted({v for v in valores if _valido(v)}))
+
+
+def origenes_por_grupo(df: pd.DataFrame, claves, columna: str = "archivo_origen") -> pd.Series:
+    """unir_origenes por grupo, vectorizado: quita duplicados y ordena una sola vez para toda la tabla."""
+    claves = [claves] if isinstance(claves, str) else list(claves)
+    pares = df.loc[df[columna].map(_valido), [*claves, columna]].drop_duplicates().sort_values([*claves, columna])
+    return pares.groupby(claves, sort=True)[columna].agg(SEPARADOR.join)
 
 
 def separar_origenes(valor: str) -> list[str]:
@@ -108,7 +123,7 @@ def resolver_derivadas(tablas: dict[str, pd.DataFrame]) -> dict[str, pd.DataFram
         madre = tablas.get(str(df["derivado_de"].dropna().iloc[0])) if df["derivado_de"].notna().any() else None
         if madre is None or "archivos_bronce" not in madre.columns:
             continue
-        todos = unir_origenes(pd.Series([a for v in madre["archivos_bronce"] for a in separar_origenes(v)]))
+        todos = unir_origenes(a for v in madre["archivos_bronce"] for a in separar_origenes(v))
         if "mes" in df.columns and "mes" in madre.columns:
             por_mes = madre.set_index("mes")["archivos_bronce"]
             df = df.assign(archivos_bronce=df["mes"].map(por_mes).fillna(todos))

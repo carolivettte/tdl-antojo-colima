@@ -165,7 +165,7 @@ Filas: **219**
 | `log_negocios` | str | ln(negocios). | 2.772588722239781 |
 | `pct_micro` | str | % de negocios con 0 a 5 personas. | 43.75 |
 | `log_dist_competidor` | str | ln(distancia media al competidor más cercano). | 2.927874555384549 |
-| `diversidad_giros` | str | Entropía de Shannon de los tipos de negocio (0 = un solo giro). | 0.6019239717322894 |
+| `diversidad_giros` | str | Entropía de Shannon de los tipos de negocio (0 = un solo giro). | 0.6019239717322895 |
 | `log_afluencia` | str | ln(1 + afluencia). | 0.0 |
 | `pct_semifijos` | str | % de negocios semifijos. | 0.0 |
 | `pct_taquerias` | str | % de negocios que son taquerías. | 0.0 |

@@ -60,10 +60,55 @@ def solo_destino(df, texto):
     return df[df["destino"].map(normalizar).str.contains(normalizar(texto), regex=False)].reset_index(drop=True)
 
 
-def parsear_resultados(html):
-    """Lee la tabla de resultados del SNIIM tal como viene (texto crudo)."""
-    soup = BeautifulSoup(html, PARSER_HTML)
+class PaginaIncompleta(ValueError):
+    """La página de resultados llegó cortada (falta el cierre de la tabla): hay que pedirla otra vez."""
+
+
+def reparar_mojibake(texto: str) -> str:
+    """Optimización E3: repara acentos dañados por leer UTF-8 como Latin-1 ("PapÃ¡" -> "Papá").
+
+    Solo se aplica si aparecen las secuencias típicas del daño y la reparación es reversible sin pérdida.
+    """
+    if "Ã" not in texto and "Â" not in texto:
+        return texto
+    try:
+        return texto.encode("latin-1").decode("utf-8")
+    except (UnicodeEncodeError, UnicodeDecodeError):
+        return texto
+
+
+def pagina_truncada(html: str) -> bool:
+    """True si la tabla de resultados empieza pero nunca se cierra (descarga cortada)."""
+    bajo = html.lower()
+    inicio = bajo.find("tblresultados")
+    return inicio != -1 and "</table>" not in bajo[inicio:]
+
+
+def _tabla_resultados(soup):
+    """La tabla por su id; si el sitio cambió el id (optimización E3), la que tenga los encabezados del SNIIM."""
     tabla = soup.select_one("table#tblResultados")
+    if tabla is not None:
+        return tabla
+    for candidata in soup.find_all("table"):
+        primera = candidata.find("tr")
+        texto = normalizar(primera.get_text(" ", strip=True)) if primera else ""
+        if "precio frec" in texto and "destino" in texto:
+            logger.warning("SNIIM: la tabla de resultados cambió de id; se encontró por sus encabezados")
+            return candidata
+    return None
+
+
+def parsear_resultados(html):
+    """Lee la tabla de resultados del SNIIM tal como viene (texto crudo).
+
+    E3: repara acentos dañados, encuentra la tabla aunque cambie su id y lanza PaginaIncompleta si la página
+    llegó cortada, para que se pida otra vez en lugar de guardar filas incompletas sin avisar.
+    """
+    html = reparar_mojibake(html)
+    if pagina_truncada(html):
+        raise PaginaIncompleta("la tabla de resultados no se cierra: la descarga se cortó")
+    soup = BeautifulSoup(html, PARSER_HTML)
+    tabla = _tabla_resultados(soup)
     if tabla is None:
         return pd.DataFrame(columns=CAMPOS)
     filas = []
@@ -106,8 +151,16 @@ class ExtractorSNIIM:
             "PreciosPorId": self.cfg["precios_por_id"],
             "RegistrosPorPagina": str(self.cfg["registros_por_pagina"]),
         }
-        r = self.ext.get(self.cfg["base_url"] + self.cfg["pagina_resultados"], params=params)
-        todas = parsear_resultados(r.text)
+        intentos = 3
+        for intento in range(1, intentos + 1):
+            r = self.ext.get(self.cfg["base_url"] + self.cfg["pagina_resultados"], params=params)
+            try:
+                todas = parsear_resultados(r.text)
+                break
+            except PaginaIncompleta:
+                logger.warning(f"SNIIM {nombre}: página incompleta (intento {intento} de {intentos})")
+                if intento == intentos:
+                    raise
         df = solo_destino(todas, self.cfg["destino_texto"])
         df.insert(0, "producto", nombre)
         df.insert(1, "producto_id", pid)

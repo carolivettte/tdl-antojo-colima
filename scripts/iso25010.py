@@ -92,7 +92,7 @@ def eficiencia_desempeno() -> tuple[float, str]:
     import pandas as pd
 
     inicio = time.perf_counter()
-    r = correr([sys.executable, "-m", "pipeline.ejecutar"])
+    r = correr([sys.executable, "-m", "pipeline.ejecutar", "--forzar"])
     dur = time.perf_counter() - inicio
     ok = "LINAJE" in r.stderr + r.stdout
     conf = RAIZ / "laboratorio" / "resultados" / "confirmacion.csv"

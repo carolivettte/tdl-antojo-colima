@@ -31,7 +31,7 @@ from scipy.spatial import cKDTree
 
 from extractores.config import DATA, cargar_config
 from pipeline.geo import CAJA_CONTINENTAL
-from pipeline.linaje import unir_origenes
+from pipeline.linaje import origenes_por_grupo, unir_origenes
 
 MIN_NEGOCIOS = 5
 VARIABLES = [
@@ -76,16 +76,26 @@ def construir_matriz(datos: Path = DATA) -> pd.DataFrame:
     a["celda"] = [f"{x}_{y}" for x, y in np.floor(np.c_[a.geometry.x, a.geometry.y] / celda).astype(int)]
     afluencia = a.groupby("celda").size()
 
-    m = g.groupby("celda").agg(
+    # Optimización E3: porcentajes como medias de columnas booleanas (funciones nativas, sin lambdas por grupo)
+    # y diversidad de Shannon con una tabla cruzada en lugar de value_counts por celda.
+    g["_semifijo"] = g["establecimiento"].eq("Semifijo")
+    g["_taqueria"] = g["tipo_negocio"].eq("taqueria")
+    por_celda = g.groupby("celda")
+    m = por_celda.agg(
         negocios=("clee", "size"),
-        pct_micro=("micro_0a5", lambda s: 100 * s.mean()),
+        pct_micro=("micro_0a5", "mean"),
         dist_competidor_m=("dist_competidor", "mean"),
-        diversidad_giros=("tipo_negocio", _shannon),
-        pct_semifijos=("establecimiento", lambda s: 100 * s.eq("Semifijo").mean()),
-        pct_taquerias=("tipo_negocio", lambda s: 100 * s.eq("taqueria").mean()),
-        archivos_denue=("archivo_origen", unir_origenes),
+        pct_semifijos=("_semifijo", "mean"),
+        pct_taquerias=("_taqueria", "mean"),
         capturado_utc=("capturado_utc", "max"),
     )
+    for c in ("pct_micro", "pct_semifijos", "pct_taquerias"):
+        m[c] = 100 * m[c]
+    proporciones = pd.crosstab(g["celda"], g["tipo_negocio"], normalize="index").to_numpy()
+    with np.errstate(divide="ignore", invalid="ignore"):
+        entropia = -np.nansum(np.where(proporciones > 0, proporciones * np.log(proporciones), 0.0), axis=1)
+    m["diversidad_giros"] = pd.Series(entropia, index=pd.crosstab(g["celda"], g["tipo_negocio"]).index).reindex(m.index)
+    m["archivos_denue"] = origenes_por_grupo(g, "celda").reindex(m.index)
     m = m[m["negocios"] >= MIN_NEGOCIOS].copy()
     m["afluencia"] = afluencia.reindex(m.index).fillna(0).astype(int)
     m["log_negocios"] = np.log(m["negocios"])

@@ -1,0 +1,13 @@
+orden,version,escenario,ref,tiempo_s,memoria_mb,cuarentena,fallo
+1,antes,con_datos_nuevos,52f1025,3.341,331.9,3,0
+2,despues,con_datos_nuevos,HEAD,2.931,332.8,3,0
+3,despues,con_datos_nuevos,HEAD,3.052,333.5,3,0
+4,despues,sin_datos_nuevos,HEAD,0.127,32.5,3,0
+5,despues,con_datos_nuevos,HEAD,3.043,335.3,3,0
+6,antes,con_datos_nuevos,52f1025,4.136,328.3,3,0
+7,despues,sin_datos_nuevos,HEAD,0.149,32.6,3,0
+8,despues,sin_datos_nuevos,HEAD,0.149,32.6,3,0
+9,antes,sin_datos_nuevos,52f1025,3.586,331.5,3,0
+10,antes,con_datos_nuevos,52f1025,3.85,329.2,3,0
+11,antes,sin_datos_nuevos,52f1025,3.324,331.0,3,0
+12,antes,sin_datos_nuevos,52f1025,3.354,333.8,3,0

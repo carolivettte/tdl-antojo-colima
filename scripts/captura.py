@@ -14,7 +14,7 @@ import sys
 import time
 from datetime import date, timedelta
 
-from extractores import clima, denue, geo, inegi_inpc, sniim
+from extractores import bronce, clima, denue, geo, inegi_inpc, sniim
 from extractores.base import logger
 from extractores.bronce import ahora_utc, ocultar_token, registrar_ejecucion
 from extractores.config import cargar_config
@@ -26,8 +26,13 @@ def correr(fuente, modo, funcion):
     t0 = time.time()
     fila = {"fuente": fuente, "modo": modo, "registros": 0, "mensaje": ""}
     try:
+        omitidos_antes = len(bronce.OMITIDOS)
         fila["registros"] = funcion()
         fila["estado"] = "ok" if fila["registros"] > 0 else "vacio"
+        nuevos = bronce.OMITIDOS[omitidos_antes:]
+        if nuevos:
+            fila["mensaje"] = f"sin cambios: igual a {nuevos[-1]['igual_a']}, no se escribio bronce"
+            logger.info(f"[SIN CAMBIOS] {fuente} {modo}: contenido idéntico a {nuevos[-1]['igual_a']}")
         logger.info(f"[OK] {fuente} {modo}: {fila['registros']} registros")
     except Exception as e:
         fila["estado"] = "error"

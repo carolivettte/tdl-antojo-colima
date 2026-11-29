@@ -1,0 +1,63 @@
+{
+  "con_datos_nuevos": {
+    "tiempo_s": {
+      "antes_mediana": 3.85,
+      "despues_mediana": 3.043,
+      "cambio_pct": -21.0
+    },
+    "memoria_mb": {
+      "antes_mediana": 329.2,
+      "despues_mediana": 333.5,
+      "cambio_pct": 1.3
+    },
+    "fallos": {
+      "antes": 0,
+      "despues": 0
+    }
+  },
+  "sin_datos_nuevos": {
+    "tiempo_s": {
+      "antes_mediana": 3.354,
+      "despues_mediana": 0.149,
+      "cambio_pct": -95.6
+    },
+    "memoria_mb": {
+      "antes_mediana": 331.5,
+      "despues_mediana": 32.6,
+      "cambio_pct": -90.2
+    },
+    "fallos": {
+      "antes": 0,
+      "despues": 0
+    }
+  },
+  "cuarentena": {
+    "antes": 3,
+    "despues": 3
+  },
+  "antes": "52f1025",
+  "antes_commit": "52f1025",
+  "despues": "HEAD",
+  "despues_commit": "334839c",
+  "repeticiones": 3,
+  "oro": {
+    "comparadas": 11,
+    "identicas": [
+      "comparacion_modelos.csv",
+      "competencia_municipio.csv",
+      "dim_insumo.csv",
+      "dim_municipio.csv",
+      "geo_municipios.csv",
+      "geo_puntos.csv",
+      "geo_zonas.csv",
+      "indice_costo_taco.csv",
+      "precios_mensuales.csv",
+      "pronostico.csv"
+    ],
+    "equivalentes_redondeo": [
+      "perfiles_celdas.csv"
+    ],
+    "distintas": [],
+    "solo_despues": []
+  }
+}

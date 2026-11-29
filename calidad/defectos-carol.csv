@@ -29,3 +29,10 @@ numero,fecha,tipo,fase_introducido,fase_eliminado,minutos_correccion,defecto_ori
 28,2026-11-20,sintaxis,codificacion,pruebas,3,,ruff marco lineas largas (E501) y zip sin strict (B905) en el codigo nuevo; se corrigieron
 29,2026-11-20,documentacion,revision,revision,5,,Cinco filas de los registros PSP de Carol (tiempo y defecto 20) tenian comas dentro de la descripcion y el CSV no se podia leer con pandas; se cambiaron por punto y coma sin modificar el contenido
 41,2026-11-21,documentacion,revision,revision,5,,En la revision final contra la rubrica la fila de gaia.inegi.org.mx en etica-datos.md seguia con el texto provisional (sin decir que el robots.txt responde 404) porque la correccion no llego al commit de la manana; se actualizo
+42,2026-11-26,funcion,codificacion,pruebas,6,,La prueba de deduplicacion escribia dos capturas en el mismo segundo y el segundo archivo sobrescribia al primero; la prueba ahora simula horas distintas
+43,2026-11-26,funcion,diseno,revision,8,,captura.yml corria el pipeline con --verificar y esa bandera forzaba la reconstruccion; la corrida incremental nunca se habria usado; ahora solo --forzar reconstruye
+44,2026-11-26,datos,codificacion,pruebas,10,,Al vectorizar perfiles_celdas cambiaba el ultimo digito de algunos decimales; la comparacion antes y despues ahora usa tolerancia 1e-9 y lo reporta como equivalente por redondeo
+45,2026-11-26,sintaxis,codificacion,revision,2,,ruff marco lineas largas (E501) y orden de imports (I001) en pipeline/ejecutar.py; se corrigieron
+46,2026-11-27,datos,diseno,pruebas,12,,La reproducibilidad marcaba distinta comparacion_modelos.csv porque Holt-Winters cambia en el ultimo decimal entre versiones de scipy y statsmodels; se acepto tolerancia relativa del 1 % solo en esa tabla y se documento
+47,2026-11-27,datos,integracion,pruebas,4,,linaje.csv y perfiles_celdas.csv del repositorio se habian generado con el codigo de E2 y no coincidian con la reconstruccion; se regenero oro con el codigo de E3
+48,2026-11-27,funcion,codificacion,revision,3,,scripts/sello.py contaba hallazgos con un patron que no aceptaba el formato de IDs de la auditoria; se ajusto el patron
