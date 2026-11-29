@@ -55,6 +55,10 @@ competencia = leer("oro/competencia_municipio.csv", dtype={"municipio_clave": st
 geo_mun = leer("oro/geo_municipios.csv", dtype={"municipio_clave": str})
 geo_zonas = leer("oro/geo_zonas.csv", dtype={"municipio_clave": str})
 geo_puntos = leer("oro/geo_puntos.csv", dtype={"municipio_clave": str})
+perfiles = leer("oro/perfiles_celdas.csv", dtype={"municipio_clave": str})
+perfiles_pca = (
+    json.loads((DATA / "oro/perfiles_pca.json").read_text(encoding="utf-8")) if (DATA / "oro/perfiles_pca.json").exists() else {}
+)
 reporte_geo = (
     json.loads((DATA / "plata/reporte_geo.json").read_text(encoding="utf-8"))
     if (DATA / "plata/reporte_geo.json").exists()
@@ -122,7 +126,9 @@ if len(indice):
         "Sin señal clara: el intervalo incluye subir y bajar.",
     )
 
-tab_pron, tab_ins, tab_comp, tab_mapa, tab_cal = st.tabs(["Pronóstico", "Insumos", "Competencia", "Mapa", "Calidad de datos"])
+tab_pron, tab_ins, tab_comp, tab_mapa, tab_perf, tab_cal = st.tabs(
+    ["Pronóstico", "Insumos", "Competencia", "Mapa", "Perfiles", "Calidad de datos"]
+)
 
 # ---------------- Pronóstico ----------------
 with tab_pron:
@@ -384,6 +390,138 @@ with tab_mapa:
             "Sesgo declarado: el DENUE registra negocios fijos y semifijos, no ambulantes. No inventamos puestos; "
             "la afluencia (escuelas y centros de salud) indica dónde es probable que existan. "
             "Detalle en docs/etica-datos.md."
+        )
+
+# ---------------- Perfiles (análisis multivariado, E3) ----------------
+# Paleta categórica validada para los 4 cuadrantes (orden fijo); el grupo se elige con el filtro.
+CUADRANTES = [
+    ("Centralidad comercial alto · Antojo de barrio alto", "Zona concurrida y taquera", "#2a78d6"),
+    ("Centralidad comercial alto · Antojo de barrio bajo", "Centro comercial de muchos giros", "#eb6834"),
+    ("Centralidad comercial bajo · Antojo de barrio alto", "Barrio de taquerías pequeñas", "#1baf7a"),
+    ("Centralidad comercial bajo · Antojo de barrio bajo", "Periferia con poca oferta", "#eda100"),
+]
+CORTO = {c: corto for c, corto, _ in CUADRANTES}
+COLOR_CUAD = {corto: color for _, corto, color in CUADRANTES}
+
+with tab_perf:
+    if not len(perfiles):
+        st.info("Todavía no hay perfiles: corre el pipeline (python -m pipeline.ejecutar).")
+    else:
+        var = perfiles_pca.get("varianza_explicada", [0, 0])
+        st.markdown(
+            f"Cada punto es una **zona de 1 km** con al menos 5 negocios de comida ({len(perfiles)} zonas). "
+            "Siete medidas de cada zona (cuántos negocios hay, qué tan pequeños son, qué tan cerca está el competidor, "
+            "variedad de giros, escuelas y clínicas, puestos semifijos y peso de las taquerías) se resumen en **dos "
+            f"ejes** que explican {100 * (var[0] + var[1]):.0f} % de las diferencias entre zonas:"
+        )
+        c1, c2 = st.columns(2)
+        c1.markdown(
+            f"**→ Centralidad comercial** ({100 * var[0]:.0f} %): más gente todos los días, más negocios y más variedad. "
+            "Hay clientes, pero el taco compite con todo tipo de comida."
+        )
+        c2.markdown(
+            f"**↑ Antojo de barrio** ({100 * var[1]:.0f} %): negocios muy pequeños, muchas taquerías y más dispersas. "
+            "La competencia es de taquero contra taquero."
+        )
+        grupos = sorted(perfiles["grupo"].unique())
+        elegidos = st.multiselect("Municipios", grupos, default=grupos)
+        p = perfiles[perfiles["grupo"].isin(elegidos)].assign(tipo=lambda d: d["perfil"].map(CORTO))
+        izq, der = st.columns([1.1, 1])
+        with izq:
+            puntos = (
+                alt.Chart(p)
+                .mark_circle(size=55, opacity=0.8, stroke="#fcfcfb", strokeWidth=0.6)
+                .encode(
+                    x=alt.X("pc1:Q", title="Centralidad comercial →"),
+                    y=alt.Y("pc2:Q", title="Antojo de barrio →"),
+                    color=alt.Color(
+                        "tipo:N",
+                        title="Tipo de zona",
+                        scale=alt.Scale(domain=list(COLOR_CUAD), range=list(COLOR_CUAD.values())),
+                        legend=alt.Legend(orient="bottom", columns=2, labelLimit=0),
+                    ),
+                    tooltip=[
+                        alt.Tooltip("grupo:N", title="Municipio"),
+                        alt.Tooltip("tipo:N", title="Tipo de zona"),
+                        alt.Tooltip("negocios:Q", title="Negocios de comida"),
+                        alt.Tooltip("pct_taquerias:Q", title="% taquerías", format=".0f"),
+                        alt.Tooltip("afluencia:Q", title="Escuelas y clínicas"),
+                    ],
+                )
+            )
+            reglas = alt.Chart(pd.DataFrame({"v": [0]})).mark_rule(color="#898781", strokeDash=[4, 3])
+            st.altair_chart(
+                (reglas.encode(x="v:Q") + reglas.encode(y="v:Q") + puntos).properties(height=400),
+                use_container_width=True,
+            )
+            centros = p.groupby("grupo", as_index=False)[["pc1", "pc2"]].mean()
+            base = alt.Chart(centros).encode(
+                x=alt.X("pc1:Q", title="Centralidad comercial →", scale=alt.Scale(zero=False, padding=30)),
+                y=alt.Y("pc2:Q", title="Antojo de barrio →", scale=alt.Scale(zero=False, padding=20)),
+            )
+            st.altair_chart(
+                (
+                    reglas.encode(x="v:Q")
+                    + reglas.encode(y="v:Q")
+                    + base.mark_point(shape="diamond", size=120, filled=True, color="#0b0b0b")
+                    + base.mark_text(dx=9, align="left", fontSize=12, color="#0b0b0b").encode(text="grupo:N")
+                ).properties(height=200, title="Centro de cada municipio (acercamiento)"),
+                use_container_width=True,
+            )
+            st.caption("Arriba, cada zona; abajo, el promedio de cada municipio. Pasa el cursor sobre un punto para ver la zona.")
+        with der:
+            mp = p.assign(color=p["tipo"].map(lambda t: rgb(COLOR_CUAD[t], 200)))
+            st.pydeck_chart(
+                pdk.Deck(
+                    layers=[
+                        pdk.Layer(
+                            "ScatterplotLayer",
+                            mp,
+                            get_position="[longitud, latitud]",
+                            get_fill_color="color",
+                            get_radius=480,
+                            stroked=True,
+                            get_line_color=[252, 252, 251, 255],
+                            line_width_min_pixels=1,
+                            pickable=True,
+                        )
+                    ],
+                    initial_view_state=VISTA,
+                    map_provider="carto",
+                    map_style="light",
+                    tooltip={
+                        "html": "<b>{tipo}</b><br/>{grupo}<br/>Negocios: {negocios}",
+                        "style": {"backgroundColor": "#fcfcfb", "color": "#0b0b0b", "fontSize": "12px"},
+                    },
+                ),
+                use_container_width=True,
+            )
+            leyenda([(corto, color) for corto, color in COLOR_CUAD.items()])
+        st.markdown("**Qué hacer según el tipo de zona**")
+        st.dataframe(
+            pd.DataFrame(
+                {
+                    "Tipo de zona": list(COLOR_CUAD),
+                    "Qué significa para un taquero": [
+                        "La zona más disputada: mucha demanda y muchos taqueros. Cuidar el margen cuando suben los insumos.",
+                        "Hay clientes, pero el taco compite con pizza, café y comida rápida. Diferenciarse por precio o rapidez.",
+                        "Competencia directa pero local; el cliente es fiel al taquero de su cuadra.",
+                        "Poca oferta: oportunidad si hay escuelas o clínicas cerca (ver la pestaña Mapa).",
+                    ],
+                }
+            ),
+            hide_index=True,
+            use_container_width=True,
+        )
+        st.markdown("**Cómo se reparte cada municipio (% de sus zonas)**")
+        reparto = pd.crosstab(perfiles["grupo"], perfiles["perfil"].map(CORTO), normalize="index").mul(100).round(0)
+        st.dataframe(reparto[[c for c in COLOR_CUAD if c in reparto.columns]], use_container_width=True)
+        st.caption(
+            "Los cinco grupos de municipios tienen perfiles distintos (MANOVA, traza de Pillai ≈ 0.32, p < 0.001; "
+            "confirmado con 4,999 permutaciones, que no suponen normalidad). Colima es el más céntrico, Villa de Álvarez "
+            "el más disputado entre taqueros, Manzanillo el menos taquero y el resto del estado, de barrio. Límites: el "
+            "DENUE no cuenta ambulantes y las zonas vecinas se parecen entre sí. Análisis completo en "
+            "laboratorio/E3_multivariado.ipynb."
         )
 
 # ---------------- Calidad ----------------

@@ -1,4 +1,5 @@
-"""Ejecuta el pipeline completo: bronce -> plata (puerta de calidad) -> oro (con la capa geoespacial) -> pronóstico -> linaje.
+"""Ejecuta el pipeline completo: bronce -> plata (puerta de calidad) -> oro (con la capa geoespacial)
+-> perfiles multivariados (E3) -> pronóstico -> linaje.
 
 Uso:
     python -m pipeline.ejecutar            # lo corre GitHub Actions después de cada captura
@@ -13,6 +14,7 @@ from extractores.base import logger
 from extractores.config import DATA, RAIZ
 from pipeline.geo import construir_geo
 from pipeline.linaje import escribir_linaje
+from pipeline.multivariado import construir_perfiles
 from pipeline.oro import actualizar_diccionario, construir_oro
 from pipeline.plata import construir_plata
 from pipeline.pronostico import construir_pronostico
@@ -34,6 +36,7 @@ def main(verificar: bool = False) -> int:
     geo = construir_geo()
     if geo:
         logger.info(f"[GEO] tablas: {geo}")
+        logger.info(f"[PERFILES] tablas: {construir_perfiles()}")
     try:
         modelos = construir_pronostico()
         elegido = modelos[modelos["elegido"]].iloc[0]

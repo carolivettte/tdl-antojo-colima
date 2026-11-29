@@ -14,9 +14,9 @@ Filas: **8**
 | `tipo` | str | Subcategoría: fruta, verdura o chile. | chile |
 | `canasta` | str | Categoría: canasta del tipo de negocio al que pertenece (taquera). | taquera |
 | `producto_sniim` | str | Nombre original del producto en el SNIIM (resolución de nombres). | Chile Jalapeño - Primera |
-| `archivos_bronce` | str | Linaje: archivos de data/bronce de los que sale la fila (separados por ;). | sniim_diario_20261113T215740Z.csv;sniim_diario_20261117T232942Z.csv;sniim_diario_20261120T223919Z.csv;sniim_diario_20261124T163009Z.csv;sniim_diario_20261127T163009Z.csv;sniim_diario_20261128T222933Z.csv;sniim_historico_20261109T080451Z.csv |
+| `archivos_bronce` | str | Linaje: archivos de data/bronce de los que sale la fila (separados por ;). | sniim_diario_20261113T215740Z.csv;sniim_diario_20261117T232942Z.csv;sniim_diario_20261120T223919Z.csv;sniim_diario_20261124T163009Z.csv;sniim_diario_20261127T163009Z.csv;sniim_historico_20261109T080451Z.csv |
 | `ingesta_min` | str | Linaje: primera fecha de ingesta (UTC) de los registros de bronce usados. | 2026-11-09T08:04:51Z |
-| `ingesta_max` | str | Linaje: última fecha de ingesta (UTC) de los registros de bronce usados. | 2026-11-28T22:29:33Z |
+| `ingesta_max` | str | Linaje: última fecha de ingesta (UTC) de los registros de bronce usados. | 2026-11-27T16:30:09Z |
 
 ## `dim_municipio.csv`
 
@@ -146,6 +146,36 @@ Filas: **254**
 | `archivos_bronce` | str | Linaje: archivos de data/bronce de los que sale la fila (separados por ;). | denue_afluencia_colima_20261120T144104Z.csv;denue_colima_722_20261109T081242Z.csv;mgem_colima_20261120T144105Z.geojson |
 | `capturado_utc` | str | Linaje: fecha y hora UTC de ingesta del archivo de bronce. | 2026-11-20 14:41:04+00:00 |
 
+## `perfiles_celdas.csv`
+
+E3: matriz multivariada por celda de 1 km (7 variables), componentes principales y perfil.
+
+Filas: **219**
+
+| Columna | Tipo | Descripción | Ejemplo |
+|---|---|---|---|
+| `celda` | str | Identificador de la celda (columna_fila en km de UTM 13N). | 563_2112 |
+| `grupo` | str | Grupo de E0: Colima, Villa de Álvarez, Manzanillo, Tecomán o Resto del estado. | Manzanillo |
+| `municipio_clave` | str | Municipio donde cae el centro de la celda (Marco Geoestadístico). | 06007 |
+| `latitud` | str | Latitud del centro de la celda (WGS84). | 19.1045 |
+| `longitud` | str | Longitud del centro de la celda (WGS84). | -104.3963 |
+| `negocios` | str | Negocios de preparación de alimentos (DENUE 722) en la celda. | 16 |
+| `afluencia` | str | Escuelas y centros de salud en la celda. | 0 |
+| `dist_competidor_m` | str | Distancia media de cada negocio a su competidor más cercano (m). | 18.687868226494018 |
+| `log_negocios` | str | ln(negocios). | 2.772588722239781 |
+| `pct_micro` | str | % de negocios con 0 a 5 personas. | 43.75 |
+| `log_dist_competidor` | str | ln(distancia media al competidor más cercano). | 2.927874555384549 |
+| `diversidad_giros` | str | Entropía de Shannon de los tipos de negocio (0 = un solo giro). | 0.6019239717322894 |
+| `log_afluencia` | str | ln(1 + afluencia). | 0.0 |
+| `pct_semifijos` | str | % de negocios semifijos. | 0.0 |
+| `pct_taquerias` | str | % de negocios que son taquerías. | 0.0 |
+| `pc1` | str | Puntaje en el componente 1 (Centralidad comercial). | -1.7791 |
+| `pc2` | str | Puntaje en el componente 2 (Antojo de barrio). | -4.2271 |
+| `perfil` | str | Cuadrante del mapa de perfiles (alto o bajo en cada componente). | Centralidad comercial bajo · Antojo de barrio bajo |
+| `fuente` | str | Fuente de origen con su organismo. | INEGI, DENUE y Marco Geoestadístico |
+| `archivos_bronce` | str | Linaje: archivos de data/bronce de los que sale la fila (separados por ;). | denue_colima_722_20261109T081242Z.csv;denue_afluencia_colima_20261120T144104Z.csv;mgem_colima_20261120T144105Z.geojson |
+| `capturado_utc` | str | Linaje: fecha y hora UTC de ingesta más reciente de los negocios de la celda. | 2026-11-09 08:12:42+00:00 |
+
 ## `geo_puntos.csv`
 
 Puntos para el mapa, sin nombres ni domicilios.
@@ -169,7 +199,7 @@ Filas: **3,278**
 
 Catálogo de linaje: cada archivo de bronce que alimenta cada tabla de oro.
 
-Filas: **46**
+Filas: **44**
 
 | Columna | Tipo | Descripción | Ejemplo |
 |---|---|---|---|
