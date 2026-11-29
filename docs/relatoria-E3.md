@@ -48,7 +48,7 @@ Detalle: [tiempo-carol.csv](../calidad/tiempo-carol.csv) · [tiempo-avlix.csv](.
 
 **Análisis Estadístico.** Con datos reales los supuestos casi nunca se cumplen, y eso no invalida el análisis: cambia qué estadístico se usa y obliga a confirmarlo por otro camino (permutaciones). El PCA solo sirvió para el negocio cuando cada componente tuvo un nombre que el taquero entiende; las cargas por sí solas no le dicen nada.
 
-**Calidad.** El PSP con datos propios mostró algo que no veíamos: la mitad de los defectos se encontraba hasta pruebas y el rendimiento de las revisiones bajó justo en la entrega con más código (E2). También nos dimos cuenta de que no habíamos estimado nada de E0 a E2. Ahora estimamos, y el sesgo resultó casi cero, aunque cada tarea varía bastante. La observabilidad nos enseñó la diferencia entre "la captura corrió" y "los datos están sanos".
+**Calidad.** El PSP con datos propios mostró algo que no veíamos: la mitad de los defectos se encontraba hasta pruebas y el rendimiento de las revisiones bajó justo en la entrega con más código (E2). También nos dimos cuenta de que no habíamos estimado nada de E0 a E2. Ahora estimamos: ninguno subestima de forma sistemática (Carol tiende a sobreestimar y Avlix no tiene sesgo claro), aunque cada tarea varía bastante. La observabilidad nos enseñó la diferencia entre "la captura corrió" y "los datos están sanos".
 
 ## 6. Evidencias
 

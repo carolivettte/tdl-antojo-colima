@@ -84,6 +84,8 @@ Generado por `python -m scripts.retrospectiva_psp` con los registros individuale
 | Carol | E3 | Dataset y datasheet | 120 | 80.0 | -33.3 |
 | Carol | E3 | Reproducibilidad; sello y autoauditoria | 90 | 60.0 | -33.3 |
 | Carol | E3 | Revision de optimizacion y dataset | 30 | 30.0 | 0.0 |
+| Carol | E3 | Medicion final en la PC y documento de optimizacion | 60 | 13.0 | -78.3 |
+| Carol | E3 | Auditoria cruzada al otro equipo y cierre de la recibida | 90 | 70.0 | -22.2 |
 | Avlix | E3 | Plan de E3 y variables | 30 | 35.0 | 16.7 |
 | Avlix | E3 | Modulo multivariado | 120 | 80.0 | -33.3 |
 | Avlix | E3 | Pruebas del modulo multivariado | 30 | 40.0 | 33.3 |
@@ -95,7 +97,7 @@ Generado por `python -m scripts.retrospectiva_psp` con los registros individuale
 | persona | tareas | error_medio_abs_pct | sesgo_pct |
 |---|---|---|---|
 | Avlix | 7 | 29.2 | -0.6 |
-| Carol | 6 | 18.5 | -7.4 |
+| Carol | 8 | 26.5 | -18.1 |
 
 *Error relativo* = (real − estimado) / estimado. Positivo: tardamos más de lo estimado.
 
@@ -107,7 +109,7 @@ Generado por `python -m scripts.retrospectiva_psp` con los registros individuale
 - **El rendimiento de las revisiones cayó de E0 a E2 y se recuperó en E3.** Avlix: 100 % → 27 % → 100 %; Carol: 50 % → 33 % → 40 %. En E2 hubo más código nuevo (experimento y capa geoespacial) y menos tiempo de revisión antes de probar; en E3 se revisó con ruff y contra la rúbrica antes de correr las pruebas.
 - **Corregir es más rápido.** El tiempo promedio por defecto bajó de 17 a 6 min (Carol) y de 14 a 8 min (Avlix): las pruebas automáticas y la CI señalan el lugar exacto.
 - **Tipos que se repiten.** Carol: defectos de entorno (instalación, rutas, Windows) y de datos; Avlix: documentación de gráficas y función. Son los dos puntos de la lista de revisión de E3.
-- **Estimaciones de E3.** Error medio absoluto: Carol 19 %, Avlix 29 %. El sesgo es casi cero (Carol -7 %, Avlix -1 %): no subestimamos de forma sistemática, pero cada tarea por separado varía bastante. Las tareas de documentos se sobreestimaron; las de pruebas y revisión se subestimaron.
+- **Estimaciones de E3.** Error medio absoluto: Carol 26 %, Avlix 29 %. Sesgo (negativo = tardamos menos de lo estimado): Carol -18 %, tiende a sobreestimar; Avlix -1 %, sin sesgo claro. Ninguno subestima de forma sistemática, pero cada tarea por separado varía bastante: las de documentos y auditoría se sobreestimaron y las de pruebas y revisión se subestimaron.
 
 **Plan de mejora (proceso PSP del equipo):**
 

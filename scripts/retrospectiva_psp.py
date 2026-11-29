@@ -140,6 +140,12 @@ def graficas(t: pd.DataFrame, d: pd.DataFrame, m: pd.DataFrame) -> None:
     plt.close(fig)
 
 
+def tendencia(sesgo: float) -> str:
+    if abs(sesgo) < 10:
+        return "sin sesgo claro"
+    return "tiende a sobreestimar" if sesgo < 0 else "tiende a subestimar"
+
+
 def lectura(m: pd.DataFrame, d: pd.DataFrame, est: pd.DataFrame | None) -> list[str]:
     def v(persona, ent, col):
         fila = m[(m.persona == persona) & (m.entrega == ent)]
@@ -171,9 +177,10 @@ def lectura(m: pd.DataFrame, d: pd.DataFrame, est: pd.DataFrame | None) -> list[
         r = est.groupby("persona")["error_rel_pct"]
         lineas.append(
             f"- **Estimaciones de E3.** Error medio absoluto: Carol {r.apply(lambda s: s.abs().mean())['Carol']:.0f} %, "
-            f"Avlix {r.apply(lambda s: s.abs().mean())['Avlix']:.0f} %. El sesgo es casi cero (Carol "
-            f"{r.mean()['Carol']:+.0f} %, Avlix {r.mean()['Avlix']:+.0f} %): no subestimamos de forma sistemática, "
-            "pero cada tarea por separado varía bastante. Las tareas de documentos se sobreestimaron; las de pruebas "
+            f"Avlix {r.apply(lambda s: s.abs().mean())['Avlix']:.0f} %. Sesgo (negativo = tardamos menos de lo "
+            f"estimado): Carol {r.mean()['Carol']:+.0f} %, {tendencia(r.mean()['Carol'])}; Avlix "
+            f"{r.mean()['Avlix']:+.0f} %, {tendencia(r.mean()['Avlix'])}. Ninguno subestima de forma sistemática, pero "
+            "cada tarea por separado varía bastante: las de documentos y auditoría se sobreestimaron y las de pruebas "
             "y revisión se subestimaron."
         )
     lineas += [
