@@ -110,6 +110,6 @@ El código está en [`pipeline/`](../../pipeline/) y los datos crudos siguen en 
   - Los precios se capturan dos veces al día; el pipeline reconstruye oro solo cuando llega un dato nuevo (ejecución incremental de E3).
   - El DENUE y el Marco se actualizan cuando el INEGI publica una nueva edición.
   - Cada publicación nueva lleva su número de versión (versionado semántico): la versión menor cambia con datos nuevos y la mayor con un cambio de columnas.
-- **Calidad continua:** cada captura recalcula ISO/IEC 25012 sobre oro, y la integración continua verifica el linaje (SHA-256) y corre 64 pruebas automáticas.
+- **Calidad continua:** cada captura recalcula ISO/IEC 25012 sobre oro, y la integración continua verifica el linaje (SHA-256) y corre 69 pruebas automáticas.
 - **Errores:** se reportan como *issue*. Si se encuentra un error en una versión publicada, se corrige en la siguiente y se documenta en sus notas. Las versiones anteriores no se borran.
 - **Retiro de datos:** si una fuente cambia sus términos o su `robots.txt` para prohibir el uso, se deja de capturar y se anota en las notas de la versión.

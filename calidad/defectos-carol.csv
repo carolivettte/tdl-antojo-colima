@@ -38,3 +38,4 @@ numero,fecha,tipo,fase_introducido,fase_eliminado,minutos_correccion,defecto_ori
 48,2026-11-27,funcion,codificacion,revision,3,,scripts/sello.py contaba hallazgos con un patron que no aceptaba el formato de IDs de la auditoria; se ajusto el patron
 53,2026-11-29,pruebas,integracion,pruebas,5,,La reproducibilidad salio no reproducible porque se corrio antes de guardar en un commit el oro regenerado; se compara contra lo versionado; se hizo el commit y salio 12 de 12
 54,2026-11-29,datos,integracion,pruebas,3,,El Sello marco disponibilidad sin dato porque fiabilidad.json lo habia escrito la captura de main con el script de E2 sin la ventana de 14 dias; se corrio scripts.fiabilidad de E3
+57,2026-11-29,datos,codificacion,revision,12,,Observacion de la auditoria cruzada: la celda 572_2109 de geo_zonas quedaba sin municipio porque su centro cae en el mar; ahora se asigna el municipio de la mayoria de sus negocios (Manzanillo)

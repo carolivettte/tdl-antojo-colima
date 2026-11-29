@@ -231,6 +231,7 @@ def construir_geo(datos: Path = DATA) -> dict:
     xy = np.floor(np.c_[pm.geometry.x, pm.geometry.y] / celda).astype(int)
     pm["celda"] = [f"{a}_{b}" for a, b in xy]
     pm["archivo_origen"] = puntos["archivo_origen"].values
+    pm["municipio_punto"] = unidos["cvegeo"].reindex(puntos.index).values
     zonas = pm.groupby(["celda", "categoria"]).size().unstack(fill_value=0)
     for c in ["taqueria_fija", "taqueria_semifija", "escuela", "salud"]:
         if c not in zonas.columns:
@@ -259,6 +260,12 @@ def construir_geo(datos: Path = DATA) -> dict:
     )
     centros_mun = centros_mun[~centros_mun.index.duplicated(keep="first")]
     zonas["municipio_clave"] = centros_mun["cvegeo"].values
+    # Política para celdas cuyo centro cae fuera de todo municipio (en el mar o en el límite estatal): se asigna el
+    # municipio donde está la mayoría de sus puntos, que sí caen dentro del Marco. No se inventa una clave.
+    sin_municipio = zonas["municipio_clave"].isna()
+    if sin_municipio.any():
+        mayoria = pm.dropna(subset=["municipio_punto"]).groupby("celda")["municipio_punto"].agg(lambda s: s.mode().iloc[0])
+        zonas.loc[sin_municipio, "municipio_clave"] = zonas.index[sin_municipio].map(mayoria)
     zonas["fuente"] = "DENUE (taquerías y afluencia)"
     marco_archivo = str(municipios["archivo_origen"].iloc[0])
     zonas["archivos_bronce"] = (

@@ -25,3 +25,5 @@ numero,fecha,tipo,fase_introducido,fase_eliminado,minutos_correccion,defecto_ori
 50,2026-11-26,documentacion,codificacion,revision,5,,Los nombres de los centroides de los cinco grupos se encimaban en la grafica del plano PCA; se paso a una grafica aparte con zoom
 51,2026-11-26,documentacion,codificacion,revision,3,,El texto del cuaderno decia p = 0.0002 en la MANOVA por permutacion y el resultado real era 0.0004; se corrigio el texto
 52,2026-11-27,sintaxis,codificacion,revision,2,,ruff marco una linea de 132 caracteres en scripts/observabilidad.py; se partio
+55,2026-11-29,funcion,codificacion,revision,15,,El mapa de la pestana Perfiles abria siempre en la misma vista del estado; al elegir Colima y Villa de Alvarez los puntos quedaban fuera de vista; ahora el mapa se centra en las zonas elegidas
+56,2026-11-29,entorno,codificacion,revision,15,,Hallazgo AC-01 de la auditoria cruzada: el tablero usaba use_container_width que Streamlit 1.67 marca como obsoleto; se cambio a width stretch y se subio la version minima de streamlit
