@@ -27,8 +27,8 @@ Detalle: [tiempo-carol.csv](../calidad/tiempo-carol.csv) · [tiempo-avlix.csv](.
 
 1. **Zonas de 1 km en lugar de municipios.** Con 10 municipios y 7 variables no hay grados de libertad para una MANOVA. Las 219 celdas con al menos 5 negocios sí los dan, y los municipios quedan como factor (Colima, Villa de Álvarez, Manzanillo, Tecomán y el resto del estado, los mismos grupos de E0).
 2. **Pillai y permutaciones en vez de confiar en Wilks.** La normalidad multivariada se rechaza con Mardia y Henze-Zirkler, aun transformando y quitando atípicas, y Box rechaza la igualdad de covarianzas. Reportamos Wilks porque lo pide la rúbrica, pero la conclusión descansa en Pillai (el más robusto) y en 4,999 permutaciones, que no suponen normalidad. Así lo habíamos dicho en E0.
-3. **Optimizar el caso común, no el más vistoso.** Al medir vimos que 26 de 38 capturas no traían nada nuevo. Por eso la mayor ganancia está en no repetir trabajo (−95.6 % de tiempo) y no en paralelizar.
-4. **Aceptar una lectura más lenta a cambio de cero errores silenciosos.** El extractor robusto tarda 9.8 % más por página. Lo dejamos así y lo decimos en el reporte. La versión con 4 procesos es más rápida, pero la captura real descarga una página a la vez para no cargar al SNIIM.
+3. **Optimizar el caso común, no el más vistoso.** Al medir vimos que 28 de 41 capturas no traían nada nuevo. Por eso la mayor ganancia está en no repetir trabajo (−93.3 % de tiempo y −86.3 % de memoria) y no en paralelizar.
+4. **Aceptar una lectura más lenta a cambio de cero errores silenciosos.** El extractor robusto tarda 5.8 % más por página. Lo dejamos así y lo decimos en el reporte. La versión con 4 procesos es más rápida, pero la captura real descarga una página a la vez para no cargar al SNIIM.
 5. **Tolerancia solo donde el cálculo lo exige.** En la reproducibilidad, Holt-Winters cambia en el último decimal entre versiones de librerías. Se aceptó una tolerancia de 1 % solo en esa tabla, documentada; todo lo demás debe ser idéntico byte por byte.
 
 ## 4. ¿Qué salió mal y cómo lo corregimos?

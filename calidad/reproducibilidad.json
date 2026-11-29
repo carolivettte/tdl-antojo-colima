@@ -1,9 +1,8 @@
 {
-  "commit": "13f4bca",
-  "evaluado_utc": "2026-11-29T08:47:15+00:00",
-  "comparadas": 11,
-  "identicas": [],
-  "equivalentes_redondeo": [
+  "commit": "68d5e15",
+  "evaluado_utc": "2026-11-29T08:52:34+00:00",
+  "comparadas": 12,
+  "identicas": [
     "comparacion_modelos.csv",
     "competencia_municipio.csv",
     "dim_insumo.csv",
@@ -12,15 +11,14 @@
     "geo_puntos.csv",
     "geo_zonas.csv",
     "indice_costo_taco.csv",
+    "linaje.csv",
+    "perfiles_celdas.csv",
     "precios_mensuales.csv",
     "pronostico.csv"
   ],
-  "distintas": [
-    "linaje.csv"
-  ],
+  "equivalentes_redondeo": [],
+  "distintas": [],
   "faltan_en_reconstruida": [],
-  "nuevas_en_reconstruida": [
-    "perfiles_celdas.csv"
-  ],
-  "reproducible": false
+  "nuevas_en_reconstruida": [],
+  "reproducible": true
 }

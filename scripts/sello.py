@@ -138,8 +138,8 @@ def main() -> None:
         "",
         f"**{cumplen} de {len(filas)} criterios cumplidos.**",
         "",
-        "El conteo de críticos incluye la autoauditoría E3 y, cuando se llenen, los hallazgos de la auditoría cruzada "
-        "con los formularios del profesor Mónico. Antes de crear la etiqueta `e3` se vuelve a correr este script.",
+        "El conteo de críticos incluye la autoauditoría E3 y los hallazgos que nos entregue el equipo que nos audita "
+        "(sección 1 de auditoria-E3.md). Antes de crear la etiqueta `e3` se vuelve a correr este script.",
         "",
         "**Cómo lo comprueba un tercero:** `git clone`, `pip install -r requirements.txt`, "
         "`python -m scripts.reproducir` (reconstruye oro desde bronce en una copia limpia y compara) y "
