@@ -36,3 +36,5 @@ numero,fecha,tipo,fase_introducido,fase_eliminado,minutos_correccion,defecto_ori
 46,2026-11-27,datos,diseno,pruebas,12,,La reproducibilidad marcaba distinta comparacion_modelos.csv porque Holt-Winters cambia en el ultimo decimal entre versiones de scipy y statsmodels; se acepto tolerancia relativa del 1 % solo en esa tabla y se documento
 47,2026-11-27,datos,integracion,pruebas,4,,linaje.csv y perfiles_celdas.csv del repositorio se habian generado con el codigo de E2 y no coincidian con la reconstruccion; se regenero oro con el codigo de E3
 48,2026-11-27,funcion,codificacion,revision,3,,scripts/sello.py contaba hallazgos con un patron que no aceptaba el formato de IDs de la auditoria; se ajusto el patron
+53,2026-11-29,pruebas,integracion,pruebas,5,,La reproducibilidad salio no reproducible porque se corrio antes de guardar en un commit el oro regenerado; se compara contra lo versionado; se hizo el commit y salio 12 de 12
+54,2026-11-29,datos,integracion,pruebas,3,,El Sello marco disponibilidad sin dato porque fiabilidad.json lo habia escrito la captura de main con el script de E2 sin la ventana de 14 dias; se corrio scripts.fiabilidad de E3
