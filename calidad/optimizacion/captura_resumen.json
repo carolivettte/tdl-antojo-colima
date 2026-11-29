@@ -1,46 +1,46 @@
 {
   "medianas": {
     "E1": {
-      "tiempo_s": 10.257,
-      "memoria_mb": 258.4,
+      "tiempo_s": 19.881,
+      "memoria_mb": 197.8,
       "pct_mal_leidas_silencio": 8.495,
       "pct_detectadas_reintento": 0.0,
       "pct_correctas": 91.505
     },
     "antes": {
-      "tiempo_s": 7.376,
-      "memoria_mb": 245.0,
+      "tiempo_s": 14.384,
+      "memoria_mb": 196.0,
       "pct_mal_leidas_silencio": 5.003,
       "pct_detectadas_reintento": 0.0,
       "pct_correctas": 94.997
     },
     "despues": {
-      "tiempo_s": 8.101,
-      "memoria_mb": 253.1,
+      "tiempo_s": 15.225,
+      "memoria_mb": 211.8,
       "pct_mal_leidas_silencio": 0.0,
       "pct_detectadas_reintento": 3.512,
       "pct_correctas": 96.488
     },
     "despues_paralelo": {
-      "tiempo_s": 4.608,
-      "memoria_mb": 687.7,
+      "tiempo_s": 7.521,
+      "memoria_mb": 616.6,
       "pct_mal_leidas_silencio": 0.0,
       "pct_detectadas_reintento": 3.512,
       "pct_correctas": 96.488
     }
   },
   "cambio_antes_a_despues": {
-    "tiempo_pct": 9.8,
-    "veces_mas_rapido": 0.91,
-    "memoria_pct": 3.3,
+    "tiempo_pct": 5.8,
+    "veces_mas_rapido": 0.94,
+    "memoria_pct": 8.1,
     "mal_leidas_silencio_puntos": -5.003
   },
-  "repeticiones": 3,
+  "repeticiones": 5,
   "equipo": {
-    "sistema": "Linux-6.18.44-fc-v880-x86_64-with-glibc2.39",
-    "nucleos": 2,
-    "python": "3.13.18",
-    "medido_utc": "2026-11-27T20:00:23+00:00"
+    "sistema": "Windows-11-10.0.26200-SP0",
+    "nucleos": 12,
+    "python": "3.12.10",
+    "medido_utc": "2026-11-29T08:46:32+00:00"
   },
   "paginas": 220
 }

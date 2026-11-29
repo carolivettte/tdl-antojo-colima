@@ -1,12 +1,12 @@
 {
-  "capturas_diarias": 38,
-  "identicas_a_la_anterior": 26,
-  "pct_identicas": 68.4,
-  "bytes_totales": 77300,
-  "bytes_evitados": 50318,
-  "filas_que_llegaban_a_la_puerta": 616,
-  "filas_que_llegan_con_deduplicacion": 216,
-  "filas_repetidas_evitadas": 400,
+  "capturas_diarias": 41,
+  "identicas_a_la_anterior": 28,
+  "pct_identicas": 68.3,
+  "bytes_totales": 83327,
+  "bytes_evitados": 54336,
+  "filas_que_llegaban_a_la_puerta": 664,
+  "filas_que_llegan_con_deduplicacion": 232,
+  "filas_repetidas_evitadas": 432,
   "archivos_evitados": [
     "sniim_diario_20261109T220055Z.csv",
     "sniim_diario_20261110T214731Z.csv",
@@ -33,6 +33,8 @@
     "sniim_diario_20261124T025341Z.csv",
     "sniim_diario_20261125T163009Z.csv",
     "sniim_diario_20261126T162957Z.csv",
-    "sniim_diario_20261127T003425Z.csv"
+    "sniim_diario_20261127T003425Z.csv",
+    "sniim_diario_20261128T163002Z.csv",
+    "sniim_diario_20261128T222933Z.csv"
   ]
 }
