@@ -167,7 +167,7 @@ with tab_pron:
                 ],
             )
         )
-        st.altair_chart((banda + base + linea).properties(height=360), use_container_width=True)
+        st.altair_chart((banda + base + linea).properties(height=360), width="stretch")
         modelo = pro["modelo"].iloc[0] if len(pro) else ""
         st.caption(f"Azul: observado. Naranja punteado: pronóstico del modelo **{modelo}** con intervalo de 95%.")
         if len(pro):
@@ -175,7 +175,7 @@ with tab_pron:
         if len(modelos):
             st.markdown("**Selección del modelo por error en los 12 meses de prueba** (se elige el de menor RMSE)")
             columnas = [c for c in ["modelo", "mae", "rmse", "mape", "detalle", "elegido"] if c in modelos.columns]
-            st.dataframe(modelos.sort_values("rmse")[columnas].fillna(""), hide_index=True, use_container_width=True)
+            st.dataframe(modelos.sort_values("rmse")[columnas].fillna(""), hide_index=True, width="stretch")
     elif len(indice):
         st.info("Aún no hay pronóstico publicado (data/oro/pronostico.csv). Se muestra la serie observada.")
         st.altair_chart(
@@ -187,7 +187,7 @@ with tab_pron:
                 tooltip=[alt.Tooltip("mes:T", format="%Y-%m"), alt.Tooltip("indice:Q", format=".1f")],
             )
             .properties(height=360),
-            use_container_width=True,
+            width="stretch",
         )
 
 # ---------------- Insumos ----------------
@@ -215,7 +215,7 @@ with tab_ins:
             .mark_point(color=GRIS, size=70, filled=False, strokeWidth=2)
             .encode(x="mes:T", y="precio_mediana:Q")
         )
-        st.altair_chart((lineas + imputados).properties(height=340), use_container_width=True)
+        st.altair_chart((lineas + imputados).properties(height=340), width="stretch")
         st.caption("Mediana mensual del precio frecuente. Círculos grises: meses sin publicación, rellenados por interpolación.")
 
 # ---------------- Competencia ----------------
@@ -235,7 +235,7 @@ with tab_comp:
                 tooltip=["municipio:N", "negocios:Q"],
             )
             .properties(height=320),
-            use_container_width=True,
+            width="stretch",
         )
         st.caption(
             "Negocios de preparación de alimentos registrados en el DENUE (INEGI) por municipio. El DENUE solo cuenta "
@@ -280,6 +280,7 @@ def vista_de(puntos: pd.DataFrame) -> pdk.ViewState:
     lado = max(puntos["latitud"].max() - puntos["latitud"].min(), puntos["longitud"].max() - puntos["longitud"].min())
     zoom = min(12.0, max(7.6, math.log2(1.6 / max(lado, 0.01)) + 7.6))
     return pdk.ViewState(latitude=puntos["latitud"].mean(), longitude=puntos["longitud"].mean(), zoom=zoom)
+
 
 with tab_mapa:
     if not len(geo_mun):
@@ -381,7 +382,7 @@ with tab_mapa:
                 map_style="light",
                 tooltip={**tooltip, "style": {"backgroundColor": "#fcfcfb", "color": "#0b0b0b", "fontSize": "12px"}},
             ),
-            use_container_width=True,
+            width="stretch",
         )
         if reporte_geo:
             v = reporte_geo.get("validacion_indice", {})
@@ -394,7 +395,7 @@ with tab_mapa:
         st.dataframe(
             geo_mun.drop(columns=["fuente", "archivos_bronce", "capturado_utc"], errors="ignore"),
             hide_index=True,
-            use_container_width=True,
+            width="stretch",
         )
         st.caption(
             "Sesgo declarado: el DENUE registra negocios fijos y semifijos, no ambulantes. No inventamos puestos; "
@@ -462,7 +463,7 @@ with tab_perf:
             reglas = alt.Chart(pd.DataFrame({"v": [0]})).mark_rule(color="#898781", strokeDash=[4, 3])
             st.altair_chart(
                 (reglas.encode(x="v:Q") + reglas.encode(y="v:Q") + puntos).properties(height=400),
-                use_container_width=True,
+                width="stretch",
             )
             centros = p.groupby("grupo", as_index=False)[["pc1", "pc2"]].mean()
             base = alt.Chart(centros).encode(
@@ -476,7 +477,7 @@ with tab_perf:
                     + base.mark_point(shape="diamond", size=120, filled=True, color="#0b0b0b")
                     + base.mark_text(dx=9, align="left", fontSize=12, color="#0b0b0b").encode(text="grupo:N")
                 ).properties(height=200, title="Centro de cada municipio (acercamiento)"),
-                use_container_width=True,
+                width="stretch",
             )
             st.caption("Arriba, cada zona; abajo, el promedio de cada municipio. Pasa el cursor sobre un punto para ver la zona.")
         with der:
@@ -504,7 +505,7 @@ with tab_perf:
                         "style": {"backgroundColor": "#fcfcfb", "color": "#0b0b0b", "fontSize": "12px"},
                     },
                 ),
-                use_container_width=True,
+                width="stretch",
             )
             leyenda([(corto, color) for corto, color in COLOR_CUAD.items()])
         st.markdown("**Qué hacer según el tipo de zona**")
@@ -521,11 +522,11 @@ with tab_perf:
                 }
             ),
             hide_index=True,
-            use_container_width=True,
+            width="stretch",
         )
         st.markdown("**Cómo se reparte cada municipio (% de sus zonas)**")
         reparto = pd.crosstab(perfiles["grupo"], perfiles["perfil"].map(CORTO), normalize="index").mul(100).round(0)
-        st.dataframe(reparto[[c for c in COLOR_CUAD if c in reparto.columns]], use_container_width=True)
+        st.dataframe(reparto[[c for c in COLOR_CUAD if c in reparto.columns]], width="stretch")
         st.caption(
             "Los cinco grupos de municipios tienen perfiles distintos (MANOVA, traza de Pillai ≈ 0.32, p < 0.001; "
             "confirmado con 4,999 permutaciones, que no suponen normalidad). Colima es el más céntrico, Villa de Álvarez "
@@ -550,7 +551,7 @@ with tab_cal:
         st.dataframe(
             cuarentena[["motivo", "fecha", "producto_sniim", "precio_min", "precio_frec", "precio_max", "archivo_origen"]],
             hide_index=True,
-            use_container_width=True,
+            width="stretch",
         )
     if fiab:
         st.subheader("Fiabilidad de la captura diaria")
@@ -576,4 +577,4 @@ with tab_cal:
             f"Objetivo de E0: éxito ≥ {objetivo:.0%}. La captura programada opera desde el {fiab['periodo']['desde']}; "
             "A = MTBF / (MTBF + MTTR). Se recalcula con la bitácora en cada captura."
         )
-        st.dataframe(pd.DataFrame(fiab["dias"]), hide_index=True, use_container_width=True)
+        st.dataframe(pd.DataFrame(fiab["dias"]), hide_index=True, width="stretch")
