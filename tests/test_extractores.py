@@ -1,4 +1,5 @@
 """Pruebas automáticas de la capa bronce (sin red: usan datos de ejemplo)."""
+
 import urllib.robotparser
 
 import pandas as pd
@@ -48,8 +49,12 @@ def test_papa_no_confunde_papaya():
 
 
 def test_solo_conserva_el_mercado_de_colima():
-    df = pd.DataFrame({"destino": ["Colima: Centros de distribución de Colima", "Jalisco: Mercado de Abasto de Guadalajara"],
-                       "precio_frec": ["20.00", "18.00"]})
+    df = pd.DataFrame(
+        {
+            "destino": ["Colima: Centros de distribución de Colima", "Jalisco: Mercado de Abasto de Guadalajara"],
+            "precio_frec": ["20.00", "18.00"],
+        }
+    )
     filtrado = sniim.solo_destino(df, "Colima:")
     assert list(filtrado["precio_frec"]) == ["20.00"]
 
@@ -66,10 +71,19 @@ def test_tabla_inexistente_devuelve_vacio():
 
 
 def test_denue_elimina_datos_personales():
-    df = pd.DataFrame([{
-        "CLEE": "x", "Nombre": "CAFETERIA EJEMPLO", "Razon_social": "JUAN PEREZ",
-        "Telefono": "3120000000", "Correo_e": "a@b.mx", "Sitio_internet": "", "Latitud": "19.2",
-    }])
+    df = pd.DataFrame(
+        [
+            {
+                "CLEE": "x",
+                "Nombre": "CAFETERIA EJEMPLO",
+                "Razon_social": "JUAN PEREZ",
+                "Telefono": "3120000000",
+                "Correo_e": "a@b.mx",
+                "Sitio_internet": "",
+                "Latitud": "19.2",
+            }
+        ]
+    )
     limpio = denue.quitar_datos_personales(df, ["Razon_social", "Telefono", "Correo_e", "Sitio_internet"])
     assert not {"Razon_social", "Telefono", "Correo_e", "Sitio_internet"} & set(limpio.columns)
     assert "Nombre" in limpio.columns and "Latitud" in limpio.columns

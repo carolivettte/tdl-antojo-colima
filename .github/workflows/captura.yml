@@ -73,6 +73,10 @@ jobs:
         if: always()
         run: python -m scripts.iso25012
 
+      - name: Observabilidad de datos (frescura, volumen, esquema, distribución, linaje)
+        if: always()
+        run: python -m scripts.observabilidad
+
       - name: Subir respaldo (90 días)
         if: always()
         uses: actions/upload-artifact@v4
@@ -91,7 +95,7 @@ jobs:
         run: |
           git config user.name "tdl-captura-bot"
           git config user.email "tdl-captura-bot@users.noreply.github.com"
-          git add data/bronce data/bitacora data/plata data/oro data/cuarentena docs/E1/diccionario_oro.md calidad/fiabilidad.md calidad/iso25012.md calidad/iso25012.json docs/etica/robots
+          git add data/bronce data/bitacora data/plata data/oro data/cuarentena docs/E1/diccionario_oro.md calidad/fiabilidad.md calidad/iso25012.md calidad/iso25012.json calidad/observabilidad.md docs/etica/robots
           git diff --cached --quiet || git commit -m "captura: ${{ github.event.inputs.modo || 'diaria' }} $(date -u +%Y-%m-%dT%H:%MZ)"
           git pull --rebase --autostash
           git push

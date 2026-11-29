@@ -1,8 +1,8 @@
 # Fiabilidad y disponibilidad de la captura
 
-Generado automáticamente por `scripts/fiabilidad.py` el 2026-11-28T22:29:38+00:00 a partir de `data/bitacora/ejecuciones.csv`. Se recalcula después de cada captura.
+Generado automáticamente por `scripts/fiabilidad.py` el 2026-11-29T08:54:28+00:00 a partir de `data/bitacora/ejecuciones.csv`. Se recalcula después de cada captura.
 
-Servicio medido: captura diaria del SNIIM en bronce. Periodo: 2026-11-09 a 2026-11-28T22:29+00:00 UTC (478.5 h).
+Servicio medido: captura diaria del SNIIM en bronce. Periodo: 2026-11-09 a 2026-11-29T08:54+00:00 UTC (488.9 h).
 
 Ventana que pide E1: 2026-11-06 a 2026-11-13. La captura programada empezó a operar el 2026-11-09: los días anteriores no había sistema que medir, así que la medición cubre 20 días y no 7.
 
@@ -14,9 +14,13 @@ Ventana que pide E1: 2026-11-06 a 2026-11-13. La captura programada empezó a op
 | Días exitosos | 19 | Ejecución programada con estado ok |
 | **Tasa de éxito por día** | **95.0 %** | exitosos / esperados (objetivo ≥ 95%: cumple) |
 | Fallas | 1 | Días sin ejecución programada o con error |
-| **MTBF** | **473.15 h** | tiempo en operación / fallas |
+| **MTBF** | **483.57 h** | tiempo en operación / fallas |
 | **MTTR** | **5.34 h** | tiempo de reparación total / fallas |
 | **Disponibilidad A** | **98.9 %** | MTBF / (MTBF + MTTR) |
+
+## Últimos 14 días (criterio del Sello TDL: disponibilidad ≥ 95 %)
+
+Del 2026-11-15 al 2026-11-29: 14 de 14 días exitosos (**100.0 %**), 0 fallas, **disponibilidad A = 100.0 %**.
 
 ## Fallas
 

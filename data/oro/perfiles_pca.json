@@ -1,0 +1,114 @@
+{
+  "unidad": "celda de 1 km con al menos 5 negocios",
+  "n": 219,
+  "variables": [
+    "log_negocios",
+    "pct_micro",
+    "log_dist_competidor",
+    "diversidad_giros",
+    "log_afluencia",
+    "pct_semifijos",
+    "pct_taquerias"
+  ],
+  "autovalores": [
+    2.5585,
+    1.7671,
+    0.8567,
+    0.8367,
+    0.4555,
+    0.329,
+    0.1965
+  ],
+  "varianza_explicada": [
+    0.3655,
+    0.2524,
+    0.1224,
+    0.1195,
+    0.0651,
+    0.047,
+    0.0281
+  ],
+  "cargas": {
+    "log_negocios": [
+      0.909,
+      0.0209,
+      -0.192,
+      0.1078,
+      0.0712,
+      -0.0139,
+      0.3457
+    ],
+    "pct_micro": [
+      -0.0977,
+      0.8355,
+      -0.1671,
+      -0.1464,
+      0.4848,
+      0.0808,
+      -0.0376
+    ],
+    "log_dist_competidor": [
+      -0.2664,
+      0.6072,
+      0.6352,
+      0.3338,
+      -0.0477,
+      -0.1789,
+      0.1061
+    ],
+    "diversidad_giros": [
+      0.812,
+      0.1759,
+      0.2801,
+      0.2331,
+      -0.0735,
+      0.3931,
+      -0.1306
+    ],
+    "log_afluencia": [
+      0.8665,
+      0.1489,
+      -0.1443,
+      0.169,
+      0.0107,
+      -0.3614,
+      -0.2164
+    ],
+    "pct_semifijos": [
+      -0.4914,
+      0.091,
+      -0.4556,
+      0.7325,
+      -0.0381,
+      0.0672,
+      -0.008
+    ],
+    "pct_taquerias": [
+      -0.0035,
+      0.799,
+      -0.2857,
+      -0.2697,
+      -0.4541,
+      0.025,
+      0.0196
+    ]
+  },
+  "nombres": {
+    "pc1": {
+      "variables_principales": {
+        "log_negocios": 0.909,
+        "log_afluencia": 0.867,
+        "diversidad_giros": 0.812
+      },
+      "nombre": "Centralidad comercial"
+    },
+    "pc2": {
+      "variables_principales": {
+        "pct_micro": 0.836,
+        "pct_taquerias": 0.799,
+        "log_dist_competidor": 0.607
+      },
+      "nombre": "Antojo de barrio"
+    }
+  }
+}

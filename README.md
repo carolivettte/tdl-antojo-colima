@@ -45,15 +45,25 @@ cp .env.example .env                    # y pega tu token en .env (no se sube a 
 python -m scripts.captura historico     # serie histórica (una vez)
 python -m scripts.captura diaria        # captura del día
 python -m scripts.captura geo           # afluencia del DENUE + Marco Geoestadístico (E2)
-python -m pipeline.ejecutar             # bronce -> plata (puerta de calidad) -> oro -> pronóstico
+python -m pipeline.ejecutar             # bronce -> plata (puerta de calidad) -> oro -> perfiles PCA -> pronóstico
+                                        # (incremental: si nada cambió no recalcula; --forzar reconstruye)
 python -m scripts.respaldo              # respaldo de bronce con restauración de prueba
 python -m scripts.fiabilidad            # tasa de éxito, MTBF, MTTR y disponibilidad
 python -m scripts.iso25012              # calidad de los datos de oro (ISO/IEC 25012)
 python -m scripts.rastrear precios_mensuales --donde insumo=limon mes=2026-11   # linaje oro -> bronce
 pytest -q --cov=pipeline && ruff check . && pip-audit -r requirements.txt
 
+# E3
+python -m scripts.observabilidad        # 5 pilares de observabilidad de datos
+python -m scripts.reproducir            # reconstruye oro desde bronce en una copia limpia y compara
+python -m scripts.sello                 # evidencia del Sello TDL
+python -m scripts.retrospectiva_psp     # retrospectiva PSP de E0 a E3
+python -m scripts.publicar_dataset      # empaqueta el dataset (dist/) con datasheet y licencia CC BY 4.0
+
 pip install -r tablero/requirements.txt
 streamlit run tablero/app.py            # tablero en http://localhost:8501
 ```
 
-En GitHub, el token vive en **Settings → Secrets and variables → Actions → `INEGI_TOKEN`** y la captura corre sola todos los días (`.github/workflows/captura.yml`): captura, puerta de calidad, capa oro, respaldo y fiabilidad, sin intervención.
+En GitHub, el token vive en **Settings → Secrets and variables → Actions → `INEGI_TOKEN`** y la captura corre sola todos los días (`.github/workflows/captura.yml`): captura, puerta de calidad, capa oro, respaldo, fiabilidad y observabilidad, sin intervención.
+
+**Datos abiertos:** la capa oro se publica como dataset con licencia CC BY 4.0 ([LICENSE-DATOS.md](LICENSE-DATOS.md), [datasheet](docs/E3/datasheet.md), [cómo citar](CITATION.cff)).

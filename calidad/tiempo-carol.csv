@@ -26,3 +26,12 @@ fecha,inicio,fin,interrupcion_min,fase,actividad
 2026-11-20,08:05,08:42,15,pruebas,Pipeline con datos reales; defecto 22 (faltaban consultorios publicos); recaptura con 1235 puntos y misma huella SHA-256 del Marco
 2026-11-20,08:42,08:52,0,codificacion,Linaje oro a bronce con SHA-256; rastreador; pestana Mapa del tablero; ISO 25012; diccionario de oro y declaracion de etica; defectos 24 a 29
 2026-11-20,08:52,09:21,0,revision,Verificacion local de la parte geoespacial (robots.txt; pipeline; ISO 25012; rastreo; pruebas y ruff) y 6 commits en carol/e2-geo
+2026-11-24,17:10,17:50,5,planeacion,Plan de E3 con la rubrica del PDF y la asignacion; reparto de tareas; estimaciones de E3 en calidad/estimaciones.csv
+2026-11-25,16:40,18:05,10,diseno,Diseno de la optimizacion: medicion base del pipeline y de la captura; deduplicacion de bronce; corrida incremental; parser robusto del SNIIM
+2026-11-25,18:05,19:40,10,codificacion,Deduplicacion por SHA-256 en bronce; huella de entrada del pipeline; parser con reparacion de mojibake y deteccion de paginas truncadas con reintento; linaje vectorizado
+2026-11-26,16:30,17:45,5,pruebas,Pruebas de optimizacion (6); scripts/medir_optimizacion.py con worktrees antes y despues; laboratorio/optimizacion_captura.py; defectos 42 a 45
+2026-11-26,17:50,19:20,10,codificacion,Datasheet del dataset; LICENSE-DATOS (CC BY 4.0); CITATION.cff; scripts/publicar_dataset.py con datapackage.json y SHA256SUMS
+2026-11-27,12:30,13:40,10,codificacion,Reproducibilidad (scripts/reproducir.py y paso de CI); ventana de 14 dias en fiabilidad; scripts/sello.py; autoauditoria E3; defectos 46 a 48
+2026-11-27,13:40,14:10,0,revision,Revision de la optimizacion y del dataset contra la rubrica; regeneracion de oro con el codigo de E3 y reproducibilidad en verde
+2026-11-29,02:15,02:45,0,revision,Auditoria cruzada al Observatorio de Vivienda (etiqueta e2): 11 puntos de ISO 25010 y 25012 sobre copia limpia; reporte con 10 hallazgos
+2026-11-29,02:45,02:58,0,pruebas,Mediciones en equipo local: optimizacion de captura y pipeline; reproducibilidad 12 de 12; fiabilidad y Sello 6 de 6; defectos 53 y 54

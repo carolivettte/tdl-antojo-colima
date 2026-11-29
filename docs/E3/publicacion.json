@@ -1,0 +1,21 @@
+{
+  "version": "1.0.0",
+  "archivo": "antojo-colima-dataset-v1.0.0.zip",
+  "bytes": 128406,
+  "sha256_zip": "15eb09a7be562267c6de6085a2e99d5e0bb852347b0ab08c1eab69a99c73cc8e",
+  "tablas": {
+    "indice_costo_taco": 80,
+    "precios_mensuales": 661,
+    "pronostico": 83,
+    "comparacion_modelos": 4,
+    "dim_insumo": 8,
+    "dim_municipio": 10,
+    "competencia_municipio": 116,
+    "geo_municipios": 10,
+    "geo_zonas": 254,
+    "geo_puntos": 3278,
+    "perfiles_celdas": 219,
+    "linaje": 44
+  },
+  "generado_utc": "2026-11-27T19:48:54+00:00"
+}

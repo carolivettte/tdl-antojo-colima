@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "Si usas este conjunto de datos, cítalo así."
+type: dataset
+title: "Observatorio Antojo Colima: costo de insumos y competencia de la comida en Colima"
+version: 1.0.0
+date-released: 2026-11-30
+license: CC-BY-4.0
+repository-code: "https://github.com/carolivettte/tdl-antojo-colima"
+url: "https://tdl-antojo-colima.streamlit.app/"
+authors:
+  - family-names: "Rodríguez Lepe"
+    given-names: "Carol Ivette"
+  - family-names: "Jiménez Cuevas"
+    given-names: "Avlix Eduardo"
+keywords:
+  - Colima
+  - precios de alimentos
+  - SNIIM
+  - DENUE
+  - datos abiertos
+abstract: >-
+  Precios mensuales de 8 insumos de la canasta taquera en los Centros de distribución de Colima (SNIIM, desde
+  2020), Índice de Costo del Taco con pronóstico, competencia de negocios de comida (DENUE), capa geoespacial
+  con escuelas y centros de salud, y perfiles multivariados por zona de 1 km. Sin datos personales; cada fila
+  rastreable hasta su archivo de origen.

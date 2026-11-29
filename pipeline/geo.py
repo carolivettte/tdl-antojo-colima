@@ -34,6 +34,7 @@ from shapely.validation import make_valid
 
 from extractores.config import DATA, cargar_config
 from pipeline.catalogos import LATITUD, LONGITUD, MUNICIPIOS
+from pipeline.linaje import unir_origenes
 
 CRS_GEOGRAFICO = "EPSG:4326"
 CLAVES_ESPERADAS = {"06" + c for c in MUNICIPIOS}
@@ -143,7 +144,7 @@ def _puntos(df: pd.DataFrame, categoria: pd.Series) -> gpd.GeoDataFrame:
 
 
 def _origenes(serie: pd.Series) -> str:
-    return ";".join(sorted(set(serie.dropna().astype(str))))
+    return unir_origenes(serie)
 
 
 def construir_geo(datos: Path = DATA) -> dict:

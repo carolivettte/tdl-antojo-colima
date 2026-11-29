@@ -24,7 +24,7 @@ import pandas as pd
 
 from extractores.config import DATA, RAIZ
 from pipeline.catalogos import MUNICIPIOS, PRODUCTOS_SNIIM
-from pipeline.linaje import separar_origenes, unir_origenes
+from pipeline.linaje import origenes_por_grupo, separar_origenes, unir_origenes
 
 ORO = DATA / "oro"
 DICCIONARIO = RAIZ / "docs" / "E1" / "diccionario_oro.md"
@@ -44,15 +44,10 @@ def linaje_por(df: pd.DataFrame, claves) -> pd.DataFrame:
     """archivos_bronce + rango de fechas de ingesta por grupo, a partir de las columnas de plata."""
     captura = pd.to_datetime(df["capturado_utc"], utc=True, errors="coerce")
     tmp = df.assign(_captura=captura)
-    salida = (
-        tmp.groupby(claves)
-        .agg(
-            archivos_bronce=("archivo_origen", unir_origenes),
-            ingesta_min=("_captura", "min"),
-            ingesta_max=("_captura", "max"),
-        )
-        .reset_index()
-    )
+    # Optimización E3: mínimo y máximo con las funciones nativas de pandas y los orígenes en una sola pasada.
+    salida = tmp.groupby(claves).agg(ingesta_min=("_captura", "min"), ingesta_max=("_captura", "max"))
+    salida.insert(0, "archivos_bronce", origenes_por_grupo(tmp, claves).reindex(salida.index))
+    salida = salida.reset_index()
     for c in ("ingesta_min", "ingesta_max"):
         salida[c] = salida[c].dt.strftime("%Y-%m-%dT%H:%M:%SZ")
     return salida
@@ -100,10 +95,7 @@ def precios_mensuales(plata: pd.DataFrame) -> pd.DataFrame:
         for c, como in (("archivos_bronce", None), ("ingesta_min", "min"), ("ingesta_max", "max")) if con_linaje else ():
             antes, despues = g[c].ffill(), g[c].bfill()
             if como is None:
-                g[c] = [
-                    unir_origenes(pd.Series(separar_origenes(a) + separar_origenes(b)))
-                    for a, b in zip(antes, despues, strict=True)
-                ]
+                g[c] = [unir_origenes(separar_origenes(a) + separar_origenes(b)) for a, b in zip(antes, despues, strict=True)]
             else:
                 g[c] = pd.concat([antes, despues], axis=1).agg(como, axis=1)
         partes.append(g.reset_index())
@@ -147,7 +139,7 @@ def indice_costo_taco(mensual: pd.DataFrame, anio_base: int = ANIO_BASE) -> pd.D
     salida["insumos_imputados"] = salida["mes"].map(imputados).astype(object).fillna("")
     if "archivos_bronce" in mensual.columns:
         lin = mensual.groupby("mes").agg(
-            archivos_bronce=("archivos_bronce", lambda s: unir_origenes(pd.Series([a for v in s for a in separar_origenes(v)]))),
+            archivos_bronce=("archivos_bronce", lambda s: unir_origenes(a for v in s for a in separar_origenes(v))),
             ingesta_min=("ingesta_min", "min"),
             ingesta_max=("ingesta_max", "max"),
         )
@@ -311,6 +303,30 @@ DESCRIPCIONES.update(
             "presion_demanda": "afluencia / (taquerías registradas + 1).",
             "categoria_zona": "alta, media o baja por terciles; afluencia insuficiente si hay menos de 3 puntos.",
             **LINAJE_COLS,
+        },
+        "perfiles_celdas": {
+            "_tabla": "E3: matriz multivariada por celda de 1 km (7 variables), componentes principales y perfil.",
+            "celda": "Identificador de la celda (columna_fila en km de UTM 13N).",
+            "grupo": "Grupo de E0: Colima, Villa de Álvarez, Manzanillo, Tecomán o Resto del estado.",
+            "municipio_clave": "Municipio donde cae el centro de la celda (Marco Geoestadístico).",
+            "latitud": "Latitud del centro de la celda (WGS84).",
+            "longitud": "Longitud del centro de la celda (WGS84).",
+            "negocios": "Negocios de preparación de alimentos (DENUE 722) en la celda.",
+            "afluencia": "Escuelas y centros de salud en la celda.",
+            "dist_competidor_m": "Distancia media de cada negocio a su competidor más cercano (m).",
+            "log_negocios": "ln(negocios).",
+            "pct_micro": "% de negocios con 0 a 5 personas.",
+            "log_dist_competidor": "ln(distancia media al competidor más cercano).",
+            "diversidad_giros": "Entropía de Shannon de los tipos de negocio (0 = un solo giro).",
+            "log_afluencia": "ln(1 + afluencia).",
+            "pct_semifijos": "% de negocios semifijos.",
+            "pct_taquerias": "% de negocios que son taquerías.",
+            "pc1": "Puntaje en el componente 1 (Centralidad comercial).",
+            "pc2": "Puntaje en el componente 2 (Antojo de barrio).",
+            "perfil": "Cuadrante del mapa de perfiles (alto o bajo en cada componente).",
+            "fuente": "Fuente de origen con su organismo.",
+            "archivos_bronce": "Linaje: archivos de data/bronce de los que sale la fila (separados por ;).",
+            "capturado_utc": "Linaje: fecha y hora UTC de ingesta más reciente de los negocios de la celda.",
         },
         "geo_puntos": {
             "_tabla": "Puntos para el mapa, sin nombres ni domicilios.",
