@@ -10,6 +10,7 @@ data/oro/comparacion_modelos.csv (contrato en docs/E1/diccionario_oro.md).
 """
 
 import json
+import math
 from pathlib import Path
 
 import altair as alt
@@ -271,6 +272,15 @@ def leyenda(items: list[tuple[str, str]]) -> None:
 
 VISTA = pdk.ViewState(latitude=19.1, longitude=-103.95, zoom=8.3)
 
+
+def vista_de(puntos: pd.DataFrame) -> pdk.ViewState:
+    """Centra el mapa en las zonas elegidas para que siempre se vean al abrir la pestaña."""
+    if puntos.empty:
+        return VISTA
+    lado = max(puntos["latitud"].max() - puntos["latitud"].min(), puntos["longitud"].max() - puntos["longitud"].min())
+    zoom = min(12.0, max(7.6, math.log2(1.6 / max(lado, 0.01)) + 7.6))
+    return pdk.ViewState(latitude=puntos["latitud"].mean(), longitude=puntos["longitud"].mean(), zoom=zoom)
+
 with tab_mapa:
     if not len(geo_mun):
         st.info("Todavía no hay capa geoespacial: corre `python -m scripts.captura geo` y luego el pipeline.")
@@ -486,7 +496,7 @@ with tab_perf:
                             pickable=True,
                         )
                     ],
-                    initial_view_state=VISTA,
+                    initial_view_state=vista_de(mp),
                     map_provider="carto",
                     map_style="light",
                     tooltip={
