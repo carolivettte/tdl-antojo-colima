@@ -41,7 +41,11 @@ def criticos_abiertos() -> tuple[int | None, str]:
     ruta = CALIDAD / "auditoria-E3.md"
     if not ruta.exists():
         return None, "Falta calidad/auditoria-E3.md"
-    filas = [f for f in ruta.read_text(encoding="utf-8").splitlines() if re.match(r"^\| *(AE|AP|H)-?\d+", f)]
+    texto = ruta.read_text(encoding="utf-8")
+    # La sección 2 son los hallazgos que NOSOTROS levantamos al otro equipo: no son nuestros y no cuentan.
+    if "## 2." in texto and "## 3." in texto:
+        texto = texto[: texto.index("## 2.")] + texto[texto.index("## 3.") :]
+    filas = [f for f in texto.splitlines() if re.match(r"^\| *(AC|AE|AP|H)-?\d+", f)]
     criticos = [f for f in filas if re.search(r"\|\s*\**cr[ií]tico\**\s*\|", f, re.I)]
     abiertos = [f for f in criticos if not re.search(r"\|\s*\**cerrado", f, re.I)]
     return len(abiertos), f"{len(filas)} hallazgos registrados, {len(criticos)} críticos, {len(abiertos)} críticos abiertos"

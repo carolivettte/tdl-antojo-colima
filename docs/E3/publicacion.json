@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "archivo": "antojo-colima-dataset-v1.0.0.zip",
-  "bytes": 128406,
-  "sha256_zip": "15eb09a7be562267c6de6085a2e99d5e0bb852347b0ab08c1eab69a99c73cc8e",
+  "bytes": 132222,
+  "sha256_zip": "8180293c3a8fd15cca67b44089391b0623e1814d748ca57306f8e37ce1d5d997",
   "tablas": {
     "indice_costo_taco": 80,
     "precios_mensuales": 661,
@@ -15,7 +15,7 @@
     "geo_zonas": 254,
     "geo_puntos": 3278,
     "perfiles_celdas": 219,
-    "linaje": 44
+    "linaje": 49
   },
-  "generado_utc": "2026-11-27T19:48:54+00:00"
+  "generado_utc": "2026-11-29T20:58:06+00:00"
 }

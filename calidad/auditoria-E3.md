@@ -10,13 +10,28 @@ Quality Lead E3: Carol Ivette Rodríguez Lepe. Mismo proceso que en E2 (ISO 9001
 
 ## 1. Auditoría de nuestro sistema por otro equipo
 
-*Versión auditada:* etiqueta `e2` · *Estado:* **esperando el reporte del equipo que nos audita**
+| | |
+|---|---|
+| Equipo auditor | David Cuevas Farías · Nancy Haide Vázquez Ávalos, *Observatorio de Vivienda y Costos de Colima* |
+| Versión auditada | Etiqueta `e2`, commit `a671c26` |
+| Fecha del reporte | 29 de noviembre de 2026 |
+| Reporte recibido | [auditoria-recibida-observatorio-vivienda.md](auditoria-recibida-observatorio-vivienda.md) (copia sin cambios del que nos entregaron) |
+| Resultado | **0 críticos, 0 mayores, 1 menor** y 4 observaciones sin no conformidad |
 
-Cada hallazgo que nos entreguen se copia a esta tabla con su acción correctiva, el commit, la evidencia y su estado. Ningún hallazgo **Crítico** puede quedar abierto al crear la etiqueta `e3`.
+### 1.1 Hallazgos recibidos y su cierre
 
 | ID | Hallazgo recibido | Criterio | Severidad | Evidencia del auditor | Acción correctiva y commit | Evidencia del cierre | Estado |
 |---|---|---|---|---|---|---|---|
-| | *(se llena al recibir su reporte)* | | | | | | |
+| AC-01 | El tablero usa `use_container_width=True`, parámetro obsoleto en Streamlit 1.67.0; genera advertencias | ISO 25010 · Mantenibilidad | Menor | `tablero/app.py` (9 usos en `e2`); advertencias en `AppTest` | Los 14 usos actuales (9 de E2 y 5 de la pestaña Perfiles de E3) se cambiaron a `width="stretch"`; `tablero/requirements.txt` ahora pide `streamlit>=1.50`, que acepta ese parámetro. Commit "E3: cierre de la auditoría cruzada" | `Select-String -Path tablero\app.py -Pattern use_container_width` ya no encuentra nada; `AppTest` abre las **6 pestañas** con 0 excepciones y sin advertencias | Cerrado |
+
+### 1.2 Observaciones del auditor (sin no conformidad) y qué hicimos
+
+| # | Observación | Qué hicimos | Evidencia | Estado |
+|---|---|---|---|---|
+| O-1 | La tasa diaria histórica fue de 14/15 = 93.3 %, debajo del 95 %; conviene evidencia de quién dispara cada corrida | El incidente del 9 de noviembre está cerrado desde E2 con el disparador externo. En Actions, el nombre de cada corrida dice su origen (*programada*, *cron externo* o *manual*; `run-name` de `captura.yml`). En la ventana del Sello (los últimos 14 días) la disponibilidad es de 14 de 14 días | `data/bitacora/fiabilidad.json` → `ultimos_14_dias`; [fiabilidad.md](fiabilidad.md); pestaña Actions del repositorio | Atendida |
+| O-2 | Cobertura heterogénea: 88.79 % en `pipeline` contra 60 % al sumar extractores y laboratorio; faltan pruebas del orquestador `pipeline/ejecutar.py` | Se agregaron 5 pruebas del orquestador (orden de los pasos, corrida incremental, `--forzar`, umbral de `--verificar` y tolerancia a falla del pronóstico): `pipeline/ejecutar.py` pasa de 31 % a 84 %. Con `extractores` y `pipeline` juntos la cobertura es de 76 % | `tests/test_ejecutar.py`; `pytest --cov=pipeline --cov=extractores` | Atendida |
+| O-3 | Una zona de `geo_zonas.csv` (celda `572_2109`) sin `municipio_clave` | El centro de esa celda cae en el mar, frente a Manzanillo. **Política nueva:** si el centro de una celda no cae en ningún municipio, se le asigna el municipio donde está la mayoría de sus negocios (que sí caen dentro del Marco); no se inventa una clave. La celda quedó en Manzanillo (06007) | `pipeline/geo.py`; `geo_zonas.csv` con 0 claves vacías | Cerrada |
+| O-4 | Distinguir la fecha y la definición de cada métrica de fiabilidad | En E3 [fiabilidad.md](fiabilidad.md) separa la tasa de éxito, MTBF/MTTR con disponibilidad y la ventana de 14 días del Sello, cada una con su periodo | [fiabilidad.md](fiabilidad.md) | Atendida |
 
 ## 2. Auditoría que hicimos al otro equipo
 

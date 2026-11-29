@@ -27,7 +27,7 @@ En CMMI V3.0 (ISACA, 2023) cada área de práctica se evalúa en niveles de capa
 | Data Quality (DQ) | Pandera en la puerta, cuarentena, ISO 25012 medido, observabilidad de 5 pilares | 2 | Los umbrales de calidad no salen de requisitos de los usuarios, los fijamos nosotros |
 | Data Management (DM) | Medallón bronce/plata/oro, linaje SHA-256, diccionario, datasheet, dataset con licencia | 2 | No hay política de retención ni de versiones del dataset más allá de v1.0.0 |
 | Configuration Management (CM) | git, ramas por persona, PR, etiquetas por entrega | 2 | Sin auditoría de configuración (qué versión exacta corre en Streamlit Cloud) |
-| Verification and Validation (VV) | 64 pruebas, cobertura 88 %, CI, reproducibilidad | 2 | La validación con usuarios reales (taqueros) no se ha hecho |
+| Verification and Validation (VV) | 69 pruebas, cobertura 86 %, CI, reproducibilidad | 2 | La validación con usuarios reales (taqueros) no se ha hecho |
 | Peer Reviews (PR) | Revisión cruzada en los PR; auditoría cruzada en E3 | 1 | No hay lista de verificación ni se mide el rendimiento de la revisión de pares |
 | Estimating (EST) | `calidad/estimaciones.csv` desde E3 | 1 | Sin datos históricos de E0 a E2; no hay método de estimación documentado |
 | Planning (PLAN) / Monitor and Control (MC) | Plan por entrega, Quality Lead | 1 | No se compara avance real contra plan durante la etapa |

@@ -39,6 +39,7 @@ Detalle: [tiempo-carol.csv](../calidad/tiempo-carol.csv) · [tiempo-avlix.csv](.
 * **Las gráficas del PCA no se leían** (Avlix 49 y 50). Las etiquetas del biplot y los nombres de los centroides se encimaban. Se pusieron desplazamientos y una gráfica aparte con zoom.
 * **Un número mal copiado** (Avlix 51). El texto decía p = 0.0002 y el resultado era 0.0004. Desde entonces, los números del texto se generan desde el resultado.
 * **No llegaron los formularios de la auditoría.** El profesor Mónico no subió formularios, así que la auditoría cruzada se hizo con el formato que pide el PDF: hallazgos con severidad, evidencia y recomendación. Al *Observatorio de Vivienda y Costos de Colima* le encontramos 0 críticos, 5 mayores y 5 menores. Lo más útil fue reconstruir sus 564 filas de oro desde bronce: todas coinciden, pero así descubrimos que su oro se quedó en la captura del 12 de noviembre.
+* **La auditoría que nos hicieron.** El otro equipo nos encontró 1 hallazgo menor: un parámetro de Streamlit que ya está obsoleto. Lo cerramos y atendimos también sus 4 observaciones, aunque no eran no conformidades. De ahí salieron pruebas para el orquestador del pipeline y una regla para las celdas cuyo centro cae en el mar.
 * **La primera alerta de observabilidad parecía un error y no lo era.** El tomate saladette subió de 18 a 41 pesos el kilo entre el 10 y el 13 de noviembre. Se revisó en bronce, todas las capturas coinciden, y es un cambio real del mercado.
 
 ## 5. ¿Qué aprendimos de cada materia?
@@ -55,4 +56,4 @@ Detalle: [tiempo-carol.csv](../calidad/tiempo-carol.csv) · [tiempo-avlix.csv](.
 * [optimizacion.md](E3/optimizacion.md) · [calidad/optimizacion/](../calidad/optimizacion/).
 * [datasheet.md](E3/datasheet.md) · Release `dataset-v1.0.0` · [LICENSE-DATOS.md](../LICENSE-DATOS.md).
 * [auditoria-E3.md](../calidad/auditoria-E3.md) · [modelos-proceso.md](../calidad/modelos-proceso.md) · [retrospectiva-psp.md](../calidad/retrospectiva-psp.md) · [tendencia-observabilidad.md](../calidad/tendencia-observabilidad.md) · [sello-tdl.md](../calidad/sello-tdl.md).
-* Defectos E3: Carol 42 a 48, Avlix 49 a 52 en los registros PSP.
+* Defectos E3: Carol 42 a 48, 53, 54 y 57; Avlix 49 a 52, 55 y 56 en los registros PSP.
