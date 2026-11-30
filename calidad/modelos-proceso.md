@@ -25,7 +25,7 @@ En CMMI V3.0 (ISACA, 2023) cada área de práctica se evalúa en niveles de capa
 | Área de práctica | Evidencia | Nivel | Brecha concreta |
 |---|---|---|---|
 | Data Quality (DQ) | Pandera en la puerta, cuarentena, ISO 25012 medido, observabilidad de 5 pilares | 2 | Los umbrales de calidad no salen de requisitos de los usuarios, los fijamos nosotros |
-| Data Management (DM) | Medallón bronce/plata/oro, linaje SHA-256, diccionario, datasheet, dataset con licencia | 2 | No hay política de retención ni de versiones del dataset más allá de v1.0.0 |
+| Data Management (DM) | Medallón bronce/plata/oro, linaje SHA-256, diccionario, datasheet, dataset con licencia | 2 | Ya hay versionado semántico con notas de versión (v1.0.0 y v1.0.1), pero no hay política de retención de bronce |
 | Configuration Management (CM) | git, ramas por persona, PR, etiquetas por entrega | 2 | Sin auditoría de configuración (qué versión exacta corre en Streamlit Cloud) |
 | Verification and Validation (VV) | 69 pruebas, cobertura 86 %, CI, reproducibilidad | 2 | La validación con usuarios reales (taqueros) no se ha hecho |
 | Peer Reviews (PR) | Revisión cruzada en los PR; auditoría cruzada en E3 | 1 | No hay lista de verificación ni se mide el rendimiento de la revisión de pares |
@@ -35,6 +35,8 @@ En CMMI V3.0 (ISACA, 2023) cada área de práctica se evalúa en niveles de capa
 | Causal Analysis and Resolution (CAR) | Retrospectiva PSP por fase y tipo de defecto | 1 | El análisis de causas se hizo una vez, al final; no hay acciones medidas en la siguiente etapa todavía |
 | Managing Security Threats and Vulnerabilities (MST) | gitleaks, pip-audit, token como secreto de GitHub | 2 | No hay revisión periódica de dependencias fuera de la CI |
 | Managing Performance and Measurement (MPM) | Fiabilidad, ISO 25010/25012, optimización medida | 2 | Las métricas no están ligadas a objetivos de negocio con metas por etapa |
+
+**Nivel de madurez.** En CMMI, el nivel de madurez 2 exige todas las áreas de nivel 2 al menos en capacidad 2. Estimación (EST), Planeación y seguimiento (PLAN y MC) y Revisión de pares (PR) siguen en capacidad 1. Por eso el equipo está en **nivel de madurez 1 (Inicial)**, aunque las áreas propias de un observatorio de datos (DQ, DM, CM, VV) ya están en capacidad 2. Para llegar al nivel 2 basta con cerrar las tres brechas que siguen.
 
 **Brechas prioritarias (las tres que más valor darían):**
 
