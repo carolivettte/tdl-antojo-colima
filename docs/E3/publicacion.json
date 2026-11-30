@@ -1,8 +1,8 @@
 {
-  "version": "1.0.0",
-  "archivo": "antojo-colima-dataset-v1.0.0.zip",
-  "bytes": 132222,
-  "sha256_zip": "8180293c3a8fd15cca67b44089391b0623e1814d748ca57306f8e37ce1d5d997",
+  "version": "1.0.1",
+  "archivo": "antojo-colima-dataset-v1.0.1.zip",
+  "bytes": 130092,
+  "sha256_zip": "ac7d3fec96ea0d359b49910f0efe5b31eec194ac80fceb4e4610b0b3d26914c2",
   "tablas": {
     "indice_costo_taco": 80,
     "precios_mensuales": 661,
@@ -17,5 +17,5 @@
     "perfiles_celdas": 219,
     "linaje": 49
   },
-  "generado_utc": "2026-11-29T20:58:06+00:00"
+  "generado_utc": "2026-11-30T19:43:04+00:00"
 }
