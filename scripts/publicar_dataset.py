@@ -13,7 +13,7 @@ Antes de empaquetar verifica: que ninguna tabla tenga columnas personales, que e
 todas las columnas estén descritas. Si algo falla, no publica.
 
 Uso:
-    python -m scripts.publicar_dataset --version 1.0.0
+    python -m scripts.publicar_dataset --version 1.0.1
 """
 
 from __future__ import annotations
@@ -96,7 +96,7 @@ def recurso(nombre: str, df: pd.DataFrame, contenido: bytes) -> dict:
 
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--version", default="1.0.0")
+    ap.add_argument("--version", default="1.0.1")
     a = ap.parse_args(argv)
     oro = DATA / "oro"
     tablas = {n: pd.read_csv(oro / f"{n}.csv") for n in TABLAS if (oro / f"{n}.csv").exists()}

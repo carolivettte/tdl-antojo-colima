@@ -49,6 +49,14 @@ def main() -> None:
         "",
         "## 1. Qué se optimizó y por qué",
         "",
+        "**Punto de partida: la combinación ganadora del experimento de E2.** El experimento 2³ de E2 encontró que la "
+        "mejor configuración del extractor es 4 procesos + `lxml` + CSV. El parser `lxml` se aplicó a la captura desde "
+        "E2: es la diferencia entre las columnas *E1* y *Antes* de la sección 3, que bajó las filas mal leídas sin aviso "
+        f"de {m1['pct_mal_leidas_silencio']:.1f} % a {ma['pct_mal_leidas_silencio']:.1f} %. Los 4 procesos no se aplican "
+        "a la captura en línea, porque el compromiso ético de E0 es una petición a la vez con pausa; se miden en "
+        "laboratorio (última columna). En E3 se atacó lo que quedaba: los errores que `lxml` todavía dejaba pasar y "
+        "el trabajo repetido.",
+        "",
         "Antes de optimizar se midió dónde se iba el tiempo y dónde aparecían errores (versión *antes*: commit "
         f"`{p['antes_commit']}`, el pipeline de E2 con el análisis multivariado de E3). De ahí salieron cuatro cambios "
         f"(versión *después*: commit `{p['despues_commit']}`):",

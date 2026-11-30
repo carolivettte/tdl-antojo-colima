@@ -32,7 +32,7 @@ data/oro/      modelo integrado, capa geoespacial (geo_*) y catálogo de linaje 
 data/bitacora/ ejecuciones de la captura, puerta de calidad, respaldos y fiabilidad
 laboratorio/   cuadernos: pronóstico (E1), experimento (E2) y multivariado (E3); la limpieza de E1 está en docs/E1/limpieza.ipynb
 tablero/       tablero Streamlit (tablero/app.py)
-calidad/       registros PSP de tiempo y defectos, objetivos de calidad
+calidad/       PSP (tiempo, defectos, estimaciones), auditorías, ISO 25010/25012, modelos de proceso, Sello TDL y optimización
 docs/          fichas de entrega, propuesta, relatorías y ética
 tests/         pruebas automáticas
 ```

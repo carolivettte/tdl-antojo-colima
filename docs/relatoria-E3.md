@@ -1,59 +1,58 @@
-# Relatoría E3 · Capa oro, optimización y dataset publicado
+# Relatoría E3 · Observatorio Antojo Colima
 
-Carol Ivette Rodríguez Lepe · Avlix Eduardo Jiménez Cuevas · 24 al 30 de noviembre de 2026 · Quality Lead: Carol
+Equipo: Carol Ivette Rodríguez Lepe · Avlix Eduardo Jiménez Cuevas · Periodo: 24 al 30 de noviembre de 2026 · Quality Lead: Carol
 
-## 1. ¿Qué nos propusimos?
+## 1. Qué nos propusimos
 
-1. Darle al taquero un **mapa de perfiles de competencia**: resumir varias variables de cada zona en pocas dimensiones con nombre de negocio y probar si los municipios son distintos.
-2. **Optimizar el pipeline midiendo antes y después** en tiempo, memoria, errores y calidad del resultado.
-3. **Publicar el dataset** con licencia abierta y una datasheet, y reunir la evidencia del **Sello TDL**.
-4. Cerrar el ciclo de calidad: cierre de auditoría, autoevaluación MoProSoft y CMMI, retrospectiva PSP con datos propios y una tendencia aplicada.
+Resumir 7 variables de competencia por zona en dos dimensiones con nombre de negocio y probar con MANOVA si los 5 grupos de E0 difieren (α = 0.05); bajar tiempo y errores de la captura, medidos antes y después; publicar el dataset con licencia abierta, y cumplir los 6 criterios del Sello TDL con 0 hallazgos críticos abiertos.
 
-## 2. ¿Qué hicimos?
+## 2. Qué hicimos (cronología con fechas, responsable y horas)
 
-| Fecha y hora | Quién | Qué | Tiempo |
+| Fecha | Quién | Qué | Horas |
 |---|---|---|---|
-| 24 nov 17:10–17:50 | Carol y Avlix | Plan de E3 contra el PDF y la asignación; reparto; estimación de cada tarea | 35 min cada quien |
-| 25 nov 16:40–19:40 | Carol | Medición base; diseño y código de deduplicación, corrida incremental y lectura robusta del SNIIM | 2 h 40 min |
-| 25 nov 20:10–22:20 | Avlix | Módulo multivariado (Mardia, Henze-Zirkler, PCA, Box, Pillai, permutaciones) y sus 8 pruebas | 2 h |
-| 26 nov 16:30–19:20 | Carol | Pruebas y scripts de medición; datasheet, licencia, cita y script de publicación | 2 h 30 min |
-| 26 nov 20:00–22:30 | Avlix | Cuaderno de estadística y pestaña Perfiles del tablero | 2 h 15 min |
-| 27 nov 12:30–14:10 | Carol | Reproducibilidad en CI, Sello, autoauditoría E3, revisión contra la rúbrica | 1 h 30 min |
-| 27 nov 12:30–14:05 | Avlix | Retrospectiva PSP, observabilidad de datos, revisión del cuaderno y del tablero | 1 h 35 min |
+| 24 nov | Ambos | Plan, reparto y estimación de cada tarea | 0.6 c/u |
+| 25 nov | Carol | Medición base; deduplicación, corrida incremental y lectura robusta del SNIIM | 2.7 |
+| 25 nov | Avlix | Módulo multivariado y 8 pruebas | 2.0 |
+| 26 nov | Carol | Scripts de medición; datasheet, licencia, cita y publicación | 2.5 |
+| 26 nov | Avlix | Cuaderno de estadística y pestaña Perfiles | 2.3 |
+| 27 nov | Carol | Reproducibilidad en CI, Sello y autoauditoría | 1.5 |
+| 27 nov | Avlix | Retrospectiva PSP y observabilidad de datos | 1.5 |
+| 29 nov | Carol | Auditoría al otro equipo; mediciones finales; cierre de la auditoría recibida; revisión final contra el PDF | 2.1 |
+| 29 nov | Avlix | Mapa centrado en las zonas elegidas; cierre del hallazgo AC-01 | 0.5 |
 
-Detalle: [tiempo-carol.csv](../calidad/tiempo-carol.csv) · [tiempo-avlix.csv](../calidad/tiempo-avlix.csv) · [estimaciones.csv](../calidad/estimaciones.csv). El código se escribió con apoyo de un asistente de IA (declarado en la ficha).
+Lo del 24 al 27 se trabajó en una rama local y se integró el 29 (`8d0d5a1`, `1e9f835`, `13f4bca`). Total: Carol 9.3 h, Avlix 6.8 h ([tiempo-carol.csv](../calidad/tiempo-carol.csv), [tiempo-avlix.csv](../calidad/tiempo-avlix.csv)).
 
-## 3. ¿Qué decidimos y por qué?
+## 3. Qué decidimos y por qué (alternativas descartadas)
 
-1. **Zonas de 1 km en lugar de municipios.** Con 10 municipios y 7 variables no hay grados de libertad para una MANOVA. Las 219 celdas con al menos 5 negocios sí los dan, y los municipios quedan como factor (Colima, Villa de Álvarez, Manzanillo, Tecomán y el resto del estado, los mismos grupos de E0).
-2. **Pillai y permutaciones en vez de confiar en Wilks.** La normalidad multivariada se rechaza con Mardia y Henze-Zirkler, aun transformando y quitando atípicas, y Box rechaza la igualdad de covarianzas. Reportamos Wilks porque lo pide la rúbrica, pero la conclusión descansa en Pillai (el más robusto) y en 4,999 permutaciones, que no suponen normalidad. Así lo habíamos dicho en E0.
-3. **Optimizar el caso común, no el más vistoso.** Al medir vimos que 28 de 41 capturas no traían nada nuevo. Por eso la mayor ganancia está en no repetir trabajo (−93.3 % de tiempo y −86.3 % de memoria) y no en paralelizar.
-4. **Aceptar una lectura más lenta a cambio de cero errores silenciosos.** El extractor robusto tarda 5.8 % más por página. Lo dejamos así y lo decimos en el reporte. La versión con 4 procesos es más rápida, pero la captura real descarga una página a la vez para no cargar al SNIIM.
-5. **Tolerancia solo donde el cálculo lo exige.** En la reproducibilidad, Holt-Winters cambia en el último decimal entre versiones de librerías. Se aceptó una tolerancia de 1 % solo en esa tabla, documentada; todo lo demás debe ser idéntico byte por byte.
+1. **Celdas de 1 km como unidad y municipios como grupo.** *Descartado:* municipios como unidad (10 observaciones no alcanzan para 7 variables).
+2. **Pillai y 4,999 permutaciones para decidir**, porque Mardia, Henze-Zirkler y Box rechazan sus supuestos. *Descartado:* concluir con Wilks o quitar las celdas atípicas, que son mercados reales.
+3. **Optimizar el caso común:** 28 de 41 capturas no traían nada nuevo. *Descartado:* llevar los 4 procesos ganadores de E2 a la captura en línea (el compromiso ético es una petición a la vez); el parser ganador (`lxml`) sí se aplicó.
 
-## 4. ¿Qué salió mal y cómo lo corregimos?
+## 4. Qué salió mal y cómo lo corregimos (con número de defecto)
 
-* **La corrida incremental nunca se habría usado** (Carol 43). La captura diaria llama al pipeline con `--verificar`, y esa bandera forzaba la reconstrucción. Ahora solo `--forzar` reconstruye.
-* **La optimización cambió el último decimal de una tabla** (Carol 44). Al vectorizar, el orden de las sumas cambió. La comparación ahora distingue entre "idéntica" y "equivalente por redondeo" (diferencia < 1e-9), en lugar de esconderlo.
-* **La reproducibilidad salía en rojo** (Carol 46 y 47). Una parte era Holt-Winters entre versiones (decisión 5) y otra que el oro del repositorio se había generado con el código de E2. Se regeneró y ahora 12 de 12 tablas se reproducen.
-* **Las gráficas del PCA no se leían** (Avlix 49 y 50). Las etiquetas del biplot y los nombres de los centroides se encimaban. Se pusieron desplazamientos y una gráfica aparte con zoom.
-* **Un número mal copiado** (Avlix 51). El texto decía p = 0.0002 y el resultado era 0.0004. Desde entonces, los números del texto se generan desde el resultado.
-* **No llegaron los formularios de la auditoría.** El profesor Mónico no subió formularios, así que la auditoría cruzada se hizo con el formato que pide el PDF: hallazgos con severidad, evidencia y recomendación. Al *Observatorio de Vivienda y Costos de Colima* le encontramos 0 críticos, 5 mayores y 5 menores. Lo más útil fue reconstruir sus 564 filas de oro desde bronce: todas coinciden, pero así descubrimos que su oro se quedó en la captura del 12 de noviembre.
-* **La auditoría que nos hicieron.** El otro equipo nos encontró 1 hallazgo menor: un parámetro de Streamlit que ya está obsoleto. Lo cerramos y atendimos también sus 4 observaciones, aunque no eran no conformidades. De ahí salieron pruebas para el orquestador del pipeline y una regla para las celdas cuyo centro cae en el mar.
-* **La primera alerta de observabilidad parecía un error y no lo era.** El tomate saladette subió de 18 a 41 pesos el kilo entre el 10 y el 13 de noviembre. Se revisó en bronce, todas las capturas coinciden, y es un cambio real del mercado.
+- **La corrida incremental nunca se habría usado** (43): la captura diaria pasaba `--verificar` y esa bandera forzaba la reconstrucción. Ahora solo `--forzar` reconstruye.
+- **Un tercero no obtenía el mismo oro** (46, 47 y 53): Holt-Winters varía en el último decimal entre versiones y el oro versionado venía del código de E2. Tolerancia de 1 % solo en esa tabla y oro regenerado: 12 de 12 tablas idénticas.
+- **El Sello marcaba disponibilidad sin dato** (54): la fiabilidad venía del script de E2; se corrió el de E3.
+- **Gráficas del PCA ilegibles y un p-valor mal copiado** (49 a 51).
+- **Auditoría recibida** (55 a 57): 1 hallazgo menor (AC-01, parámetro obsoleto de Streamlit), cerrado en `f32b394`; sus 4 observaciones se atendieron en `ca7d932`. Como no hubo formularios del profesor, ambos reportes siguen el formato del PDF.
 
-## 5. ¿Qué aprendimos de cada materia?
+## 5. Qué aprendimos
 
-**Ingeniería de Datos.** Optimizar empieza por medir dónde está el desperdicio, no por elegir una técnica. El dato que cambió el plan fue que dos de cada tres capturas eran idénticas. También aprendimos que una optimización se tiene que probar igual que una funcionalidad: comparar el oro antes y después es lo que permite decir que no cambiamos los resultados.
+### Ingeniería de Datos
+Optimizar empieza por medir el desperdicio: sin datos nuevos, el pipeline pasó de 8.1 s a 0.5 s. También pagamos un costo a propósito: el extractor robusto es 5.8 % más lento, pero las filas mal leídas sin aviso pasaron de 5.0 % a 0 %.
 
-**Análisis Estadístico.** Con datos reales los supuestos casi nunca se cumplen, y eso no invalida el análisis: cambia qué estadístico se usa y obliga a confirmarlo por otro camino (permutaciones). El PCA solo sirvió para el negocio cuando cada componente tuvo un nombre que el taquero entiende; las cargas por sí solas no le dicen nada.
+### Análisis Estadístico
+Sin supuestos cumplidos cambia el estadístico, no la pregunta: Pillai = 0.319 con p = 0.0004 por permutaciones. Con 7 ANOVA y Bonferroni solo 2 variables salían significativas; la MANOVA mostró que los grupos difieren en el perfil completo. El PCA le sirvió al taquero cuando sus ejes tuvieron nombre: *Centralidad comercial* y *Antojo de barrio*.
 
-**Calidad.** El PSP con datos propios mostró algo que no veíamos: la mitad de los defectos se encontraba hasta pruebas y el rendimiento de las revisiones bajó justo en la entrega con más código (E2). También nos dimos cuenta de que no habíamos estimado nada de E0 a E2. Ahora estimamos: ninguno subestima de forma sistemática (Carol tiende a sobreestimar y Avlix no tiene sesgo claro), aunque cada tarea varía bastante. La observabilidad nos enseñó la diferencia entre "la captura corrió" y "los datos están sanos".
+### Calidad en los Sistemas de Información
+El PSP mostró que el rendimiento de las revisiones cayó en la entrega con más código (E2: Avlix 27 %, Carol 33 %) y que de E0 a E2 no estimamos; en E3 el error medio fue de 26 % y 29 %. Auditar a otro equipo nos enseñó a separar "corrió" de "es correcto": su oro coincidía con bronce, pero estaba congelado al 12 de noviembre.
 
-## 6. Evidencias
+## 6. Evidencias (enlaces a commits, notebooks y capturas)
 
-* [E3_multivariado.ipynb](../laboratorio/E3_multivariado.ipynb) · [perfiles_celdas.csv](../data/oro/perfiles_celdas.csv) · [perfiles_pca.json](../data/oro/perfiles_pca.json) · pestaña Perfiles del [tablero](https://tdl-antojo-colima.streamlit.app/).
-* [optimizacion.md](E3/optimizacion.md) · [calidad/optimizacion/](../calidad/optimizacion/).
-* [datasheet.md](E3/datasheet.md) · Release `dataset-v1.0.0` · [LICENSE-DATOS.md](../LICENSE-DATOS.md).
-* [auditoria-E3.md](../calidad/auditoria-E3.md) · [modelos-proceso.md](../calidad/modelos-proceso.md) · [retrospectiva-psp.md](../calidad/retrospectiva-psp.md) · [tendencia-observabilidad.md](../calidad/tendencia-observabilidad.md) · [sello-tdl.md](../calidad/sello-tdl.md).
-* Defectos E3: Carol 42 a 48, 53, 54 y 57; Avlix 49 a 52, 55 y 56 en los registros PSP.
+- Estadística: [E3_multivariado.ipynb](../laboratorio/E3_multivariado.ipynb) · [perfiles_pca.json](../data/oro/perfiles_pca.json) · pestaña Perfiles del [tablero](https://tdl-antojo-colima.streamlit.app/) · commits `8d0d5a1`, `f1026d4`.
+- Ingeniería de Datos: [optimizacion.md](E3/optimizacion.md) · [datasheet.md](E3/datasheet.md) · [Releases del dataset](https://github.com/carolivettte/tdl-antojo-colima/releases) · commits `1e9f835`, `47cf2e1`.
+- Calidad: [auditoria-E3.md](../calidad/auditoria-E3.md) · [modelos-proceso.md](../calidad/modelos-proceso.md) · [retrospectiva-psp.md](../calidad/retrospectiva-psp.md) · [tendencia-observabilidad.md](../calidad/tendencia-observabilidad.md) · [sello-tdl.md](../calidad/sello-tdl.md) · commits `13f4bca`, `f32b394`, `ca7d932`.
+
+## Uso de IA generativa (herramienta y para qué)
+
+Usamos un asistente de IA (Claude) como apoyo para depurar errores de código y revisar la redacción de algunos documentos. El análisis, las mediciones y las decisiones son del equipo.

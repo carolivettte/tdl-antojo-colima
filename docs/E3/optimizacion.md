@@ -4,6 +4,8 @@ Generado por `python -m scripts.reporte_optimizacion` a partir de las mediciones
 
 ## 1. Qué se optimizó y por qué
 
+**Punto de partida: la combinación ganadora del experimento de E2.** El experimento 2³ de E2 encontró que la mejor configuración del extractor es 4 procesos + `lxml` + CSV. El parser `lxml` se aplicó a la captura desde E2: es la diferencia entre las columnas *E1* y *Antes* de la sección 3, que bajó las filas mal leídas sin aviso de 8.5 % a 5.0 %. Los 4 procesos no se aplican a la captura en línea, porque el compromiso ético de E0 es una petición a la vez con pausa; se miden en laboratorio (última columna). En E3 se atacó lo que quedaba: los errores que `lxml` todavía dejaba pasar y el trabajo repetido.
+
 Antes de optimizar se midió dónde se iba el tiempo y dónde aparecían errores (versión *antes*: commit `8d0d5a1`, el pipeline de E2 con el análisis multivariado de E3). De ahí salieron cuatro cambios (versión *después*: commit `68d5e15`):
 
 | # | Problema medido | Cambio | Archivo |
