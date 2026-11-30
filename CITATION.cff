@@ -2,7 +2,7 @@ cff-version: 1.2.0
 message: "Si usas este conjunto de datos, cítalo así."
 type: dataset
 title: "Observatorio Antojo Colima: costo de insumos y competencia de la comida en Colima"
-version: 1.0.0
+version: 1.0.1
 date-released: 2026-11-30
 license: CC-BY-4.0
 repository-code: "https://github.com/carolivettte/tdl-antojo-colima"

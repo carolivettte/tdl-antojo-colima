@@ -14,7 +14,7 @@ avalan tu uso.
 ## Cómo citar
 
 > Rodríguez Lepe, C. I. y Jiménez Cuevas, A. E. (2026). *Observatorio Antojo Colima: costo de insumos y
-> competencia de la comida en Colima* (versión 1.0.0) [Conjunto de datos]. Licencia CC BY 4.0.
+> competencia de la comida en Colima* (versión 1.0.1) [Conjunto de datos]. Licencia CC BY 4.0.
 > https://github.com/carolivettte/tdl-antojo-colima
 
 ## Atribución de las fuentes (obligatoria, se hereda)

@@ -1,8 +1,8 @@
-# Datasheet · Dataset Antojo Colima v1.0.0
+# Datasheet · Dataset Antojo Colima (versión actual: 1.0.1)
 
 Ficha técnica con la estructura de *Datasheets for Datasets* (Gebru et al., 2021): motivación, composición, proceso de recolección, preprocesamiento, usos, distribución y mantenimiento. Autores: Carol Ivette Rodríguez Lepe y Avlix Eduardo Jiménez Cuevas. Licencia: **CC BY 4.0** ([LICENSE-DATOS.md](../../LICENSE-DATOS.md)).
 
-Las cifras de esta ficha corresponden al corte del **27 de noviembre de 2026**. El conteo exacto de filas, columnas y la huella SHA-256 de cada archivo de cada versión publicada están en `datapackage.json` dentro del paquete.
+Las cifras de esta ficha corresponden al corte del **29 de noviembre de 2026** (versión 1.0.1). El conteo exacto de filas, columnas y la huella SHA-256 de cada archivo de cada versión publicada están en `datapackage.json` dentro del paquete.
 
 ---
 
@@ -31,7 +31,7 @@ Las cifras de esta ficha corresponden al corte del **27 de noviembre de 2026**. 
 | `geo_zonas` | Una celda de 1 km con afluencia, competencia e índice de zona | 254 | — |
 | `geo_puntos` | Una taquería, escuela o centro de salud, **sin nombre ni domicilio** | 3,278 | 2,043 taquerías, 1,128 escuelas y 107 de salud |
 | `perfiles_celdas` | Una celda de 1 km con 7 variables, sus 2 componentes principales y su perfil | 219 | Celdas con 5 o más negocios de comida |
-| `linaje` | Un archivo de origen que alimenta una tabla, con su huella SHA-256 | 44 | — |
+| `linaje` | Un archivo de origen que alimenta una tabla, con su huella SHA-256 | 49 | — |
 
 **Insumos:** aguacate Hass, cebolla bola, chile jalapeño, chile serrano, limón, papa alpha, tomate saladette y tomate verde, en kilogramos, en los *Centros de distribución de Colima*.
 
@@ -97,7 +97,7 @@ El código está en [`pipeline/`](../../pipeline/) y los datos crudos siguen en 
 
 ## 6. Distribución
 
-- **Dónde:** como *Release* del repositorio (https://github.com/carolivettte/tdl-antojo-colima/releases), con el paquete `antojo-colima-dataset-v1.0.0.zip`. Las tablas vivas, que se actualizan a diario, están en `data/oro/` del mismo repositorio y se pueden ver en el tablero https://tdl-antojo-colima.streamlit.app/.
+- **Dónde:** como *Release* del repositorio (https://github.com/carolivettte/tdl-antojo-colima/releases), con el paquete `antojo-colima-dataset-v<versión>.zip`. Las tablas vivas, que se actualizan a diario, están en `data/oro/` del mismo repositorio y se pueden ver en el tablero https://tdl-antojo-colima.streamlit.app/.
 - **Formato:** CSV UTF-8, GeoJSON (RFC 7946, WGS84) y `datapackage.json` (estándar Frictionless Data) con el tipo y la descripción de cada columna.
 - **Integridad:** `SHA256SUMS.txt` dentro del paquete.
 - **Licencia:** CC BY 4.0, con atribución a las fuentes: *Fuente: SNIIM, Secretaría de Economía* y *Fuente: INEGI* ([LICENSE-DATOS.md](../../LICENSE-DATOS.md)).
@@ -109,7 +109,14 @@ El código está en [`pipeline/`](../../pipeline/) y los datos crudos siguen en 
 - **Actualización:**
   - Los precios se capturan dos veces al día; el pipeline reconstruye oro solo cuando llega un dato nuevo (ejecución incremental de E3).
   - El DENUE y el Marco se actualizan cuando el INEGI publica una nueva edición.
-  - Cada publicación nueva lleva su número de versión (versionado semántico): la versión menor cambia con datos nuevos y la mayor con un cambio de columnas.
+  - Cada publicación nueva lleva su número de versión (versionado semántico): el último número cambia con una corrección, el de en medio con datos nuevos y el primero con un cambio de columnas.
 - **Calidad continua:** cada captura recalcula ISO/IEC 25012 sobre oro, y la integración continua verifica el linaje (SHA-256) y corre 69 pruebas automáticas.
 - **Errores:** se reportan como *issue*. Si se encuentra un error en una versión publicada, se corrige en la siguiente y se documenta en sus notas. Las versiones anteriores no se borran.
 - **Retiro de datos:** si una fuente cambia sus términos o su `robots.txt` para prohibir el uso, se deja de capturar y se anota en las notas de la versión.
+
+**Notas de versión**
+
+| Versión | Fecha | Cambios |
+|---|---|---|
+| 1.0.0 | 29-nov-2026 | Primera publicación: 12 tablas de oro. |
+| 1.0.1 | 30-nov-2026 | Corrección: la celda `572_2109` de `geo_zonas` ya no tiene el municipio vacío. Su centro cae en el mar, así que se le asigna el municipio donde están la mayoría de sus negocios (Manzanillo). Era la observación O-3 de la auditoría cruzada ([auditoria-E3.md](../../calidad/auditoria-E3.md)). |
