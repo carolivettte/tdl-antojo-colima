@@ -13,7 +13,7 @@ Generado por `python -m scripts.retrospectiva_psp` con los registros individuale
 | Carol | E0 | 13.3 | 14 | 1.1 | 50.0 | 17.1 | 49.7 | 27.6 |
 | Carol | E1 | 5.5 | 7 | 1.3 | 42.9 | 17.9 | 12.2 | 75.6 |
 | Carol | E2 | 2.3 | 9 | 4.0 | 33.3 | 8.1 | 22.1 | 21.3 |
-| Carol | E3 | 8.6 | 10 | 1.2 | 40.0 | 6.5 | 6.8 | 19.3 |
+| Carol | E3 | 9.3 | 13 | 1.4 | 53.8 | 6.9 | 6.3 | 25.1 |
 
 *Rendimiento de las revisiones (yield)*: % de los defectos de esa entrega que se eliminaron en una fase de revisión, antes de pruebas o integración. *Defectos por hora*: defectos registrados entre horas registradas.
 
@@ -30,7 +30,7 @@ Generado por `python -m scripts.retrospectiva_psp` con los registros individuale
 | Carol | E0 | 6.6 | 0.0 | 0.0 | 3.7 | 1.8 | 1.2 |
 | Carol | E1 | 0.7 | 0.0 | 0.0 | 4.1 | 0.0 | 0.7 |
 | Carol | E2 | 0.5 | 0.0 | 0.7 | 0.5 | 0.0 | 0.6 |
-| Carol | E3 | 0.6 | 1.2 | 3.8 | 1.7 | 0.0 | 1.4 |
+| Carol | E3 | 0.6 | 1.2 | 3.8 | 2.3 | 0.0 | 1.4 |
 
 ## 3. Defectos inyectados y eliminados por fase
 
@@ -45,7 +45,7 @@ Generado por `python -m scripts.retrospectiva_psp` con los registros individuale
 | Carol | E0 | 2 | 4 | 5 | 2 | 1 | 0 |
 | Carol | E1 | 3 | 4 | 0 | 0 | 0 | 0 |
 | Carol | E2 | 4 | 3 | 0 | 0 | 0 | 2 |
-| Carol | E3 | 5 | 2 | 3 | 0 | 0 | 0 |
+| Carol | E3 | 7 | 2 | 4 | 0 | 0 | 0 |
 
 **Eliminados (fase en que se encontró y corrigió)**
 
@@ -58,7 +58,7 @@ Generado por `python -m scripts.retrospectiva_psp` con los registros individuale
 | Carol | E0 | 1 | 1 | 5 | 7 |
 | Carol | E1 | 0 | 0 | 4 | 3 |
 | Carol | E2 | 0 | 0 | 6 | 3 |
-| Carol | E3 | 0 | 0 | 6 | 4 |
+| Carol | E3 | 0 | 0 | 6 | 7 |
 
 ![Defectos por fase](psp/defectos_por_fase.png)
 
@@ -66,8 +66,8 @@ Generado por `python -m scripts.retrospectiva_psp` con los registros individuale
 
 | tipo | Avlix | Carol |
 |---|---|---|
-| datos | 3 | 10 |
-| documentacion | 9 | 3 |
+| datos | 3 | 11 |
+| documentacion | 9 | 5 |
 | entorno | 1 | 9 |
 | funcion | 10 | 12 |
 | pruebas | 0 | 2 |
@@ -105,9 +105,9 @@ Generado por `python -m scripts.retrospectiva_psp` con los registros individuale
 
 ## 5. Lectura y plan de mejora
 
-- **Dónde nacen y dónde se encuentran.** El 74 % de los 68 defectos nació en diseño o codificación, pero el 47 % se encontró hasta pruebas. Cada defecto que llega a pruebas cuesta más porque ya hay código encima.
-- **El rendimiento de las revisiones cayó de E0 a E2 y se recuperó en E3.** Avlix: 100 % → 27 % → 100 %; Carol: 50 % → 33 % → 40 %. En E2 hubo más código nuevo (experimento y capa geoespacial) y menos tiempo de revisión antes de probar; en E3 se revisó con ruff y contra la rúbrica antes de correr las pruebas.
-- **Corregir es más rápido.** El tiempo promedio por defecto bajó de 17 a 6 min (Carol) y de 14 a 8 min (Avlix): las pruebas automáticas y la CI señalan el lugar exacto.
+- **Dónde nacen y dónde se encuentran.** El 73 % de los 71 defectos nació en diseño o codificación, pero el 45 % se encontró hasta pruebas. Cada defecto que llega a pruebas cuesta más porque ya hay código encima.
+- **El rendimiento de las revisiones cayó de E0 a E2 y se recuperó en E3.** Avlix: 100 % → 27 % → 100 %; Carol: 50 % → 33 % → 54 %. En E2 hubo más código nuevo (experimento y capa geoespacial) y menos tiempo de revisión antes de probar; en E3 se revisó con ruff y contra la rúbrica antes de correr las pruebas.
+- **Corregir es más rápido.** El tiempo promedio por defecto bajó de 17 a 7 min (Carol) y de 14 a 8 min (Avlix): las pruebas automáticas y la CI señalan el lugar exacto.
 - **Tipos que se repiten.** Carol: defectos de entorno (instalación, rutas, Windows) y de datos; Avlix: documentación de gráficas y función. Son los dos puntos de la lista de revisión de E3.
 - **Estimaciones de E3.** Error medio absoluto: Carol 26 %, Avlix 29 %. Sesgo (negativo = tardamos menos de lo estimado): Carol -18 %, tiende a sobreestimar; Avlix -1 %, sin sesgo claro. Ninguno subestima de forma sistemática, pero cada tarea por separado varía bastante: las de documentos y auditoría se sobreestimaron y las de pruebas y revisión se subestimaron.
 
