@@ -14,9 +14,9 @@ Filas: **8**
 | `tipo` | str | Subcategoría: fruta, verdura o chile. | chile |
 | `canasta` | str | Categoría: canasta del tipo de negocio al que pertenece (taquera). | taquera |
 | `producto_sniim` | str | Nombre original del producto en el SNIIM (resolución de nombres). | Chile Jalapeño - Primera |
-| `archivos_bronce` | str | Linaje: archivos de data/bronce de los que sale la fila (separados por ;). | sniim_diario_20261113T215740Z.csv;sniim_diario_20261117T232942Z.csv;sniim_diario_20261120T223919Z.csv;sniim_diario_20261124T163009Z.csv;sniim_diario_20261127T163009Z.csv;sniim_diario_20261128T222933Z.csv;sniim_historico_20261109T080451Z.csv |
+| `archivos_bronce` | str | Linaje: archivos de data/bronce de los que sale la fila (separados por ;). | sniim_diario_20261113T215740Z.csv;sniim_diario_20261117T232942Z.csv;sniim_diario_20261120T223919Z.csv;sniim_diario_20261124T163009Z.csv;sniim_diario_20261127T163009Z.csv;sniim_diario_20261201T163007Z.csv;sniim_historico_20261109T080451Z.csv |
 | `ingesta_min` | str | Linaje: primera fecha de ingesta (UTC) de los registros de bronce usados. | 2026-11-09T08:04:51Z |
-| `ingesta_max` | str | Linaje: última fecha de ingesta (UTC) de los registros de bronce usados. | 2026-11-28T22:29:33Z |
+| `ingesta_max` | str | Linaje: última fecha de ingesta (UTC) de los registros de bronce usados. | 2026-12-01T16:30:07Z |
 
 ## `dim_municipio.csv`
 
@@ -39,7 +39,7 @@ Filas: **10**
 
 Precio mensual por insumo en los Centros de distribución de Colima (reducción de diario a mensual).
 
-Filas: **661**
+Filas: **669**
 
 | Columna | Tipo | Descripción | Ejemplo |
 |---|---|---|---|
@@ -63,7 +63,7 @@ Filas: **661**
 
 Índice de Costo del Taco: canasta de 8 insumos con pesos iguales, base promedio 2021 = 100.
 
-Filas: **80**
+Filas: **81**
 
 | Columna | Tipo | Descripción | Ejemplo |
 |---|---|---|---|

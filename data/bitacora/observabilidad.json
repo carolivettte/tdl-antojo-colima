@@ -1,16 +1,16 @@
 {
-  "evaluado_utc": "2026-12-01T06:46:50+00:00",
-  "sanos": 4,
+  "evaluado_utc": "2026-12-01T16:30:12+00:00",
+  "sanos": 5,
   "frescura": {
-    "ultimo_dato_nuevo_utc": "2026-11-28T22:29:33.375134+00:00",
-    "dias": 2.35,
+    "ultimo_dato_nuevo_utc": "2026-12-01T16:30:07.329765+00:00",
+    "dias": 0.0,
     "umbral_dias": 5,
     "ok": true
   },
   "volumen": {
-    "ultima_captura": 16,
+    "ultima_captura": 24,
     "mediana": 16.0,
-    "relacion": 1.0,
+    "relacion": 1.5,
     "ok": true
   },
   "esquema": {
@@ -20,45 +20,8 @@
   },
   "distribucion": {
     "umbral_z": 3.5,
-    "alertas": [
-      {
-        "insumo": "cebolla",
-        "mes": "2026-11",
-        "cambio_pct": 48.0,
-        "z": 4.41
-      },
-      {
-        "insumo": "chile_jalapeno",
-        "mes": "2026-11",
-        "cambio_pct": 45.3,
-        "z": 5.42
-      },
-      {
-        "insumo": "chile_serrano",
-        "mes": "2026-11",
-        "cambio_pct": 127.8,
-        "z": 5.27
-      },
-      {
-        "insumo": "limon",
-        "mes": "2026-11",
-        "cambio_pct": -43.4,
-        "z": -4.41
-      },
-      {
-        "insumo": "tomate_saladette",
-        "mes": "2026-11",
-        "cambio_pct": 127.8,
-        "z": 6.66
-      },
-      {
-        "insumo": "tomate_verde",
-        "mes": "2026-11",
-        "cambio_pct": 72.7,
-        "z": 4.73
-      }
-    ],
-    "ok": false
+    "alertas": [],
+    "ok": true
   },
   "linaje": {
     "archivos": 10,
