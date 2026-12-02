@@ -1,5 +1,5 @@
 {
-  "calculado_utc": "2026-12-01T16:30:12+00:00",
+  "calculado_utc": "2026-12-02T13:50:54+00:00",
   "resultados": [
     {
       "caracteristica": "Exactitud",
@@ -35,7 +35,7 @@
       "valor": 100.0,
       "umbral": ">= 100",
       "cumple": true,
-      "evidencia": "Archivos de bronce de fuentes oficiales (SNIIM-SE, INEGI): 49 de 49 referencias."
+      "evidencia": "Archivos de bronce de fuentes oficiales (SNIIM-SE, INEGI): 54 de 54 referencias."
     },
     {
       "caracteristica": "Actualidad",
@@ -44,7 +44,7 @@
       "valor": 100.0,
       "umbral": ">= 100",
       "cumple": true,
-      "evidencia": "Antigüedad de la última ingesta por fuente: denue: 22.3 días (máx. 365); denue_afluencia: 11.1 días (máx. 365); marco_geo: 11.1 días (máx. 365); sniim: 0.0 días (máx. 7)"
+      "evidencia": "Antigüedad de la última ingesta por fuente: denue: 23.2 días (máx. 365); denue_afluencia: 12.0 días (máx. 365); marco_geo: 12.0 días (máx. 365); sniim: 0.0 días (máx. 7)"
     },
     {
       "caracteristica": "Accesibilidad",
@@ -80,7 +80,7 @@
       "valor": 1.07,
       "umbral": "<= 25",
       "cumple": true,
-      "evidencia": "1.07 MB para 4,781 filas (223 bytes por fila)."
+      "evidencia": "1.07 MB para 4,786 filas (223 bytes por fila)."
     },
     {
       "caracteristica": "Precisión",
@@ -98,7 +98,7 @@
       "valor": 100.0,
       "umbral": ">= 100",
       "cumple": true,
-      "evidencia": "4,732 de 4,732 filas de oro apuntan a bronce (directo o vía derivado_de); 10 de 10 archivos de bronce con SHA-256 íntegro."
+      "evidencia": "4,732 de 4,732 filas de oro apuntan a bronce (directo o vía derivado_de); 11 de 11 archivos de bronce con SHA-256 íntegro."
     },
     {
       "caracteristica": "Comprensibilidad",
@@ -113,10 +113,10 @@
       "caracteristica": "Disponibilidad",
       "categoria": "Dependiente del sistema",
       "metrica": "Disponibilidad A de la captura (%)",
-      "valor": 99.02,
+      "valor": 99.06,
       "umbral": ">= 95",
       "cumple": true,
-      "evidencia": "A = MTBF / (MTBF + MTTR) de la captura diaria (scripts/fiabilidad.py), calculada el 2026-12-01."
+      "evidencia": "A = MTBF / (MTBF + MTTR) de la captura diaria (scripts/fiabilidad.py), calculada el 2026-12-02."
     },
     {
       "caracteristica": "Portabilidad",
@@ -134,7 +134,7 @@
       "valor": 100.0,
       "umbral": ">= 100",
       "cumple": true,
-      "evidencia": "48 de 48 archivos de bronce con .meta.json y SHA-256: oro se reconstruye desde bronce con `python -m pipeline.ejecutar`; respaldos con scripts/respaldo.py."
+      "evidencia": "49 de 49 archivos de bronce con .meta.json y SHA-256: oro se reconstruye desde bronce con `python -m pipeline.ejecutar`; respaldos con scripts/respaldo.py."
     }
   ]
 }

@@ -55,3 +55,4 @@ inicio_utc,fin_utc,fuente,modo,estado,registros,duracion_s,mensaje
 2026-11-30T16:29:42.994681+00:00,2026-11-30T16:30:02.022141+00:00,sniim,diaria,ok,16,19.0,"sin cambios: igual a sniim_diario_20261128T222933Z.csv, no se escribio bronce"
 2026-12-01T06:46:18.757825+00:00,2026-12-01T06:46:48.402064+00:00,sniim,diaria,ok,16,29.6,"sin cambios: igual a sniim_diario_20261128T222933Z.csv, no se escribio bronce"
 2026-12-01T16:29:49.857904+00:00,2026-12-01T16:30:07.331791+00:00,sniim,diaria,ok,24,17.5,
+2026-12-02T13:50:28.701030+00:00,2026-12-02T13:50:50.445935+00:00,sniim,diaria,ok,16,21.7,
