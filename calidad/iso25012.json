@@ -1,5 +1,5 @@
 {
-  "calculado_utc": "2026-12-02T16:30:13+00:00",
+  "calculado_utc": "2026-12-03T16:30:07+00:00",
   "resultados": [
     {
       "caracteristica": "Exactitud",
@@ -35,7 +35,7 @@
       "valor": 100.0,
       "umbral": ">= 100",
       "cumple": true,
-      "evidencia": "Archivos de bronce de fuentes oficiales (SNIIM-SE, INEGI): 54 de 54 referencias."
+      "evidencia": "Archivos de bronce de fuentes oficiales (SNIIM-SE, INEGI): 56 de 56 referencias."
     },
     {
       "caracteristica": "Actualidad",
@@ -44,7 +44,7 @@
       "valor": 100.0,
       "umbral": ">= 100",
       "cumple": true,
-      "evidencia": "Antigüedad de la última ingesta por fuente: denue: 23.3 días (máx. 365); denue_afluencia: 12.1 días (máx. 365); marco_geo: 12.1 días (máx. 365); sniim: 0.1 días (máx. 7)"
+      "evidencia": "Antigüedad de la última ingesta por fuente: denue: 24.3 días (máx. 365); denue_afluencia: 13.1 días (máx. 365); marco_geo: 13.1 días (máx. 365); sniim: 1.1 días (máx. 7); sniim_tortilla: 0.0 días (máx. 7)"
     },
     {
       "caracteristica": "Accesibilidad",
@@ -53,7 +53,7 @@
       "valor": 100.0,
       "umbral": ">= 100",
       "cumple": true,
-      "evidencia": "13 de 13 archivos de oro en UTF-8, formatos abiertos, públicos en el repositorio y en el tablero."
+      "evidencia": "14 de 14 archivos de oro en UTF-8, formatos abiertos, públicos en el repositorio y en el tablero."
     },
     {
       "caracteristica": "Conformidad",
@@ -62,7 +62,7 @@
       "valor": 99.94,
       "umbral": ">= 98",
       "cumple": true,
-      "evidencia": "Validez de la puerta Pandera por fuente: sniim: 99.94%; denue: 100.00%; denue_afluencia: 100.00%; marco_geo: 100.00%"
+      "evidencia": "Validez de la puerta Pandera por fuente: sniim: 99.94%; denue: 100.00%; denue_afluencia: 100.00%; sniim_tortilla: 100.00%; marco_geo: 100.00%"
     },
     {
       "caracteristica": "Confidencialidad",
@@ -77,10 +77,10 @@
       "caracteristica": "Eficiencia",
       "categoria": "Inherente y del sistema",
       "metrica": "Tamaño de la capa oro (MB)",
-      "valor": 1.07,
+      "valor": 1.08,
       "umbral": "<= 25",
       "cumple": true,
-      "evidencia": "1.07 MB para 4,786 filas (223 bytes por fila)."
+      "evidencia": "1.08 MB para 4,869 filas (222 bytes por fila)."
     },
     {
       "caracteristica": "Precisión",
@@ -98,7 +98,7 @@
       "valor": 100.0,
       "umbral": ">= 100",
       "cumple": true,
-      "evidencia": "4,732 de 4,732 filas de oro apuntan a bronce (directo o vía derivado_de); 11 de 11 archivos de bronce con SHA-256 íntegro."
+      "evidencia": "4,813 de 4,813 filas de oro apuntan a bronce (directo o vía derivado_de); 13 de 13 archivos de bronce con SHA-256 íntegro."
     },
     {
       "caracteristica": "Comprensibilidad",
@@ -107,16 +107,16 @@
       "valor": 100.0,
       "umbral": ">= 100",
       "cumple": true,
-      "evidencia": "136 de 136 columnas de oro con descripción en el diccionario."
+      "evidencia": "146 de 146 columnas de oro con descripción en el diccionario."
     },
     {
       "caracteristica": "Disponibilidad",
       "categoria": "Dependiente del sistema",
       "metrica": "Disponibilidad A de la captura (%)",
-      "valor": 99.06,
+      "valor": 99.1,
       "umbral": ">= 95",
       "cumple": true,
-      "evidencia": "A = MTBF / (MTBF + MTTR) de la captura diaria (scripts/fiabilidad.py), calculada el 2026-12-02."
+      "evidencia": "A = MTBF / (MTBF + MTTR) de la captura diaria (scripts/fiabilidad.py), calculada el 2026-12-03."
     },
     {
       "caracteristica": "Portabilidad",
@@ -125,7 +125,7 @@
       "valor": 100.0,
       "umbral": ">= 100",
       "cumple": true,
-      "evidencia": "14 de 14 archivos de oro en CSV o GeoJSON (RFC 7946, WGS84); sin formatos propietarios."
+      "evidencia": "15 de 15 archivos de oro en CSV o GeoJSON (RFC 7946, WGS84); sin formatos propietarios."
     },
     {
       "caracteristica": "Recuperabilidad",
@@ -134,7 +134,7 @@
       "valor": 100.0,
       "umbral": ">= 100",
       "cumple": true,
-      "evidencia": "49 de 49 archivos de bronce con .meta.json y SHA-256: oro se reconstruye desde bronce con `python -m pipeline.ejecutar`; respaldos con scripts/respaldo.py."
+      "evidencia": "51 de 51 archivos de bronce con .meta.json y SHA-256: oro se reconstruye desde bronce con `python -m pipeline.ejecutar`; respaldos con scripts/respaldo.py."
     }
   ]
 }

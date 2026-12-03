@@ -218,7 +218,7 @@ Filas: **3,278**
 
 Catálogo de linaje: cada archivo de bronce que alimenta cada tabla de oro.
 
-Filas: **55**
+Filas: **56**
 
 | Columna | Tipo | Descripción | Ejemplo |
 |---|---|---|---|
