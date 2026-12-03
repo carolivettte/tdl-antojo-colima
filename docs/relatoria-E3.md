@@ -20,7 +20,7 @@ Resumir 7 variables de competencia por zona en dos dimensiones con nombre de neg
 | 29 nov | Carol | Auditoría al otro equipo; mediciones finales; cierre de la auditoría recibida; revisión final contra el PDF | 2.1 |
 | 29 nov | Avlix | Mapa centrado en las zonas elegidas; cierre del hallazgo AC-01 | 0.5 |
 
-Lo del 24 al 27 se trabajó en una rama local y se integró el 29 (`8d0d5a1`, `1e9f835`, `13f4bca`). Total: Carol 9.3 h, Avlix 6.8 h ([tiempo-carol.csv](../calidad/tiempo-carol.csv), [tiempo-avlix.csv](../calidad/tiempo-avlix.csv)).
+Lo del 24 al 27 se trabajó en una rama local y se integró el 29 ([`8d0d5a1`](https://github.com/carolivettte/tdl-antojo-colima/commit/8d0d5a1), [`1e9f835`](https://github.com/carolivettte/tdl-antojo-colima/commit/1e9f835), [`13f4bca`](https://github.com/carolivettte/tdl-antojo-colima/commit/13f4bca)). Total: Carol 9.3 h, Avlix 6.8 h ([tiempo-carol.csv](../calidad/tiempo-carol.csv), [tiempo-avlix.csv](../calidad/tiempo-avlix.csv)).
 
 ## 3. Qué decidimos y por qué (alternativas descartadas)
 
@@ -34,7 +34,7 @@ Lo del 24 al 27 se trabajó en una rama local y se integró el 29 (`8d0d5a1`, `1
 - **Un tercero no obtenía el mismo oro** (46, 47 y 53): Holt-Winters varía en el último decimal entre versiones y el oro versionado venía del código de E2. Tolerancia de 1 % solo en esa tabla y oro regenerado: 12 de 12 tablas idénticas.
 - **El Sello marcaba disponibilidad sin dato** (54): la fiabilidad venía del script de E2; se corrió el de E3.
 - **Gráficas del PCA ilegibles y un p-valor mal copiado** (49 a 51).
-- **Auditoría recibida** (55 a 57): 1 hallazgo menor (AC-01, parámetro obsoleto de Streamlit), cerrado en `f32b394`; sus 4 observaciones se atendieron en `ca7d932`. Como no hubo formularios del profesor, ambos reportes siguen el formato del PDF.
+- **Auditoría recibida** (55 a 57): 1 hallazgo menor (AC-01, parámetro obsoleto de Streamlit), cerrado en [`f32b394`](https://github.com/carolivettte/tdl-antojo-colima/commit/f32b394); sus 4 observaciones se atendieron en [`ca7d932`](https://github.com/carolivettte/tdl-antojo-colima/commit/ca7d932). Como no hubo formularios del profesor, ambos reportes siguen el formato del PDF.
 
 ## 5. Qué aprendimos
 
@@ -49,9 +49,9 @@ El PSP mostró que el rendimiento de las revisiones cayó en la entrega con más
 
 ## 6. Evidencias (enlaces a commits, notebooks y capturas)
 
-- Estadística: [E3_multivariado.ipynb](../laboratorio/E3_multivariado.ipynb) · [perfiles_pca.json](../data/oro/perfiles_pca.json) · pestaña Perfiles del [tablero](https://tdl-antojo-colima.streamlit.app/) · commits `8d0d5a1`, `f1026d4`.
-- Ingeniería de Datos: [optimizacion.md](E3/optimizacion.md) · [datasheet.md](E3/datasheet.md) · [Releases del dataset](https://github.com/carolivettte/tdl-antojo-colima/releases) · commits `1e9f835`, `47cf2e1`.
-- Calidad: [auditoria-E3.md](../calidad/auditoria-E3.md) · [modelos-proceso.md](../calidad/modelos-proceso.md) · [retrospectiva-psp.md](../calidad/retrospectiva-psp.md) · [tendencia-observabilidad.md](../calidad/tendencia-observabilidad.md) · [sello-tdl.md](../calidad/sello-tdl.md) · commits `13f4bca`, `f32b394`, `ca7d932`.
+- Estadística: [E3_multivariado.ipynb](../laboratorio/E3_multivariado.ipynb) · [perfiles_pca.json](../data/oro/perfiles_pca.json) · pestaña Perfiles del [tablero](https://tdl-antojo-colima.streamlit.app/) · commits [`8d0d5a1`](https://github.com/carolivettte/tdl-antojo-colima/commit/8d0d5a1), [`f1026d4`](https://github.com/carolivettte/tdl-antojo-colima/commit/f1026d4).
+- Ingeniería de Datos: [optimizacion.md](E3/optimizacion.md) · [datasheet.md](E3/datasheet.md) · [Releases del dataset](https://github.com/carolivettte/tdl-antojo-colima/releases) · commits [`1e9f835`](https://github.com/carolivettte/tdl-antojo-colima/commit/1e9f835), [`47cf2e1`](https://github.com/carolivettte/tdl-antojo-colima/commit/47cf2e1).
+- Calidad: [auditoria-E3.md](../calidad/auditoria-E3.md) · [modelos-proceso.md](../calidad/modelos-proceso.md) · [retrospectiva-psp.md](../calidad/retrospectiva-psp.md) · [tendencia-observabilidad.md](../calidad/tendencia-observabilidad.md) · [sello-tdl.md](../calidad/sello-tdl.md) · commits [`13f4bca`](https://github.com/carolivettte/tdl-antojo-colima/commit/13f4bca), [`f32b394`](https://github.com/carolivettte/tdl-antojo-colima/commit/f32b394), [`ca7d932`](https://github.com/carolivettte/tdl-antojo-colima/commit/ca7d932).
 
 ## Uso de IA generativa (herramienta y para qué)
 
