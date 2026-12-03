@@ -17,11 +17,11 @@ on:
   workflow_dispatch:
     inputs:
       modo:
-        description: "diaria, historico, denue o geo"
+        description: "diaria, historico, denue, geo o tortilla"
         required: true
         default: "diaria"
         type: choice
-        options: [diaria, historico, denue, geo]
+        options: [diaria, historico, denue, geo, tortilla]
       origen:
         description: "quién la dispara: manual o cron externo"
         required: false

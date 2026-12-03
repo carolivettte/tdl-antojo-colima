@@ -7,7 +7,16 @@ y reglas de negocio.
 
 import pandera.pandas as pa
 
-from pipeline.catalogos import LATITUD, LONGITUD, MUNICIPIOS, PRECIO_KG, PRODUCTOS_SNIIM, TAMANO, TIPO_NEGOCIO
+from pipeline.catalogos import (
+    LATITUD,
+    LONGITUD,
+    MUNICIPIOS,
+    PRECIO_KG,
+    PRECIO_TORTILLA_KG,
+    PRODUCTOS_SNIIM,
+    TAMANO,
+    TIPO_NEGOCIO,
+)
 
 INSUMOS = sorted({v[0] for v in PRODUCTOS_SNIIM.values()})
 P_MIN, P_MAX = PRECIO_KG
@@ -102,3 +111,24 @@ def verificar_privacidad(columnas) -> None:
     encontradas = sorted(c for c in columnas if str(c).lower() in COLUMNAS_PERSONALES)
     if encontradas:
         raise ValueError(f"privacidad: la capa de afluencia trae columnas con datos personales: {encontradas}")
+
+
+ESQUEMA_TORTILLA = pa.DataFrameSchema(
+    {
+        "fecha": pa.Column("datetime64[ns]", nullable=False),
+        "ciudad": pa.Column(str, pa.Check.eq("Colima", error="ciudad distinta de Colima")),
+        "canal": pa.Column(str, pa.Check.eq("tortillerias", error="canal distinto de tortillerías")),
+        "precio_kg": pa.Column(
+            float,
+            pa.Check.in_range(
+                *PRECIO_TORTILLA_KG,
+                error="precio de la tortilla fuera del rango plausible ({:g} a {:g} $/kg)".format(*PRECIO_TORTILLA_KG),
+            ),
+            nullable=False,
+        ),
+    },
+    unique=["fecha", "ciudad", "canal"],
+    report_duplicates="all",
+    strict=False,
+    coerce=False,
+)

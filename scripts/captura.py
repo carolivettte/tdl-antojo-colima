@@ -14,7 +14,7 @@ import sys
 import time
 from datetime import date, timedelta
 
-from extractores import bronce, clima, denue, geo, inegi_inpc, sniim
+from extractores import bronce, clima, denue, geo, inegi_inpc, sniim, sniim_tortilla
 from extractores.base import logger
 from extractores.bronce import ahora_utc, ocultar_token, registrar_ejecucion
 from extractores.config import cargar_config
@@ -57,6 +57,12 @@ def diaria():
         # datos (defecto 15). Con 7 siempre entra al menos una publicación; los duplicados se
         # resuelven en la puerta de calidad (capa plata).
         correr("sniim", "diaria", lambda: sniim.ejecutar(hoy - timedelta(days=7), hoy, "sniim_diario")),
+        # E4: tortilla del mes en curso (y del anterior los primeros 7 días, para no perder los últimos levantamientos).
+        correr(
+            "sniim_tortilla",
+            "diaria",
+            lambda: sniim_tortilla.ejecutar(hoy - timedelta(days=7), hoy, "sniim_tortilla_diario"),
+        ),
     ]
     if clima_activo():
         resultados.append(correr("clima", "diaria", clima.recientes))
@@ -76,6 +82,13 @@ def historico():
     return resultados
 
 
+def tortilla():
+    """E4: serie histórica de la tortilla en Colima desde historico_desde (un mes por petición)."""
+    desde = date.fromisoformat(cargar_config()["sniim_tortilla"]["historico_desde"])
+    hoy = date.today()
+    return [correr("sniim_tortilla", "historico", lambda: sniim_tortilla.ejecutar(desde, hoy, "sniim_tortilla_historico"))]
+
+
 def solo_denue():
     return [correr("denue", "fotografia", denue.capturar)]
 
@@ -90,6 +103,6 @@ def geoespacial():
 
 if __name__ == "__main__":
     modo = sys.argv[1] if len(sys.argv) > 1 else "diaria"
-    resultados = {"diaria": diaria, "historico": historico, "denue": solo_denue, "geo": geoespacial}[modo]()
+    resultados = {"diaria": diaria, "historico": historico, "denue": solo_denue, "geo": geoespacial, "tortilla": tortilla}[modo]()
     # Falla el job solo si TODAS las fuentes fallaron (así la bitácora siempre se guarda)
     sys.exit(0 if any(resultados) else 1)

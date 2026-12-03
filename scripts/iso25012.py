@@ -33,8 +33,8 @@ OPCIONALES = {
     "geo_municipios": {"afluencia_por_taqueria", "pct_semifijas"},
 }
 # Frecuencia esperada de actualización por fuente (días): base de la métrica de actualidad.
-VIGENCIA_DIAS = {"sniim": 7, "denue": 365, "denue_afluencia": 365, "marco_geo": 365}
-FUENTES_OFICIALES = {"sniim", "denue", "denue_afluencia", "marco_geo", "inegi"}
+VIGENCIA_DIAS = {"sniim": 7, "sniim_tortilla": 7, "denue": 365, "denue_afluencia": 365, "marco_geo": 365}
+FUENTES_OFICIALES = {"sniim", "sniim_tortilla", "denue", "denue_afluencia", "marco_geo", "inegi"}
 
 
 def leer_oro() -> dict[str, pd.DataFrame]:

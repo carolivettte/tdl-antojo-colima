@@ -70,3 +70,6 @@ LONGITUD = (-104.8, -103.4)
 
 # Precio plausible por kilogramo en mercado mayorista (pesos)
 PRECIO_KG = (1.0, 300.0)
+
+# Rango plausible del kilo de tortilla en tortillería (SNIIM: Colima pasó de $17 en 2020 a $30 en 2026).
+PRECIO_TORTILLA_KG = (5.0, 80.0)

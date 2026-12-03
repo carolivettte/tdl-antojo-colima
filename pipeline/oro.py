@@ -121,6 +121,32 @@ def precios_mensuales(plata: pd.DataFrame) -> pd.DataFrame:
     return salida[cols].sort_values(["insumo", "mes"]).round(2).reset_index(drop=True)
 
 
+def precio_tortilla_mensual(plata: pd.DataFrame) -> pd.DataFrame:
+    """E4: precio mensual del kilo de tortilla en tortillerías de Colima (mediana de los días levantados).
+
+    Los meses sin levantamiento (el SNIIM suspendió la encuesta en 2020 por la contingencia sanitaria)
+    no se rellenan: la calculadora usa el último mes observado y dice de qué mes es.
+    """
+    df = plata.copy()
+    df["fecha"] = pd.to_datetime(df["fecha"])
+    df["mes"] = df["fecha"].dt.to_period("M").astype(str)
+    agg = (
+        df.groupby("mes")
+        .agg(
+            precio_kg=("precio_kg", "median"),
+            precio_min=("precio_kg", "min"),
+            precio_max=("precio_kg", "max"),
+            dias_levantados=("precio_kg", "size"),
+        )
+        .reset_index()
+    )
+    agg.insert(1, "ciudad", "Colima")
+    agg.insert(2, "canal", "tortillerias")
+    if {"archivo_origen", "capturado_utc"} <= set(df.columns):
+        agg = agg.merge(linaje_por(df, ["mes"]), on="mes", how="left")
+    return agg.sort_values("mes").round(2).reset_index(drop=True)
+
+
 def indice_costo_taco(mensual: pd.DataFrame, anio_base: int = ANIO_BASE) -> pd.DataFrame:
     """Índice de Laspeyres simplificado con pesos iguales: 100 = costo promedio de la canasta en el año base.
 
@@ -217,6 +243,19 @@ DESCRIPCIONES = {
         "archivos_bronce": "Linaje: archivos de data/bronce de los que sale la fila (separados por ;).",
         "ingesta_min": "Linaje: primera fecha de ingesta (UTC) de los registros de bronce usados.",
         "ingesta_max": "Linaje: última fecha de ingesta (UTC) de los registros de bronce usados.",
+    },
+    "precio_tortilla_mensual": {
+        "_tabla": "E4: precio mensual del kilo de tortilla de maíz en tortillerías de Colima (SNIIM).",
+        "mes": "Mes aaaa-mm.",
+        "ciudad": "Ciudad levantada por el SNIIM (Colima, capital).",
+        "canal": "tortillerias (donde compra el taquero).",
+        "precio_kg": "Mediana de los precios diarios del mes ($/kg).",
+        "precio_min": "Precio diario más bajo del mes.",
+        "precio_max": "Precio diario más alto del mes.",
+        "dias_levantados": "Días con precio publicado en el mes.",
+        "archivos_bronce": "Linaje: archivos de data/bronce de los que sale la fila (separados por ;).",
+        "ingesta_min": "Linaje: primera fecha de ingesta.",
+        "ingesta_max": "Linaje: última fecha de ingesta.",
     },
     "precios_mensuales": {
         "_tabla": "Precio mensual por insumo en los Centros de distribución de Colima (reducción de diario a mensual).",
@@ -437,6 +476,9 @@ def construir_oro(datos: Path = DATA, diccionario: Path = DICCIONARIO) -> dict[s
     }
     if len(denue):
         tablas["competencia_municipio"] = competencia_municipio(denue)
+    ruta_tortilla = datos / "plata" / "sniim_tortilla.csv"
+    if ruta_tortilla.exists():
+        tablas["precio_tortilla_mensual"] = precio_tortilla_mensual(pd.read_csv(ruta_tortilla))
     inpc = inpc_mensual(datos / "bronce")
     if len(inpc):
         tablas["indice_costo_taco"] = tablas["indice_costo_taco"].merge(inpc, on="mes", how="left")

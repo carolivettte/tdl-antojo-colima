@@ -20,7 +20,7 @@ import pandera.pandas as pa
 
 from extractores.config import DATA
 from pipeline.catalogos import MERCADOS_SNIIM, MUNICIPIOS, PRODUCTOS_SNIIM, TAMANO, TIPO_NEGOCIO
-from pipeline.esquemas import ESQUEMA_AFLUENCIA, ESQUEMA_DENUE, ESQUEMA_SNIIM, verificar_privacidad
+from pipeline.esquemas import ESQUEMA_AFLUENCIA, ESQUEMA_DENUE, ESQUEMA_SNIIM, ESQUEMA_TORTILLA, verificar_privacidad
 
 BRONCE = DATA / "bronce"
 PLATA = DATA / "plata"
@@ -292,6 +292,35 @@ def plata_afluencia(carpeta_bronce: Path = BRONCE) -> tuple[pd.DataFrame, pd.Dat
 # ---------------------------------------------------------------- utilidades
 
 
+# ---------------------------------------------------------------- SNIIM tortilla (E4)
+
+COLUMNAS_CUARENTENA_TORTILLA = ["motivo", "fecha", "dia_sniim", "ciudad", "canal", "precio", "archivo_origen", "capturado_utc"]
+
+
+def preparar_tortilla(crudo: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame]:
+    """Tipos: fecha y precio; lo que no se puede convertir va a cuarentena."""
+    if crudo.empty:
+        vacio = pd.DataFrame(columns=["fecha", "ciudad", "canal", "precio_kg", "archivo_origen", "capturado_utc"])
+        return vacio, crudo.assign(motivo=pd.Series(dtype=str))
+    df = crudo.copy()
+    df["fecha"] = pd.to_datetime(df["fecha"], format="%Y-%m-%d", errors="coerce")
+    df["precio_kg"] = _numero(df["precio"])
+    malos = df["fecha"].isna() | df["precio_kg"].isna()
+    rechazados = _rechazos(crudo.assign(archivo_origen=df["archivo_origen"]), malos, "fecha o precio no convertible")
+    return df[~malos].reset_index(drop=True), rechazados
+
+
+def plata_tortilla(carpeta_bronce: Path = BRONCE) -> tuple[pd.DataFrame, pd.DataFrame, dict]:
+    crudo = leer_bronce("sniim_tortilla", carpeta_bronce)
+    preparados, rech_tipos = preparar_tortilla(crudo)
+    unicos, conflictos, n_exactos = resolver_duplicados(preparados, ["fecha", "ciudad", "canal"], ["precio_kg"])
+    validos, rech_puerta = validar(unicos, ESQUEMA_TORTILLA)
+    validos = validos[["fecha", "ciudad", "canal", "precio_kg", "archivo_origen", "capturado_utc"]].sort_values("fecha")
+    cuarentena = pd.concat([_a_texto(rech_tipos), _a_texto(conflictos), _a_texto(rech_puerta)], ignore_index=True)
+    cuarentena = cuarentena.reindex(columns=COLUMNAS_CUARENTENA_TORTILLA)
+    return validos, cuarentena, _reporte("sniim_tortilla", len(crudo), n_exactos, len(validos), cuarentena)
+
+
 def _a_texto(df: pd.DataFrame) -> pd.DataFrame:
     df = df.copy()
     for c in df.columns:
@@ -325,11 +354,12 @@ def construir_plata(carpeta_bronce: Path = BRONCE, salida: Path = DATA) -> dict:
         ("sniim", plata_sniim, "sniim_precios"),
         ("denue", plata_denue, "denue_negocios"),
         ("denue_afluencia", plata_afluencia, "denue_afluencia"),
+        ("sniim_tortilla", plata_tortilla, "sniim_tortilla"),
     )
     for fuente, funcion, nombre in fuentes:
         validos, cuarentena, rep = funcion(carpeta_bronce)
-        if rep["registros_bronce"] == 0 and fuente == "denue_afluencia":
-            continue  # la fuente geoespacial todavía no tiene captura
+        if rep["registros_bronce"] == 0 and fuente in ("denue_afluencia", "sniim_tortilla"):
+            continue  # fuente que todavía no tiene captura
         if len(validos):
             _a_texto(validos).to_csv(salida / "plata" / f"{nombre}.csv", index=False)
         cuarentena = cuarentena.assign(evaluado_utc=ahora)

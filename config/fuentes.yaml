@@ -37,6 +37,15 @@ sniim:
   precios_por_id: "2"          # 2 = precio por kilogramo
   registros_por_pagina: 10000  # alto porque se piden todos los mercados
 
+sniim_tortilla:
+  # Precio de la tortilla de maíz por kilo, por ciudad (SNIIM, «Tortilla por días del mes»).
+  # Se actualiza lunes, miércoles y viernes. El SNIIM no distingue tortilla «taquera»:
+  # se usa el precio en tortillerías (canal 1), que es donde compra el taquero.
+  url: "http://www.economia-sniim.gob.mx/TortillaMesPorDia.asp"
+  canal: "1"                   # 1 = tortillerías, 2 = autoservicios
+  ciudad: "Colima"             # la única ciudad del estado que levanta el SNIIM
+  historico_desde: "2020-01-01"
+
 clima:
   # DESACTIVADA: el robots.txt de api.open-meteo.com y archive-api.open-meteo.com dice
   # "Disallow: /" (revisado el 8 de noviembre). Regla del proyecto: se busca otra fuente.
