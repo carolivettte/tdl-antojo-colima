@@ -15,6 +15,7 @@ Equipo: Carol Ivette Rodríguez Lepe · Avlix Eduardo Jiménez Cuevas
 | Banco de Indicadores (INEGI) | INPC de loncherías, taquerías, restaurantes y café | Mensual (E1) |
 | DENUE afluencia (INEGI), E2 | Escuelas, centros de salud y hospitales: generadores de afluencia (sin nombres) | Fotografía (`captura geo`) |
 | Marco Geoestadístico (INEGI), E2 | Límites de los 10 municipios (GeoJSON) | Fotografía (`captura geo`) |
+| SNIIM tortilla (Secretaría de Economía), E4 | Precio del kilo de tortilla en tortillerías de Colima, para la calculadora del costo del taco | Diaria, automática (serie desde 2020 con `captura tortilla`) |
 
 Atribución: precios del SNIIM, Secretaría de Economía; DENUE, INPC y Marco Geoestadístico, INEGI. Términos, robots.txt, licencias, privacidad y sesgos: [docs/etica-datos.md](docs/etica-datos.md). Open-Meteo y NASA POWER se descartaron porque su robots.txt prohíbe el acceso.
 
@@ -31,7 +32,8 @@ data/cuarentena/ registros rechazados con su motivo
 data/oro/      modelo integrado, capa geoespacial (geo_*) y catálogo de linaje (linaje.csv)
 data/bitacora/ ejecuciones de la captura, puerta de calidad, respaldos y fiabilidad
 laboratorio/   cuadernos: pronóstico (E1), experimento (E2) y multivariado (E3); la limpieza de E1 está en docs/E1/limpieza.ipynb
-tablero/       tablero Streamlit (tablero/app.py)
+web/           sitio web del observatorio para el cliente (calculadora, promociones, reporte del mes); lo publica GitHub Pages
+tablero/       vista técnica en Streamlit (calidad, fiabilidad, PCA y MANOVA): https://tdl-antojo-colima.streamlit.app/
 calidad/       PSP (tiempo, defectos, estimaciones), auditorías, ISO 25010/25012, modelos de proceso, Sello TDL y optimización
 docs/          fichas de entrega, propuesta, relatorías y ética
 tests/         pruebas automáticas
@@ -60,10 +62,14 @@ python -m scripts.sello                 # evidencia del Sello TDL
 python -m scripts.retrospectiva_psp     # retrospectiva PSP de E0 a E3
 python -m scripts.publicar_dataset      # empaqueta el dataset (dist/) con datasheet y licencia CC BY 4.0
 
+# E4: sitio web (reemplaza al tablero de Streamlit)
+python -m scripts.captura tortilla      # serie histórica del precio de la tortilla en Colima (una vez)
+python -m scripts.exportar_web          # exporta oro a web/datos/ para el sitio
+python -m http.server 8000 -d web       # sitio en http://localhost:8000
 pip install -r tablero/requirements.txt
-streamlit run tablero/app.py            # tablero en http://localhost:8501
+streamlit run tablero/app.py            # vista técnica en http://localhost:8501
 ```
 
 En GitHub, el token vive en **Settings → Secrets and variables → Actions → `INEGI_TOKEN`** y la captura corre sola todos los días (`.github/workflows/captura.yml`): captura, puerta de calidad, capa oro, respaldo, fiabilidad y observabilidad, sin intervención.
 
-**Datos abiertos:** la capa oro se publica como dataset con licencia CC BY 4.0 ([LICENSE-DATOS.md](LICENSE-DATOS.md), [datasheet](docs/E3/datasheet.md), [cómo citar](CITATION.cff)).
+**Datos abiertos:** la capa oro se publica como dataset con licencia CC BY 4.0 ([LICENSE-DATOS.md](LICENSE-DATOS.md), [datasheet](docs/E3/datasheet.md), [ficha técnica por fuente](docs/E3/ficha-tecnica-fuentes.md), [cómo citar](CITATION.cff)).

@@ -1,13 +1,12 @@
 """Evaluación de la calidad del PRODUCTO (el sistema del observatorio) con el modelo ISO/IEC 25010.
 
 Mide una métrica por cada una de las 8 características del modelo, ejecutando de verdad las pruebas,
-el pipeline y el tablero; nada se copia a mano. Escribe calidad/iso25010.md y calidad/iso25010.json.
+el pipeline y el sitio web; nada se copia a mano. Escribe calidad/iso25010.md y calidad/iso25010.json.
 
-Requiere también las dependencias del tablero (pip install -r tablero/requirements.txt), porque la
-capacidad de interacción se mide cargando el tablero con streamlit.testing.
+La capacidad de interacción se mide sobre el sitio web (web/): cada sección con sus datos y su explicación.
 
 Uso:
-    python -m scripts.iso25010          # tarda ~1 minuto: corre pytest con cobertura, el pipeline y el tablero
+    python -m scripts.iso25010          # tarda ~1 minuto: corre pytest con cobertura, el pipeline y revisa el sitio
 """
 
 from __future__ import annotations
@@ -131,20 +130,39 @@ def compatibilidad() -> tuple[float, str]:
 
 
 def usabilidad() -> tuple[float, str]:
-    """Capacidad de interacción: pestañas del tablero que cargan sin error y explican lo que muestran."""
-    try:
-        from streamlit.testing.v1 import AppTest
-    except ModuleNotFoundError:
-        raise SystemExit("Falta streamlit: pip install -r tablero/requirements.txt") from None
+    """Capacidad de interacción: secciones del sitio web que tienen datos y texto que explica lo que muestran.
 
-    at = AppTest.from_file(str(RAIZ / "tablero" / "app.py"), default_timeout=120).run()
-    if at.exception:
-        return 0.0, f"El tablero falla al cargar: {at.exception[0].message}"
-    total = len(at.tabs)
-    utiles = sum(1 for t in at.tabs if len(t.caption) + len(t.markdown) + len(t.info) > 0)
-    return round(100 * utiles / total, 2), (
-        f"{utiles} de {total} pestañas ({', '.join(t.label for t in at.tabs)}) cargan sin error y tienen texto que "
-        "explica qué muestran y sus límites."
+    E4: se mide sobre el sitio del cliente (web/); el tablero técnico de Streamlit se conserva. Se exportan los datos con
+    scripts/exportar_web.py y se revisa que cada sección tenga sus datos y su explicación.
+    """
+    import re
+
+    from scripts.exportar_web import SALIDA
+    from scripts.exportar_web import main as exportar
+
+    exportar()
+    datos = json.loads((SALIDA / "datos.json").read_text(encoding="utf-8"))
+    html = (RAIZ / "web" / "index.html").read_text(encoding="utf-8")
+    secciones = {
+        "calculadora": ["recetas", "insumos", "tortilla"],
+        "precios": ["canasta"],
+        "insumos": ["insumos"],
+        "cuando": ["calendario"],
+        "pronostico": ["pronostico"],
+        "donde": ["municipios", "puntos", "zonas"],
+        "confianza": ["confianza"],
+    }
+    utiles = []
+    for sec, claves in secciones.items():
+        bloque = re.search(rf'<section id="{sec}".*?</section>', html, re.S)
+        con_datos = all(datos.get(c) and (not isinstance(datos[c], dict) or datos[c].get("serie", True)) for c in claves)
+        texto = bloque.group(0) if bloque else ""
+        explica = 'class="intro"' in texto or 'class="pie"' in texto
+        if con_datos and explica:
+            utiles.append(sec)
+    return round(100 * len(utiles) / len(secciones), 2), (
+        f"{len(utiles)} de {len(secciones)} secciones del sitio ({', '.join(secciones)}) tienen sus datos exportados y "
+        "texto que explica qué muestran y sus límites."
     )
 
 
@@ -209,7 +227,7 @@ MODELO = [
     (
         "Capacidad de interacción",
         "Reconocimiento de adecuación",
-        "% de pestañas del tablero que cargan y se explican",
+        "% de secciones del sitio con datos y explicación",
         100.0,
         ">=",
     ),
@@ -258,7 +276,7 @@ def escribir(filas: list[dict], ahora: datetime) -> None:
         "# Calidad del producto · ISO/IEC 25010",
         "",
         f"Generado por `python -m scripts.iso25010` el {ahora:%Y-%m-%d %H:%M} UTC. Cada valor se midió ejecutando el "
-        f"sistema (pruebas, pipeline y tablero), no se copió a mano. **{cumplen} de {len(filas)} características "
+        f"sistema (pruebas, pipeline y sitio web), no se copió a mano. **{cumplen} de {len(filas)} características "
         "cumplen su umbral.**",
         "",
         "| Característica | Subcaracterística | Métrica | Valor | Umbral | Cumple | Evidencia |",

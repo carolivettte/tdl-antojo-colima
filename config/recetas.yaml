@@ -1,0 +1,48 @@
+# Recetas de referencia para la calculadora del costo de un taco (sitio web, E4).
+#
+# Son SUPUESTOS de partida, no datos medidos: el taquero los cambia en la calculadora por los suyos.
+# Los precios de verduras y tortilla salen del SNIIM (capa oro); el de la carne lo pone el taquero,
+# porque el SNIIM no publica el precio del corte que compra una taquería en Colima.
+# Fuente de las cantidades: estimación del equipo; se deben validar con taqueros de Colima.
+
+tortilla:
+  piezas_por_kg: 45          # tortilla taquera chica (~22 g)
+  piezas_por_taco: 2         # la mayoría de las taquerías sirve doble tortilla
+
+extras_pct: 10               # aceite, cilantro, sal, piña, gas, servilletas y desechables (% sobre insumos)
+costo_objetivo_pct: 35       # regla común en restaurantes: los insumos son 30-35 % del precio de venta
+
+tacos:
+  asada:
+    nombre: "Asada (res)"
+    carne: "Res para asada"
+    precio_carne_ejemplo: 200    # $/kg, EJEMPLO: el taquero pone lo que paga
+    tacos_por_kg_carne: 28       # cuántos tacos salen de 1 kg de carne cruda (~36 g por taco)
+    gramos:                      # verduras de la salsa y la guarnición por taco
+      cebolla: 8
+      tomate_verde: 10
+      chile_serrano: 3
+      limon: 6
+      aguacate: 8
+  pastor:
+    nombre: "Pastor (cerdo)"
+    carne: "Cerdo para pastor"
+    precio_carne_ejemplo: 130
+    tacos_por_kg_carne: 30
+    gramos:
+      cebolla: 8
+      tomate_verde: 10
+      chile_serrano: 3
+      limon: 6
+      aguacate: 6
+  papa:
+    nombre: "Dorado de papa"
+    carne: ""
+    precio_carne_ejemplo: 0
+    tacos_por_kg_carne: 0
+    piezas_tortilla: 1
+    gramos:
+      papa: 45
+      tomate_saladette: 10
+      cebolla: 5
+      chile_jalapeno: 3

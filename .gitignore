@@ -16,3 +16,6 @@ laboratorio/banco/esperado.json
 
 # Paquetes del dataset (se suben como Release, no al repositorio)
 dist/
+
+# Sitio web: los datos se generan en GitHub Actions (scripts/exportar_web.py)
+web/datos/
