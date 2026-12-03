@@ -702,9 +702,11 @@ function pronostico(d) {
 /* ---------- 5. Mapa ---------- */
 function mapa(d) {
   const m = L.map("mapa", { preferCanvas: true, scrollWheelZoom: false }).setView([19.1, -103.9], 9);
-  L.tileLayer("https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png", {
-    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/">CARTO</a> · INEGI',
+  // Fondo de OpenStreetMap (no pide llave). Se muestra en gris para que resalten los datos.
+  L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> · límites y negocios: INEGI',
     maxZoom: 18,
+    className: "teselas",
   }).addTo(m);
   const porClave = Object.fromEntries(d.municipios.map((x) => [x.clave, x]));
   fetch("datos/municipios.geojson").then((r) => r.json()).then((g) => {

@@ -62,4 +62,4 @@ python -m http.server 8000 -d web       # http://localhost:8000
 
 En GitHub: **Settings → Pages → Source: GitHub Actions** y correr una vez el workflow «Sitio web (GitHub Pages)». Después se actualiza solo con cada captura.
 
-Chart.js y Leaflet van copiados en `web/vendor/` (licencia MIT y BSD-2), para que el sitio no dependa de otros servidores. Solo el fondo del mapa (CARTO / OpenStreetMap) y las fuentes tipográficas vienen de internet.
+Chart.js y Leaflet van copiados en `web/vendor/` (licencia MIT y BSD-2), para que el sitio no dependa de otros servidores. Solo el fondo del mapa (OpenStreetMap, sin llave de acceso) y las fuentes tipográficas vienen de internet.
