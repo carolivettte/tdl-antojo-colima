@@ -779,7 +779,7 @@ function confianza(d) {
     [c.registros_sniim.toLocaleString("es-MX"), "precios oficiales revisados uno por uno"],
     [c.validez_sniim ? (c.validez_sniim * 100).toFixed(2) + " %" : "—", "de los precios pasan la revisión de calidad; los dudosos se apartan, no se borran"],
     [c.dias_esperados ? `${c.dias_exitosos} de ${c.dias_esperados}` : "—", "días con captura exitosa desde que arrancó la captura diaria"],
-    [negocios.toLocaleString("es-MX"), "negocios de comida del INEGI ubicados en el mapa"],
+    [negocios.toLocaleString("es-MX"), "negocios de comida del INEGI en el análisis de competencia (sin nombres ni teléfonos)"],
   ];
   $("#kpis").innerHTML = kpis.map(([v, t]) => `<div class="kpi"><div class="v">${v}</div><div class="t">${t}</div></div>`).join("");
 }
