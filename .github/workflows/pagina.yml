@@ -1,0 +1,53 @@
+name: Sitio web (GitHub Pages)
+# Publica el sitio en GitHub Pages después de cada captura diaria y cuando cambia web/.
+# La captura sube datos con GITHUB_TOKEN y esos push no disparan otros workflows;
+# por eso se usa workflow_run.
+
+on:
+  workflow_run:
+    workflows: ["Captura diaria (bronce)"]
+    types: [completed]
+  push:
+    branches: [main]
+    paths: ["web/**", "scripts/exportar_web.py", "data/oro/**"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.despliegue.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - name: Instalar dependencias
+        run: pip install -r requirements.txt
+
+      - name: Exportar datos de oro para el sitio
+        run: python -m scripts.exportar_web
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: web
+
+      - id: despliegue
+        uses: actions/deploy-pages@v4

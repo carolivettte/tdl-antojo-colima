@@ -35,6 +35,25 @@ Filas: **10**
 | `ingesta_min` | str | Linaje: primera fecha de ingesta (UTC) de los registros de bronce usados. | 2026-11-09T08:12:42Z |
 | `ingesta_max` | str | Linaje: última fecha de ingesta (UTC) de los registros de bronce usados. | 2026-11-09T08:12:42Z |
 
+## `precio_tortilla_mensual.csv`
+
+E4: precio mensual del kilo de tortilla de maíz en tortillerías de Colima (SNIIM).
+
+Filas: **81**
+
+| Columna | Tipo | Descripción | Ejemplo |
+|---|---|---|---|
+| `mes` | str | Mes aaaa-mm. | 2020-01 |
+| `ciudad` | str | Ciudad levantada por el SNIIM (Colima, capital). | Colima |
+| `canal` | str | tortillerias (donde compra el taquero). | tortillerias |
+| `precio_kg` | str | Mediana de los precios diarios del mes ($/kg). | 17.0 |
+| `precio_min` | str | Precio diario más bajo del mes. | 17.0 |
+| `precio_max` | str | Precio diario más alto del mes. | 17.0 |
+| `dias_levantados` | str | Días con precio publicado en el mes. | 13 |
+| `archivos_bronce` | str | Linaje: archivos de data/bronce de los que sale la fila (separados por ;). | sniim_tortilla_historico_20261202T184943Z.csv |
+| `ingesta_min` | str | Linaje: primera fecha de ingesta. | 2026-12-02T18:49:43Z |
+| `ingesta_max` | str | Linaje: última fecha de ingesta. | 2026-12-02T18:49:43Z |
+
 ## `precios_mensuales.csv`
 
 Precio mensual por insumo en los Centros de distribución de Colima (reducción de diario a mensual).
@@ -199,7 +218,7 @@ Filas: **3,278**
 
 Catálogo de linaje: cada archivo de bronce que alimenta cada tabla de oro.
 
-Filas: **54**
+Filas: **55**
 
 | Columna | Tipo | Descripción | Ejemplo |
 |---|---|---|---|

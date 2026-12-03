@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Antojo Colima · Precios y zonas para tu taquería</title>
+<meta name="description" content="Cuánto cuestan hoy los insumos de la taquería en Colima, cuándo conviene la promoción y dónde hay clientes. Datos oficiales actualizados a diario.">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="vendor/leaflet.css">
+<link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+
+<header class="barra">
+  <a class="marca" href="#inicio"><img src="logo.svg" alt="" width="34" height="34"><span>Antojo <b>Colima</b></span></a>
+  <nav>
+    <a href="#calculadora">Calcula tu taco</a>
+    <a href="#precios">Precios</a>
+    <a href="#insumos">Insumos</a>
+    <a href="#cuando">Cuándo promocionar</a>
+    <a href="#pronostico">Lo que viene</a>
+    <a href="#donde">Dónde vender</a>
+    <a href="#confianza">Datos</a>
+  </nav>
+</header>
+
+<section id="inicio" class="hero">
+  <div class="contenedor hero-grid">
+    <div>
+      <p class="ceja"><span class="sello-obs">Observatorio Antojo Colima</span> <span id="actualizado">Actualizado con datos oficiales</span></p>
+      <h1>¿Cuánto te cuesta hoy hacer tacos en Colima?</h1>
+      <p class="hero-texto">Seguimos a diario el precio de los 8 insumos de la salsa y la guarnición en las centrales de abasto de Colima, y te decimos cuándo conviene la promoción y dónde están los clientes.</p>
+      <div class="hero-acciones">
+        <a class="boton" href="#calculadora">Calcula tu taco</a>
+        <a class="boton claro" href="#precios">Ver los precios</a>
+      </div>
+    </div>
+    <div class="tarjeta-precio">
+      <p class="tp-etiqueta">Canasta taquera hoy</p>
+      <p class="tp-cifra" id="hero-costo">—</p>
+      <p class="tp-unidad">1 kg de cada uno de los 8 insumos</p>
+      <div class="tp-cambios">
+        <div><span id="hero-mes">—</span><small>vs. el mes pasado</small></div>
+        <div><span id="hero-anio">—</span><small>vs. hace un año</small></div>
+      </div>
+      <p class="tp-nota" id="hero-nota"></p>
+    </div>
+  </div>
+</section>
+
+<main>
+
+<section id="calculadora" class="seccion calc">
+  <div class="contenedor">
+    <p class="ceja">Calculadora</p>
+    <h2>¿Cuánto te cuesta un taco y a cuánto venderlo?</h2>
+    <p class="intro">Las verduras y la tortilla ya vienen con el precio oficial de Colima. Tú pones lo que pagas por la carne y cuántos tacos te salen. Todo se puede cambiar, y abajo ves cada cuenta.</p>
+    <div class="calc-grid">
+      <form class="panel calc-form" id="calc-form" autocomplete="off" onsubmit="return false">
+        <fieldset>
+          <legend>1 · ¿Qué taco?</legend>
+          <div class="chips" id="calc-tipos" role="group" aria-label="Tipo de taco"></div>
+        </fieldset>
+        <fieldset id="grupo-carne">
+          <legend>2 · Tu carne <span class="etiqueta tu">la pones tú</span></legend>
+          <div class="campos">
+            <label>¿Cuánto pagas por kilo?<span class="entrada"><b>$</b><input type="number" id="c-precio-carne" min="0" step="1" inputmode="decimal"><i>/kg</i></span></label>
+            <label>¿Cuántos tacos te salen de 1 kg?<span class="entrada"><input type="number" id="c-tacos-kg" min="1" step="1" inputmode="numeric"><i>tacos</i></span></label>
+          </div>
+          <p class="ayuda" id="ayuda-carne"></p>
+        </fieldset>
+        <fieldset>
+          <legend>3 · Tu tortilla <span class="etiqueta oficial" id="etq-tortilla">dato oficial</span></legend>
+          <div class="campos tres">
+            <label>Precio del kilo<span class="entrada"><b>$</b><input type="number" id="c-precio-tortilla" min="0" step="0.5" inputmode="decimal"><i>/kg</i></span></label>
+            <label>Tortillas por taco<span class="entrada"><input type="number" id="c-tort-taco" min="1" max="4" step="1" inputmode="numeric"></span></label>
+            <label>Tortillas en 1 kg<span class="entrada"><input type="number" id="c-tort-kg" min="10" step="1" inputmode="numeric"></span></label>
+          </div>
+          <p class="ayuda" id="ayuda-tortilla"></p>
+        </fieldset>
+        <fieldset>
+          <legend>4 · Lo demás</legend>
+          <div class="campos">
+            <label>Extras: aceite, cilantro, gas, desechables<span class="entrada"><input type="number" id="c-extras" min="0" max="100" step="1"><i>%</i></span></label>
+            <label>¿A cuánto lo vendes hoy? <small>(opcional)</small><span class="entrada"><b>$</b><input type="number" id="c-venta" min="0" step="0.5" inputmode="decimal" placeholder="por ejemplo 25"></span></label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>5 · ¿Dónde está tu taquería?</legend>
+          <div class="campos">
+            <label>Municipio<span class="entrada"><select id="c-municipio"></select></span></label>
+          </div>
+          <p class="ayuda">Con esto te decimos cómo está la competencia en tu zona y qué promociones te convienen.</p>
+        </fieldset>
+        <details>
+          <summary>Ajustar las verduras de la salsa y la guarnición (gramos por taco)</summary>
+          <div class="campos verduras" id="c-verduras"></div>
+          <p class="ayuda" id="ayuda-verduras"></p>
+        </details>
+      </form>
+
+      <div class="calc-res">
+        <div class="panel res-principal">
+          <p class="tp-etiqueta">Tu taco te cuesta</p>
+          <p class="res-cifra" id="r-costo">—</p>
+          <div class="desglose" id="r-barra" aria-hidden="true"></div>
+          <ul class="desglose-ley" id="r-ley"></ul>
+          <div class="res-precio">
+            <div>
+              <p class="tp-etiqueta">Precio sugerido</p>
+              <p class="res-sugerido" id="r-sugerido">—</p>
+            </div>
+            <label class="obj">Insumos = <input type="number" id="c-objetivo" min="10" max="90" step="1"> % del precio</label>
+          </div>
+          <p class="ayuda" id="r-sugerido-txt"></p>
+          <div class="res-venta oculto" id="r-venta"></div>
+          <fieldset class="rep-opciones">
+            <legend>¿Qué quieres en tu reporte?</legend>
+            <label><input type="checkbox" checked disabled> Costo y precio de tu taco</label>
+            <label><input type="checkbox" data-rep="promos" checked> Promociones para ti</label>
+            <label><input type="checkbox" data-rep="consejos" checked> Qué hacer este mes</label>
+            <label><input type="checkbox" data-rep="zona" checked> Tu zona y tu competencia</label>
+            <label><input type="checkbox" data-rep="insumos"> Precio de tus insumos</label>
+            <label><input type="checkbox" data-rep="viene"> Lo que viene y meses baratos</label>
+          </fieldset>
+          <button type="button" class="boton reporte-btn" id="btn-reporte">Descargar mi reporte del mes (PDF)</button>
+        </div>
+        <div class="ticket-caja">
+          <h3>Así se calcula</h3>
+          <div class="ticket" id="r-ticket"></div>
+        </div>
+      </div>
+    </div>
+    <div class="panel dinero">
+      <div class="dinero-cabeza">
+        <div>
+          <h3>¿A dónde se va lo que cobras por cada taco?</h3>
+          <p class="ayuda" id="r-dinero-txt"></p>
+        </div>
+        <div class="chips" role="group" aria-label="¿Y si sube algo?">
+          <span class="chips-tit">¿Y si sube…?</span>
+          <button type="button" class="chip activo" data-esc="nada">Nada</button>
+          <button type="button" class="chip" data-esc="carne">La carne $20/kg</button>
+          <button type="button" class="chip" data-esc="tortilla">La tortilla $3/kg</button>
+          <button type="button" class="chip" data-esc="verduras">Las verduras 50 %</button>
+        </div>
+      </div>
+      <div id="r-dinero"></div>
+    </div>
+
+    <h3 class="sub-titulo">Promociones para ti</h3>
+    <p class="intro chica">Elige una promoción y muévele: al instante ves cuánto ahorra el cliente, cuánto te queda a ti y cuántos tacos más tendrías que vender.</p>
+    <div class="panel simulador">
+      <div class="chips" id="pr-tipos" role="group" aria-label="Tipo de promoción"></div>
+      <div class="sim-grid">
+        <div class="sim-controles" id="pr-controles"></div>
+        <div class="sim-resultado" id="pr-resultado" aria-live="polite"></div>
+      </div>
+    </div>
+    <h4 class="ideas-tit">Ideas para este mes</h4>
+    <div class="promos" id="r-promos"></div>
+
+    <h3 class="sub-titulo">Tu zona</h3>
+    <div class="panel tu-zona" id="r-zona"></div>
+  </div>
+</section>
+
+<section id="precios" class="seccion blanca">
+  <div class="contenedor">
+    <p class="ceja">1 · El precio, directo</p>
+    <h2>Lo que pagas por la canasta taquera, mes por mes</h2>
+    <p class="intro">Cada punto es lo que cuesta comprar <b>un kilo de cada insumo</b> (aguacate, cebolla, chile jalapeño, chile serrano, limón, papa, jitomate y tomate verde) al precio más frecuente en las centrales de Colima. Pasa el cursor para ver el detalle de cada mes.</p>
+    <div class="panel">
+      <div class="panel-cabeza">
+        <div class="resumen" id="resumen-canasta"></div>
+        <div class="chips" role="group" aria-label="Periodo">
+          <button class="chip" data-rango="12">1 año</button>
+          <button class="chip activo" data-rango="36">3 años</button>
+          <button class="chip" data-rango="999">Todo</button>
+        </div>
+      </div>
+      <div class="lienzo alto"><canvas id="g-canasta" aria-label="Costo mensual de la canasta taquera en pesos"></canvas></div>
+      <p class="pie">Fuente: SNIIM, Secretaría de Economía. Mediana mensual del precio frecuente por kilo. <span id="nota-imputados"></span></p>
+    </div>
+  </div>
+</section>
+
+<section id="insumos" class="seccion suave">
+  <div class="contenedor">
+    <p class="ceja">2 · Insumo por insumo</p>
+    <h2>¿Qué está caro y qué está barato hoy?</h2>
+    <p class="intro">Precio por kilo de cada insumo, comparado con su precio normal (el promedio de los últimos 3 años). Toca una tarjeta para ver su historia.</p>
+    <div class="rejilla-insumos" id="tarjetas-insumos"></div>
+    <div class="panel">
+      <div class="panel-cabeza"><div class="resumen" id="resumen-insumo"></div></div>
+      <div class="lienzo"><canvas id="g-insumo" aria-label="Precio por kilo del insumo elegido"></canvas></div>
+    </div>
+  </div>
+</section>
+
+<section id="cuando" class="seccion">
+  <div class="contenedor dos-col">
+    <div>
+      <p class="ceja">3 · Cuándo promocionar</p>
+      <h2>Febrero a abril, la canasta sale más barata</h2>
+      <p class="intro">Con seis años de precios (2020 a 2025) medimos cuánto se aleja cada mes del promedio de su año. Usamos la mediana para que un año raro no mueva el resultado.</p>
+      <ul class="claves" id="claves-calendario"></ul>
+      <p class="pie">Es una tendencia de seis años, no una garantía: un mal temporal puede romperla, como pasó en noviembre de 2026.</p>
+    </div>
+    <div class="panel">
+      <div class="lienzo"><canvas id="g-calendario" aria-label="Diferencia típica de cada mes contra el promedio del año"></canvas></div>
+      <div class="leyenda"><span><i style="background:var(--verde)"></i>Más barato que el promedio</span><span><i style="background:var(--naranja)"></i>Más caro que el promedio</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="pronostico" class="seccion oscura">
+  <div class="contenedor">
+    <p class="ceja">4 · Lo que viene</p>
+    <h2>Lo que esperamos para los próximos meses</h2>
+    <p class="intro" id="frase-pronostico"></p>
+    <div class="rejilla-pron" id="tarjetas-pronostico"></div>
+    <div class="panel oscuro">
+      <div class="lienzo"><canvas id="g-pronostico" aria-label="Costo de la canasta y estimación para los próximos meses"></canvas></div>
+      <p class="pie" id="pie-pronostico"></p>
+    </div>
+  </div>
+</section>
+
+<section id="donde" class="seccion">
+  <div class="contenedor">
+    <p class="ceja">5 · Dónde vender</p>
+    <h2>¿Dónde hay clientes y dónde hay competencia?</h2>
+    <p class="intro">Escuelas y centros de salud públicos atraen gente todos los días. Las taquerías registradas en el INEGI son tu competencia directa. Elige qué ver en el mapa.</p>
+    <div class="mapa-grid">
+      <div class="panel sin-relleno">
+        <div class="controles-mapa">
+          <div class="chips" role="group" aria-label="Capa del mapa">
+            <button class="chip activo" data-capa="puntos">Negocios y escuelas</button>
+            <button class="chip" data-capa="zonas">Tipo de zona</button>
+          </div>
+          <div class="filtros" id="filtros-puntos">
+            <label><input type="checkbox" value="taqueria_fija" checked><i style="background:var(--naranja)"></i>Taquerías fijas</label>
+            <label><input type="checkbox" value="taqueria_semifija" checked><i style="background:var(--oro)"></i>Taquerías semifijas</label>
+            <label><input type="checkbox" value="escuela" checked><i style="background:var(--azul)"></i>Escuelas</label>
+            <label><input type="checkbox" value="salud" checked><i style="background:var(--verde)"></i>Salud</label>
+          </div>
+          <div class="filtros oculto" id="filtros-zonas"></div>
+        </div>
+        <div id="mapa"></div>
+      </div>
+      <div class="panel">
+        <h3>Por municipio</h3>
+        <div class="chips chico" role="group" aria-label="Ordenar municipios">
+          <button class="chip activo" data-orden="afluencia_por_taqueria">Demanda por taquería</button>
+          <button class="chip" data-orden="taquerias">Taquerías</button>
+        </div>
+        <ol class="ranking" id="ranking"></ol>
+        <p class="pie">«Demanda por taquería»: escuelas y centros de salud por cada 10 taquerías registradas. Más alto = menos competencia por la misma gente.</p>
+      </div>
+    </div>
+    <div class="rejilla-zonas" id="tipos-zona"></div>
+  </div>
+</section>
+
+<section id="confianza" class="seccion suave">
+  <div class="contenedor">
+    <p class="ceja">6 · Datos en los que puedes confiar</p>
+    <h2>Fuentes oficiales, revisadas en cada captura</h2>
+    <div class="rejilla-kpi" id="kpis"></div>
+    <div class="dos-col fuentes">
+      <div>
+        <h3>De dónde salen los datos</h3>
+        <ul class="lista">
+          <li><b>Precios de verduras y tortilla:</b> Sistema Nacional de Información e Integración de Mercados (SNIIM), Secretaría de Economía.</li>
+          <li><b>Negocios, escuelas y centros de salud:</b> Directorio Estadístico Nacional de Unidades Económicas (DENUE), INEGI.</li>
+          <li><b>Límites municipales:</b> Marco Geoestadístico, INEGI.</li>
+        </ul>
+        <p class="pie">No publicamos nombres, teléfonos ni domicilios: solo la ubicación y el giro de cada negocio.</p>
+      </div>
+      <div>
+        <h3>Llévate los datos</h3>
+        <p>Todo el dataset es abierto, con licencia CC BY 4.0.</p>
+        <div class="hero-acciones">
+          <a class="boton" href="https://github.com/carolivettte/tdl-antojo-colima/releases/latest">Descargar dataset</a>
+          <a class="boton claro" href="https://github.com/carolivettte/tdl-antojo-colima">Ver cómo se hace</a>
+          <a class="boton claro" href="https://tdl-antojo-colima.streamlit.app/">Vista técnica (calidad y estadística)</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="pie-sitio">
+  <div class="contenedor">
+    <div class="marca"><img src="logo.svg" alt="" width="28" height="28"><span>Antojo <b>Colima</b></span></div>
+    <p>Observatorio de costos para taquerías y negocios de antojitos de Colima. Proyecto de Carol Ivette Rodríguez Lepe y Avlix Eduardo Jiménez Cuevas.</p>
+    <p>Datos: SNIIM (Secretaría de Economía) e INEGI. Licencia de los datos: <a href="https://creativecommons.org/licenses/by/4.0/deed.es">CC BY 4.0</a>.</p>
+  </div>
+</footer>
+
+<div id="reporte" class="reporte" aria-hidden="true"></div>
+
+<script src="vendor/chart.umd.js"></script>
+<script src="vendor/leaflet.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

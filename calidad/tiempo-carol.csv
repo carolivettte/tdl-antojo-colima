@@ -37,3 +37,10 @@ fecha,inicio,fin,interrupcion_min,fase,actividad
 2026-11-29,02:45,02:58,0,pruebas,Mediciones en equipo local: optimizacion de captura y pipeline; reproducibilidad 12 de 12; fiabilidad y Sello 6 de 6; defectos 53 y 54
 2026-11-29,15:45,16:25,0,revision,Cierre de la auditoria cruzada recibida: AC-01 y 4 observaciones; 5 pruebas del orquestador pipeline/ejecutar.py; politica para celdas sin municipio; Sello cuenta los hallazgos recibidos; defecto 57
 2026-11-29,19:05,19:45,0,revision,Revision final de E3 contra el PDF (rubrica y plantillas de ficha y relatoria) y coherencia entre documentos; defectos 58 a 60
+2026-12-02,00:20,00:50,0,revision,Ficha tecnica por fuente para el check-in de las sesiones 54 y 55 (justificacion estructura transformaciones limitaciones PII licencia y plan B); correccion de la datasheet; defecto 61
+2026-12-02,00:50,01:40,0,diseno,Primer prototipo del sitio web propio con la canasta en pesos para reemplazar Streamlit; defecto 62
+2026-12-02,12:30,13:00,0,codificacion,Fuente nueva SNIIM tortilla (extractor plata oro y 9 pruebas) y calculadora del costo del taco con recetas de referencia
+2026-12-02,13:00,13:20,10,pruebas,Captura historica de la tortilla (983 dias desde 2020) y corrida del pipeline en equipo local; defecto 65
+2026-12-02,13:20,13:45,0,codificacion,Reporte del mes para el taquero y explicacion sin graficas de lo que mueve el costo; defecto 63
+2026-12-02,13:45,14:30,0,codificacion,Promociones personalizadas por costo precio y municipio; interpretacion de la zona; reporte con secciones a elegir; barra de a donde se va lo que cobras
+2026-12-02,14:30,14:50,0,revision,Revision contra las rubricas y lo prometido en E0; corrida completa de CI en local (pruebas reproducibilidad linaje respaldo ISO 25010 y 25012 y Sello 6 de 6); defecto 64

@@ -39,7 +39,7 @@ Las cifras de esta ficha corresponden al corte del **29 de noviembre de 2026** (
 
 **¿Hay datos faltantes?** Hay 37 meses-insumo sin publicación del SNIIM (5.6 % de `precios_mensuales`). Se rellenan por interpolación lineal en el tiempo y **quedan marcados** con `imputado = True` y `metodo = interpolacion_lineal`; nunca se rellena antes del primer dato ni después del último. Las columnas que pueden ir vacías por diseño están documentadas en el diccionario (por ejemplo, `li_95` en los meses observados del pronóstico). La completitud de las columnas obligatorias es de **100 %** (ISO/IEC 25012, [iso25012.md](../../calidad/iso25012.md)).
 
-**¿Contiene datos personales o sensibles?** **No.** Antes de guardar cualquier archivo se eliminan nombre, razón social, teléfono, correo, sitio web y domicilio exacto. El pipeline se detiene si llega una columna personal, y `geo_puntos` solo lleva la clave pública del DENUE (CLEE), la categoría y la coordenada. No se capturan consultorios privados, porque suelen llevar el nombre del médico. Detalle en [etica-datos.md](../etica-datos.md).
+**¿Contiene datos personales o sensibles?** **No.** Al capturar se eliminan la razón social, el teléfono, el correo y el sitio web; en la capa de afluencia, también el nombre. El nombre comercial de los negocios se queda solo en plata y no llega a ninguna tabla del dataset publicado (detalle por fuente en la [ficha técnica](ficha-tecnica-fuentes.md)). El pipeline se detiene si llega una columna personal, y `geo_puntos` solo lleva la clave pública del DENUE (CLEE), la categoría y la coordenada. No se capturan consultorios privados, porque suelen llevar el nombre del médico. Detalle en [etica-datos.md](../etica-datos.md).
 
 **¿Es autocontenido?** Sí. Además, cada fila trae la columna `archivos_bronce` con los archivos de origen de los que sale y su fecha de ingesta, y `linaje.csv` permite verificar que esos archivos no se alteraron.
 
@@ -97,7 +97,7 @@ El código está en [`pipeline/`](../../pipeline/) y los datos crudos siguen en 
 
 ## 6. Distribución
 
-- **Dónde:** como *Release* del repositorio (https://github.com/carolivettte/tdl-antojo-colima/releases), con el paquete `antojo-colima-dataset-v<versión>.zip`. Las tablas vivas, que se actualizan a diario, están en `data/oro/` del mismo repositorio y se pueden ver en el tablero https://tdl-antojo-colima.streamlit.app/.
+- **Dónde:** como *Release* del repositorio (https://github.com/carolivettte/tdl-antojo-colima/releases), con el paquete `antojo-colima-dataset-v<versión>.zip`. Las tablas vivas, que se actualizan a diario, están en `data/oro/` del mismo repositorio y se pueden ver en el sitio del observatorio (`web/`, publicado con GitHub Pages).
 - **Formato:** CSV UTF-8, GeoJSON (RFC 7946, WGS84) y `datapackage.json` (estándar Frictionless Data) con el tipo y la descripción de cada columna.
 - **Integridad:** `SHA256SUMS.txt` dentro del paquete.
 - **Licencia:** CC BY 4.0, con atribución a las fuentes: *Fuente: SNIIM, Secretaría de Economía* y *Fuente: INEGI* ([LICENSE-DATOS.md](../../LICENSE-DATOS.md)).
