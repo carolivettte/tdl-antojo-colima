@@ -28,3 +28,7 @@ fecha,inicio,fin,interrupcion_min,fase,actividad
 2026-11-27,13:20,14:05,0,revision,Revision del cuaderno y del tablero (etiquetas encimadas y texto del p-valor); retrospectiva PSP y tendencia
 2026-11-29,15:05,15:20,0,codificacion,El mapa de Perfiles se centra en las zonas elegidas (antes abria en una vista fija y no se veian los puntos); defecto 55
 2026-11-29,15:45,16:00,0,codificacion,Cierre de AC-01 de la auditoria cruzada: 14 usos de use_container_width cambiados a width stretch; streamlit>=1.50 en tablero/requirements.txt; prueba del tablero sin advertencias; defecto 56
+2026-12-01,15:00,17:00,0,revision,Retroalimentacion del docente en clase sobre el tablero y el indice (origen del sitio para el taquero)
+2026-12-04,12:00,12:30,0,revision,Reflexion personal sobre las tres materias para la relatoria final
+2026-12-04,13:00,14:00,0,pruebas,Grabacion del video de portafolio de 2 minutos: captura en Actions; puerta de calidad; sitio actualizado; calculadora y simulador
+2026-12-03,15:40,16:40,0,revision,Revision del proyecto con Carol: sitio; pitch y reporte final

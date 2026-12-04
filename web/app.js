@@ -784,4 +784,17 @@ function confianza(d) {
     [negocios.toLocaleString("es-MX"), "negocios de comida del INEGI en el análisis de competencia (sin nombres ni teléfonos)"],
   ];
   $("#kpis").innerHTML = kpis.map(([v, t]) => `<div class="kpi"><div class="v">${v}</div><div class="t">${t}</div></div>`).join("");
+  if (c.sello) {
+    const [ok, total] = c.sello.split("/");
+    const criterios = ["Captura disponible", "Datos completos", "Pruebas automáticas", "Cero secretos expuestos", "Auditoría sin hallazgos críticos", "Reproducible por un tercero"];
+    const obs = document.querySelector(".sello-obs");
+    if (obs && !document.querySelector(".sello-hero")) obs.insertAdjacentHTML("afterend", `<a class="sello-obs sello-hero" href="#confianza">Sello TDL ${ok}/${total}</a> `);
+    const el = $("#sello");
+    el.hidden = false;
+    el.innerHTML = `<div class="sello-insignia" aria-hidden="true"><span>${ok}/${total}</span><small>criterios</small></div>
+      <div class="sello-texto"><p class="ceja">Sello TDL ${ok === total ? "obtenido" : "en proceso"}</p>
+      <h3>Cumplimos ${ok} de ${total} criterios de calidad del Trusted Data Lab</h3>
+      <ul>${criterios.map((t) => `<li>${t}</li>`).join("")}</ul>
+      <a href="https://github.com/carolivettte/tdl-antojo-colima/blob/main/calidad/sello-tdl.md">Ver la evidencia de cada criterio</a></div>`;
+  }
 }

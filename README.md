@@ -6,6 +6,8 @@ Observatorio de precios de insumos y competencia para **taquerías y cafeterías
 
 Equipo: Carol Ivette Rodríguez Lepe · Avlix Eduardo Jiménez Cuevas
 
+**Sitio del observatorio:** <https://carolivettte.github.io/tdl-antojo-colima/> · **Sello TDL: 6 de 6 criterios cumplidos** ([evidencia](calidad/sello-tdl.md)) · Reporte de inteligencia para el cliente: [docs/E4/reporte-inteligencia.pdf](docs/E4/reporte-inteligencia.pdf) · Reporte técnico final: [docs/reporte-final.pdf](docs/reporte-final.pdf) · [Video de 2 minutos](https://youtu.be/BEA_t-v5MGY)
+
 ## Fuentes
 
 | Fuente | Qué aporta | Captura |
