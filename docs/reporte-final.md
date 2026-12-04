@@ -190,6 +190,31 @@ python -m scripts.sello                 # evidencia del Sello TDL
 
 **Calculadora del taco.** Para un taco de asada con los supuestos de referencia (carne a $200/kg, 28 tacos por kilo, 2 tortillas de 45 por kilo, salsa y guarnición del SNIIM, 10 % de extras), el costo es $10.87: la carne es el 66 %, la tortilla el 12 % y las verduras el 13 %. Si se vende a $25, quedan $14.13 por taco después de insumos. Los supuestos están en `config/recetas.yaml`, el taquero los cambia y la [documentación del sitio](E4/sitio-web.md) explica cada fórmula.
 
+### 7.1 Limpieza: qué se corrige y qué no
+
+- **Atípicos:** se marcan con un z robusto contra los 120 días anteriores y **no se borran**; se descartó el IQR global porque marcaba como error la escasez real del aguacate en 2022. A cuarentena solo va lo imposible (mínimo > máximo).
+- **Meses sin publicación** (por ejemplo, junio a agosto de 2020): interpolación lineal, elegida porque al ocultar meses conocidos se equivocó 10 %, contra 13 a 24 % del arrastre, la media y la spline. Cada mes imputado queda marcado.
+- **Duplicados:** la misma fecha, insumo y mercado capturados dos veces se resuelven en plata; la puerta cuadra bronce = plata + cuarentena + duplicados resueltos.
+- **Lectura del SNIIM:** desde E2 el extractor usa `lxml`, porque `html.parser` juntaba celdas sin avisar (defecto 30 de Avlix), y desde E3 una lectura robusta bajó las filas mal leídas sin aviso de 5.0 % a 0 %.
+
+### 7.2 Supuestos de cada análisis y cómo se revisaron
+
+| Análisis | Supuesto | Cómo se revisó | Resultado | Qué se hizo |
+|---|---|---|---|---|
+| Calendario de precios (hallazgo 1) | El patrón por mes se repite entre años | Mediana de 6 años (2020-2025) por mes, sin suponer normalidad | Es una tendencia con 6 datos por mes | Se comunica como tendencia, no como garantía; noviembre de 2026 la rompió |
+| Descomposición de la serie | Aditiva o multiplicativa | Correlación entre nivel y amplitud de cada año | −0.73: la amplitud no crece con el nivel | Modelo aditivo (STL) |
+| Pronóstico ARIMA(2,1,0) (hallazgo 2) | Estacionariedad | ADF y KPSS en nivel y en primera diferencia | No estacionaria en nivel; sí en la diferencia | d = 1; p y q por AIC, elegido entre 4 modelos por error fuera de muestra |
+| | Residuos sin autocorrelación | Ljung-Box (12 rezagos) | p = 0.59 | Cumple |
+| | Varianza constante | ARCH de Engle y Levene (1.ª contra 2.ª mitad) | p = 0.66 y p = 0.51 | Cumple |
+| | Normalidad de los residuos | Shapiro-Wilk | W = 0.970, p = 0.064 (no se rechaza al 5 %, pero está cerca) | El intervalo de 95 % se presenta como aproximado: puede quedarse corto en meses de crisis |
+| Experimento factorial del extractor (E2) | Normalidad, varianza igual e independencia de los residuos | Shapiro-Wilk, Levene y Durbin-Watson; Box-Cox | En escala original: p = 0.084, 0.98 y DW = 1.71; Box-Cox λ = −0.156 | Análisis en log(tiempo) con la sesión como bloque; en el bifactorial: Shapiro p = 0.52, Levene p = 0.80, DW = 2.39. La mejora se confirmó con corridas intercaladas (predicho 3.14 a 3.59 veces, observado 3.46) |
+| Índice de afluencia (E2) | Que mida demanda real | Comparación contra los puestos semifijos registrados | Spearman ρ = 0.40, p ≈ 5×10⁻¹¹ | Se publica como índice relativo; celdas con menos de 3 generadores no se clasifican |
+| PCA (hallazgo 3) | Variables comparables entre sí | Estandarización (matriz de correlaciones); el PCA no exige normalidad | Kaiser: 2 componentes con autovalor > 1, 61.8 % de la varianza | Ejes con nombre de negocio: «Centralidad comercial» (37 %) y «Antojo de barrio» (25 %) |
+| MANOVA (hallazgo 3) | Normalidad multivariada | Mardia, Henze-Zirkler y Q-Q de Mahalanobis | Rechazada (p < 0.001), incluso transformando y sin atípicos | Se usa la traza de Pillai, la más robusta, y se confirma con 4,999 permutaciones (p = 0.0004), que no suponen distribución |
+| | Covarianzas iguales entre grupos | M de Box | Rechazada (p ≈ 2×10⁻³⁴) | Igual que arriba; las celdas atípicas son mercados reales y no se eliminan |
+
+Detalle de cada prueba: [E1_pronostico.ipynb](../laboratorio/E1_pronostico.ipynb), [E2_experimento.ipynb](../laboratorio/E2_experimento.ipynb) y [E3_multivariado.ipynb](../laboratorio/E3_multivariado.ipynb).
+
 ---
 
 ## 8. Modelo de negocio y sostenibilidad
@@ -220,15 +245,17 @@ python -m scripts.sello                 # evidencia del Sello TDL
 
 ## 10. Relatoría final de aprendizaje
 
+La relatoría completa, con la cronología de E0 a E4, las decisiones, los defectos más caros y la reflexión de cada integrante, está en [docs/relatoria-final.md](relatoria-final.md). Aquí va el resumen.
+
 | Etapa | Fecha (tag) | Qué entregamos |
 |---|---|---|
 | E0 | 9 nov (`e0`) | Propuesta, entrevista con negocios, primeras capturas del SNIIM y el DENUE con GitHub Actions |
 | E1 | 13 nov (`e1`) | Pipeline bronce → plata → oro con puerta de calidad, pronóstico del Índice de Costo del Taco y disponibilidad medida |
 | E2 | 23 nov (`e2`) | Fuente geoespacial (afluencia y Marco Geoestadístico), experimento factorial del extractor, ISO 25010 y 25012, auditoría |
 | E3 | 30 nov (`e3`) | Análisis multivariado (PCA y MANOVA), optimización medida, dataset abierto CC BY 4.0, Sello TDL 6 de 6 |
-| E4 | dic (`e4`) | Sitio propio para el cliente con calculadora, promociones y reporte del mes; fuente de tortilla; pre-auditoría; este reporte |
+| E4 | 4 dic (`e4`) | Sitio propio para el cliente con calculadora, promociones y reporte del mes; fuente de tortilla; pre-auditoría; reporte de inteligencia; este reporte |
 
-**PSP.** Carol registró 34.2 horas y 49 defectos; Avlix, 20.6 horas y 28 defectos. Los defectos más frecuentes fueron de función (24) y de documentación (17). Desde E3 estimamos el tiempo antes de cada tarea (error medio de 26 % y 29 %).
+**PSP.** Carol registró 38.2 horas y 54 defectos; Avlix, 25.1 horas y 28 defectos. Los defectos más frecuentes fueron de función (24) y de documentación (20). Desde E3 estimamos el tiempo antes de cada tarea (error medio de 26 % y 29 %).
 
 **Lo que aprendimos.**
 
