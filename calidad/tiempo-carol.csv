@@ -45,3 +45,5 @@ fecha,inicio,fin,interrupcion_min,fase,actividad
 2026-12-02,13:45,14:30,0,codificacion,Promociones personalizadas por costo precio y municipio; interpretacion de la zona; reporte con secciones a elegir; barra de a donde se va lo que cobras
 2026-12-02,14:30,14:50,0,revision,Revision contra las rubricas y lo prometido en E0; corrida completa de CI en local (pruebas reproducibilidad linaje respaldo ISO 25010 y 25012 y Sello 6 de 6); defecto 64
 2026-12-02,21:20,21:40,0,revision,Pre-auditoria cruzada de las sesiones 54 y 55: atender la observacion PA-01 (enlaces a commits en la relatoria E3) y registrar el resultado; defecto 66
+2026-12-03,19:30,19:45,0,diseno,E4: pitch del Demo Day sobre la plantilla elegida, guion con tiempos y preguntas cruzadas, reporte tecnico final y ficha de entrega; defecto 67
+2026-12-03,23:45,23:59,0,diseno,E4: rediseno del pitch con la paleta del sitio (contraste y legibilidad a distancia), ticket y promociones nativos, QR; guion y reporte con la misma paleta; defecto 68

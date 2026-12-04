@@ -62,7 +62,7 @@ python -m scripts.sello                 # evidencia del Sello TDL
 python -m scripts.retrospectiva_psp     # retrospectiva PSP de E0 a E3
 python -m scripts.publicar_dataset      # empaqueta el dataset (dist/) con datasheet y licencia CC BY 4.0
 
-# E4: sitio web (reemplaza al tablero de Streamlit)
+# E4: sitio web del cliente (el tablero de Streamlit queda como vista técnica)
 python -m scripts.captura tortilla      # serie histórica del precio de la tortilla en Colima (una vez)
 python -m scripts.exportar_web          # exporta oro a web/datos/ para el sitio
 python -m http.server 8000 -d web       # sitio en http://localhost:8000
@@ -71,5 +71,7 @@ streamlit run tablero/app.py            # vista técnica en http://localhost:850
 ```
 
 En GitHub, el token vive en **Settings → Secrets and variables → Actions → `INEGI_TOKEN`** y la captura corre sola todos los días (`.github/workflows/captura.yml`): captura, puerta de calidad, capa oro, respaldo, fiabilidad y observabilidad, sin intervención.
+
+**Entrega final (E4):** [reporte técnico final](docs/reporte-final.pdf) ([versión en Markdown](docs/reporte-final.md)), [pitch del Demo Day](docs/E4/pitch-antojo-colima.pdf) y [ficha de entrega](docs/E4/ENTREGA.md). Sitio del observatorio: <https://carolivettte.github.io/tdl-antojo-colima/>.
 
 **Datos abiertos:** la capa oro se publica como dataset con licencia CC BY 4.0 ([LICENSE-DATOS.md](LICENSE-DATOS.md), [datasheet](docs/E3/datasheet.md), [ficha técnica por fuente](docs/E3/ficha-tecnica-fuentes.md), [cómo citar](CITATION.cff)).
