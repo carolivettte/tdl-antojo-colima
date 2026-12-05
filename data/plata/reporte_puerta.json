@@ -1,8 +1,8 @@
 [
   {
     "fuente": "sniim",
-    "registros_bronce": 5853,
-    "duplicados_exactos_resueltos": 664,
+    "registros_bronce": 5869,
+    "duplicados_exactos_resueltos": 680,
     "registros_evaluados": 5189,
     "validos_plata": 5186,
     "cuarentena": 3,
@@ -11,7 +11,7 @@
       "regla de negocio: debe cumplirse mínimo <= frecuente <= máximo": 3
     },
     "atipicos_marcados": 314,
-    "evaluado_utc": "2026-12-04T23:11:57+00:00"
+    "evaluado_utc": "2026-12-05T16:30:24+00:00"
   },
   {
     "fuente": "denue",
@@ -22,7 +22,7 @@
     "cuarentena": 0,
     "tasa_validez": 1.0,
     "motivos": {},
-    "evaluado_utc": "2026-12-04T23:11:57+00:00"
+    "evaluado_utc": "2026-12-05T16:30:24+00:00"
   },
   {
     "fuente": "denue_afluencia",
@@ -33,7 +33,7 @@
     "cuarentena": 0,
     "tasa_validez": 1.0,
     "motivos": {},
-    "evaluado_utc": "2026-12-04T23:11:57+00:00"
+    "evaluado_utc": "2026-12-05T16:30:24+00:00"
   },
   {
     "fuente": "sniim_tortilla",
@@ -44,7 +44,7 @@
     "cuarentena": 0,
     "tasa_validez": 1.0,
     "motivos": {},
-    "evaluado_utc": "2026-12-04T23:11:57+00:00"
+    "evaluado_utc": "2026-12-05T16:30:24+00:00"
   },
   {
     "fuente": "marco_geo",
@@ -56,6 +56,6 @@
     "tasa_validez": 1.0,
     "motivos": {},
     "geometrias_reparadas": 0,
-    "evaluado_utc": "2026-12-04T23:11:57+00:00"
+    "evaluado_utc": "2026-12-05T16:30:24+00:00"
   }
 ]
