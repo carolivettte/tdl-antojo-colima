@@ -1,5 +1,5 @@
 {
-  "calculado_utc": "2026-12-08T04:59:53+00:00",
+  "calculado_utc": "2026-12-08T16:30:09+00:00",
   "resultados": [
     {
       "caracteristica": "Exactitud",
@@ -44,7 +44,7 @@
       "valor": 100.0,
       "umbral": ">= 100",
       "cumple": true,
-      "evidencia": "Antigüedad de la última ingesta por fuente: denue: 28.9 días (máx. 365); denue_afluencia: 17.6 días (máx. 365); marco_geo: 17.6 días (máx. 365); sniim: 2.5 días (máx. 7); sniim_tortilla: 0.0 días (máx. 7)"
+      "evidencia": "Antigüedad de la última ingesta por fuente: denue: 29.3 días (máx. 365); denue_afluencia: 18.1 días (máx. 365); marco_geo: 18.1 días (máx. 365); sniim: 0.0 días (máx. 7); sniim_tortilla: 0.5 días (máx. 7)"
     },
     {
       "caracteristica": "Accesibilidad",
@@ -113,7 +113,7 @@
       "caracteristica": "Disponibilidad",
       "categoria": "Dependiente del sistema",
       "metrica": "Disponibilidad A de la captura (%)",
-      "valor": 99.24,
+      "valor": 99.25,
       "umbral": ">= 95",
       "cumple": true,
       "evidencia": "A = MTBF / (MTBF + MTTR) de la captura diaria (scripts/fiabilidad.py), calculada el 2026-12-08."
@@ -134,7 +134,7 @@
       "valor": 100.0,
       "umbral": ">= 100",
       "cumple": true,
-      "evidencia": "55 de 55 archivos de bronce con .meta.json y SHA-256: oro se reconstruye desde bronce con `python -m pipeline.ejecutar`; respaldos con scripts/respaldo.py."
+      "evidencia": "56 de 56 archivos de bronce con .meta.json y SHA-256: oro se reconstruye desde bronce con `python -m pipeline.ejecutar`; respaldos con scripts/respaldo.py."
     }
   ]
 }
