@@ -11,7 +11,7 @@
       "regla de negocio: debe cumplirse mínimo <= frecuente <= máximo": 3
     },
     "atipicos_marcados": 315,
-    "evaluado_utc": "2026-12-09T01:50:49+00:00"
+    "evaluado_utc": "2026-12-10T06:15:18+00:00"
   },
   {
     "fuente": "denue",
@@ -22,7 +22,7 @@
     "cuarentena": 0,
     "tasa_validez": 1.0,
     "motivos": {},
-    "evaluado_utc": "2026-12-09T01:50:49+00:00"
+    "evaluado_utc": "2026-12-10T06:15:18+00:00"
   },
   {
     "fuente": "denue_afluencia",
@@ -33,18 +33,18 @@
     "cuarentena": 0,
     "tasa_validez": 1.0,
     "motivos": {},
-    "evaluado_utc": "2026-12-09T01:50:49+00:00"
+    "evaluado_utc": "2026-12-10T06:15:18+00:00"
   },
   {
     "fuente": "sniim_tortilla",
-    "registros_bronce": 1011,
-    "duplicados_exactos_resueltos": 26,
-    "registros_evaluados": 985,
-    "validos_plata": 985,
+    "registros_bronce": 1015,
+    "duplicados_exactos_resueltos": 29,
+    "registros_evaluados": 986,
+    "validos_plata": 986,
     "cuarentena": 0,
     "tasa_validez": 1.0,
     "motivos": {},
-    "evaluado_utc": "2026-12-09T01:50:49+00:00"
+    "evaluado_utc": "2026-12-10T06:15:18+00:00"
   },
   {
     "fuente": "marco_geo",
@@ -56,6 +56,6 @@
     "tasa_validez": 1.0,
     "motivos": {},
     "geometrias_reparadas": 0,
-    "evaluado_utc": "2026-12-09T01:50:49+00:00"
+    "evaluado_utc": "2026-12-10T06:15:18+00:00"
   }
 ]
