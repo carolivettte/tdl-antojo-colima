@@ -663,8 +663,9 @@ fecha,insumo,tipo,canasta,producto_sniim,presentacion,unidad,origen,mercado,muni
 2026-11-24,aguacate,fruta,taquera,Aguacate Hass - Primera,Kilogramo,kg,Jalisco,Colima,06002,50.0,52.0,52.0,,sniim_diario_20261201T163007Z.csv,2026-12-01 16:30:07+00:00,0.67,False
 2026-11-27,aguacate,fruta,taquera,Aguacate Hass - Primera,Kilogramo,kg,Jalisco,Colima,06002,50.0,52.0,52.0,,sniim_diario_20261204T163010Z.csv,2026-12-04 16:30:10+00:00,0.67,False
 2026-12-01,aguacate,fruta,taquera,Aguacate Hass - Primera,Kilogramo,kg,Jalisco,Colima,06002,50.0,52.0,52.0,,sniim_diario_20261208T163004Z.csv,2026-12-08 16:30:04+00:00,0.67,False
-2026-12-04,aguacate,fruta,taquera,Aguacate Hass - Primera,Kilogramo,kg,Jalisco,Colima,06002,50.0,52.0,52.0,,sniim_diario_20261209T015045Z.csv,2026-12-09 01:50:45+00:00,0.67,False
-2026-12-08,aguacate,fruta,taquera,Aguacate Hass - Primera,Kilogramo,kg,Jalisco,Colima,06002,50.0,52.0,52.0,,sniim_diario_20261209T015045Z.csv,2026-12-09 01:50:45+00:00,0.67,False
+2026-12-04,aguacate,fruta,taquera,Aguacate Hass - Primera,Kilogramo,kg,Jalisco,Colima,06002,50.0,52.0,52.0,,sniim_diario_20261211T163005Z.csv,2026-12-11 16:30:05+00:00,0.67,False
+2026-12-08,aguacate,fruta,taquera,Aguacate Hass - Primera,Kilogramo,kg,Jalisco,Colima,06002,50.0,52.0,52.0,,sniim_diario_20261211T163005Z.csv,2026-12-11 16:30:05+00:00,0.67,False
+2026-12-11,aguacate,fruta,taquera,Aguacate Hass - Primera,Kilogramo,kg,Jalisco,Colima,06002,50.0,52.0,52.0,,sniim_diario_20261211T163005Z.csv,2026-12-11 16:30:05+00:00,0.67,False
 2020-01-03,cebolla,verdura,taquera,Cebolla Bola - Primera,Kilogramo,kg,Jalisco,Colima,06002,15.0,20.0,20.0,,sniim_historico_20261109T080451Z.csv,2026-11-09 08:04:51+00:00,,False
 2020-01-07,cebolla,verdura,taquera,Cebolla Bola - Primera,Kilogramo,kg,Jalisco,Colima,06002,15.0,17.0,17.0,,sniim_historico_20261109T080451Z.csv,2026-11-09 08:04:51+00:00,,False
 2020-01-10,cebolla,verdura,taquera,Cebolla Bola - Primera,Kilogramo,kg,Jalisco,Colima,06002,15.0,18.0,18.0,,sniim_historico_20261109T080451Z.csv,2026-11-09 08:04:51+00:00,,False
@@ -1215,8 +1216,9 @@ fecha,insumo,tipo,canasta,producto_sniim,presentacion,unidad,origen,mercado,muni
 2026-11-24,cebolla,verdura,taquera,Cebolla Bola - Primera,Kilogramo,kg,Jalisco,Colima,06002,35.0,38.0,38.0,,sniim_diario_20261201T163007Z.csv,2026-12-01 16:30:07+00:00,0.88,False
 2026-11-27,cebolla,verdura,taquera,Cebolla Bola - Primera,Kilogramo,kg,Jalisco,Colima,06002,35.0,37.0,37.0,,sniim_diario_20261204T163010Z.csv,2026-12-04 16:30:10+00:00,0.81,False
 2026-12-01,cebolla,verdura,taquera,Cebolla Bola - Primera,Kilogramo,kg,Jalisco,Colima,06002,35.0,37.0,37.0,,sniim_diario_20261208T163004Z.csv,2026-12-08 16:30:04+00:00,0.81,False
-2026-12-04,cebolla,verdura,taquera,Cebolla Bola - Primera,Kilogramo,kg,Jalisco,Colima,06002,35.0,38.0,38.0,,sniim_diario_20261209T015045Z.csv,2026-12-09 01:50:45+00:00,0.88,False
-2026-12-08,cebolla,verdura,taquera,Cebolla Bola - Primera,Kilogramo,kg,Jalisco,Colima,06002,35.0,36.0,36.0,,sniim_diario_20261209T015045Z.csv,2026-12-09 01:50:45+00:00,0.74,False
+2026-12-04,cebolla,verdura,taquera,Cebolla Bola - Primera,Kilogramo,kg,Jalisco,Colima,06002,35.0,38.0,38.0,,sniim_diario_20261211T163005Z.csv,2026-12-11 16:30:05+00:00,0.88,False
+2026-12-08,cebolla,verdura,taquera,Cebolla Bola - Primera,Kilogramo,kg,Jalisco,Colima,06002,35.0,36.0,36.0,,sniim_diario_20261211T163005Z.csv,2026-12-11 16:30:05+00:00,0.74,False
+2026-12-11,cebolla,verdura,taquera,Cebolla Bola - Primera,Kilogramo,kg,Jalisco,Colima,06002,35.0,38.0,38.0,,sniim_diario_20261211T163005Z.csv,2026-12-11 16:30:05+00:00,0.88,False
 2020-01-03,chile_jalapeno,chile,taquera,Chile Jalapeño - Primera,Kilogramo,kg,Jalisco,Colima,06002,18.0,20.0,20.0,,sniim_historico_20261109T080451Z.csv,2026-11-09 08:04:51+00:00,,False
 2020-01-07,chile_jalapeno,chile,taquera,Chile Jalapeño - Primera,Kilogramo,kg,Jalisco,Colima,06002,20.0,20.5,20.5,,sniim_historico_20261109T080451Z.csv,2026-11-09 08:04:51+00:00,,False
 2020-01-10,chile_jalapeno,chile,taquera,Chile Jalapeño - Primera,Kilogramo,kg,Jalisco,Colima,06002,20.0,24.0,24.0,,sniim_historico_20261109T080451Z.csv,2026-11-09 08:04:51+00:00,,False
@@ -1883,8 +1885,9 @@ fecha,insumo,tipo,canasta,producto_sniim,presentacion,unidad,origen,mercado,muni
 2026-11-24,chile_jalapeno,chile,taquera,Chile Jalapeño - Primera,Kilogramo,kg,Jalisco,Colima,06002,45.0,50.0,50.0,,sniim_diario_20261201T163007Z.csv,2026-12-01 16:30:07+00:00,7.39,True
 2026-11-27,chile_jalapeno,chile,taquera,Chile Jalapeño - Primera,Kilogramo,kg,Jalisco,Colima,06002,45.0,48.0,48.0,,sniim_diario_20261204T163010Z.csv,2026-12-04 16:30:10+00:00,5.38,True
 2026-12-01,chile_jalapeno,chile,taquera,Chile Jalapeño - Primera,Kilogramo,kg,Jalisco,Colima,06002,45.0,48.0,48.0,,sniim_diario_20261208T163004Z.csv,2026-12-08 16:30:04+00:00,4.51,True
-2026-12-04,chile_jalapeno,chile,taquera,Chile Jalapeño - Primera,Kilogramo,kg,Jalisco,Colima,06002,45.0,48.0,48.0,,sniim_diario_20261209T015045Z.csv,2026-12-09 01:50:45+00:00,3.89,True
-2026-12-08,chile_jalapeno,chile,taquera,Chile Jalapeño - Primera,Kilogramo,kg,Jalisco,Colima,06002,45.0,47.0,47.0,,sniim_diario_20261209T015045Z.csv,2026-12-09 01:50:45+00:00,3.22,False
+2026-12-04,chile_jalapeno,chile,taquera,Chile Jalapeño - Primera,Kilogramo,kg,Jalisco,Colima,06002,45.0,48.0,48.0,,sniim_diario_20261211T163005Z.csv,2026-12-11 16:30:05+00:00,3.89,True
+2026-12-08,chile_jalapeno,chile,taquera,Chile Jalapeño - Primera,Kilogramo,kg,Jalisco,Colima,06002,45.0,47.0,47.0,,sniim_diario_20261211T163005Z.csv,2026-12-11 16:30:05+00:00,3.22,False
+2026-12-11,chile_jalapeno,chile,taquera,Chile Jalapeño - Primera,Kilogramo,kg,Jalisco,Colima,06002,45.0,47.0,47.0,,sniim_diario_20261211T163005Z.csv,2026-12-11 16:30:05+00:00,2.89,False
 2020-01-03,chile_serrano,chile,taquera,Chile Serrano - Primera,Kilogramo,kg,Jalisco,Colima,06002,20.0,20.5,20.5,,sniim_historico_20261109T080451Z.csv,2026-11-09 08:04:51+00:00,,False
 2020-01-07,chile_serrano,chile,taquera,Chile Serrano - Primera,Kilogramo,kg,Jalisco,Colima,06002,20.0,20.5,20.5,,sniim_historico_20261109T080451Z.csv,2026-11-09 08:04:51+00:00,,False
 2020-01-10,chile_serrano,chile,taquera,Chile Serrano - Primera,Kilogramo,kg,Jalisco,Colima,06002,20.0,22.0,22.0,,sniim_historico_20261109T080451Z.csv,2026-11-09 08:04:51+00:00,,False
@@ -2551,8 +2554,9 @@ fecha,insumo,tipo,canasta,producto_sniim,presentacion,unidad,origen,mercado,muni
 2026-11-24,chile_serrano,chile,taquera,Chile Serrano - Primera,Kilogramo,kg,Jalisco,Colima,06002,60.0,62.0,62.0,,sniim_diario_20261201T163007Z.csv,2026-12-01 16:30:07+00:00,5.73,True
 2026-11-27,chile_serrano,chile,taquera,Chile Serrano - Primera,Kilogramo,kg,Jalisco,Colima,06002,60.0,62.0,62.0,,sniim_diario_20261204T163010Z.csv,2026-12-04 16:30:10+00:00,5.73,True
 2026-12-01,chile_serrano,chile,taquera,Chile Serrano - Primera,Kilogramo,kg,Jalisco,Colima,06002,60.0,62.0,62.0,,sniim_diario_20261208T163004Z.csv,2026-12-08 16:30:04+00:00,5.73,True
-2026-12-04,chile_serrano,chile,taquera,Chile Serrano - Primera,Kilogramo,kg,Jalisco,Colima,06002,60.0,62.0,62.0,,sniim_diario_20261209T015045Z.csv,2026-12-09 01:50:45+00:00,5.73,True
-2026-12-08,chile_serrano,chile,taquera,Chile Serrano - Primera,Kilogramo,kg,Jalisco,Colima,06002,60.0,62.0,62.0,,sniim_diario_20261209T015045Z.csv,2026-12-09 01:50:45+00:00,5.73,True
+2026-12-04,chile_serrano,chile,taquera,Chile Serrano - Primera,Kilogramo,kg,Jalisco,Colima,06002,60.0,62.0,62.0,,sniim_diario_20261211T163005Z.csv,2026-12-11 16:30:05+00:00,5.73,True
+2026-12-08,chile_serrano,chile,taquera,Chile Serrano - Primera,Kilogramo,kg,Jalisco,Colima,06002,60.0,62.0,62.0,,sniim_diario_20261211T163005Z.csv,2026-12-11 16:30:05+00:00,5.73,True
+2026-12-11,chile_serrano,chile,taquera,Chile Serrano - Primera,Kilogramo,kg,Jalisco,Colima,06002,60.0,61.0,61.0,,sniim_diario_20261211T163005Z.csv,2026-12-11 16:30:05+00:00,5.56,True
 2020-04-17,limon,fruta,taquera,Limón c/semilla # 5 - Primera,Kilogramo,kg,Colima,Colima,06002,25.0,28.0,28.0,,sniim_historico_20261109T080451Z.csv,2026-11-09 08:04:51+00:00,,False
 2020-04-21,limon,fruta,taquera,Limón c/semilla # 5 - Primera,Kilogramo,kg,Colima,Colima,06002,18.0,28.0,28.0,,sniim_historico_20261109T080451Z.csv,2026-11-09 08:04:51+00:00,,False
 2020-04-24,limon,fruta,taquera,Limón c/semilla # 5 - Primera,Kilogramo,kg,Colima,Colima,06002,23.0,28.0,28.0,,sniim_historico_20261109T080451Z.csv,2026-11-09 08:04:51+00:00,,False
@@ -3189,8 +3193,9 @@ fecha,insumo,tipo,canasta,producto_sniim,presentacion,unidad,origen,mercado,muni
 2026-11-24,limon,fruta,taquera,Limón c/semilla # 5 - Primera,Kilogramo,kg,Colima,Colima,06002,20.0,21.0,21.0,,sniim_diario_20261201T163007Z.csv,2026-12-01 16:30:07+00:00,-2.87,False
 2026-11-27,limon,fruta,taquera,Limón c/semilla # 5 - Primera,Kilogramo,kg,Colima,Colima,06002,20.0,21.0,21.0,,sniim_diario_20261204T163010Z.csv,2026-12-04 16:30:10+00:00,-2.87,False
 2026-12-01,limon,fruta,taquera,Limón c/semilla # 5 - Primera,Kilogramo,kg,Colima,Colima,06002,20.0,21.0,21.0,,sniim_diario_20261208T163004Z.csv,2026-12-08 16:30:04+00:00,-2.87,False
-2026-12-04,limon,fruta,taquera,Limón c/semilla # 5 - Primera,Kilogramo,kg,Colima,Colima,06002,20.0,22.0,22.0,,sniim_diario_20261209T015045Z.csv,2026-12-09 01:50:45+00:00,-2.7,False
-2026-12-08,limon,fruta,taquera,Limón c/semilla # 5 - Primera,Kilogramo,kg,Colima,Colima,06002,20.0,22.0,22.0,,sniim_diario_20261209T015045Z.csv,2026-12-09 01:50:45+00:00,-2.7,False
+2026-12-04,limon,fruta,taquera,Limón c/semilla # 5 - Primera,Kilogramo,kg,Colima,Colima,06002,20.0,22.0,22.0,,sniim_diario_20261211T163005Z.csv,2026-12-11 16:30:05+00:00,-2.7,False
+2026-12-08,limon,fruta,taquera,Limón c/semilla # 5 - Primera,Kilogramo,kg,Colima,Colima,06002,20.0,22.0,22.0,,sniim_diario_20261211T163005Z.csv,2026-12-11 16:30:05+00:00,-2.7,False
+2026-12-11,limon,fruta,taquera,Limón c/semilla # 5 - Primera,Kilogramo,kg,Colima,Colima,06002,20.0,21.0,21.0,,sniim_diario_20261211T163005Z.csv,2026-12-11 16:30:05+00:00,-2.7,False
 2020-01-03,papa,verdura,taquera,Papa Alpha - Primera,Kilogramo,kg,Jalisco,Colima,06002,16.0,22.0,22.0,,sniim_historico_20261109T080451Z.csv,2026-11-09 08:04:51+00:00,,False
 2020-01-07,papa,verdura,taquera,Papa Alpha - Primera,Kilogramo,kg,Jalisco,Colima,06002,15.0,22.0,22.0,,sniim_historico_20261109T080451Z.csv,2026-11-09 08:04:51+00:00,,False
 2020-01-10,papa,verdura,taquera,Papa Alpha - Primera,Kilogramo,kg,Jalisco,Colima,06002,18.0,22.0,22.0,,sniim_historico_20261109T080451Z.csv,2026-11-09 08:04:51+00:00,,False
@@ -3857,8 +3862,9 @@ fecha,insumo,tipo,canasta,producto_sniim,presentacion,unidad,origen,mercado,muni
 2026-11-24,papa,verdura,taquera,Papa Alpha - Primera,Kilogramo,kg,Jalisco,Colima,06002,30.0,32.0,32.0,,sniim_diario_20261201T163007Z.csv,2026-12-01 16:30:07+00:00,3.37,False
 2026-11-27,papa,verdura,taquera,Papa Alpha - Primera,Kilogramo,kg,Jalisco,Colima,06002,30.0,31.0,31.0,,sniim_diario_20261204T163010Z.csv,2026-12-04 16:30:10+00:00,2.7,False
 2026-12-01,papa,verdura,taquera,Papa Alpha - Primera,Kilogramo,kg,Jalisco,Colima,06002,30.0,31.0,31.0,,sniim_diario_20261208T163004Z.csv,2026-12-08 16:30:04+00:00,2.02,False
-2026-12-04,papa,verdura,taquera,Papa Alpha - Primera,Kilogramo,kg,Jalisco,Colima,06002,30.0,32.0,32.0,,sniim_diario_20261209T015045Z.csv,2026-12-09 01:50:45+00:00,1.35,False
-2026-12-08,papa,verdura,taquera,Papa Alpha - Primera,Kilogramo,kg,Jalisco,Colima,06002,30.0,32.0,32.0,,sniim_diario_20261209T015045Z.csv,2026-12-09 01:50:45+00:00,1.35,False
+2026-12-04,papa,verdura,taquera,Papa Alpha - Primera,Kilogramo,kg,Jalisco,Colima,06002,30.0,32.0,32.0,,sniim_diario_20261211T163005Z.csv,2026-12-11 16:30:05+00:00,1.35,False
+2026-12-08,papa,verdura,taquera,Papa Alpha - Primera,Kilogramo,kg,Jalisco,Colima,06002,30.0,32.0,32.0,,sniim_diario_20261211T163005Z.csv,2026-12-11 16:30:05+00:00,1.35,False
+2026-12-11,papa,verdura,taquera,Papa Alpha - Primera,Kilogramo,kg,Jalisco,Colima,06002,30.0,31.0,31.0,,sniim_diario_20261211T163005Z.csv,2026-12-11 16:30:05+00:00,1.01,False
 2020-01-03,tomate_saladette,verdura,taquera,Tomate Saladette - Primera,Kilogramo,kg,Jalisco,Colima,06002,20.0,25.0,25.0,,sniim_historico_20261109T080451Z.csv,2026-11-09 08:04:51+00:00,,False
 2020-01-07,tomate_saladette,verdura,taquera,Tomate Saladette - Primera,Kilogramo,kg,Jalisco,Colima,06002,23.0,25.0,25.0,,sniim_historico_20261109T080451Z.csv,2026-11-09 08:04:51+00:00,,False
 2020-01-10,tomate_saladette,verdura,taquera,Tomate Saladette - Primera,Kilogramo,kg,Jalisco,Colima,06002,22.0,25.0,25.0,,sniim_historico_20261109T080451Z.csv,2026-11-09 08:04:51+00:00,,False
@@ -4523,8 +4529,9 @@ fecha,insumo,tipo,canasta,producto_sniim,presentacion,unidad,origen,mercado,muni
 2026-11-24,tomate_saladette,verdura,taquera,Tomate Saladette - Primera,Kilogramo,kg,Jalisco,Colima,06002,40.0,42.0,42.0,,sniim_diario_20261201T163007Z.csv,2026-12-01 16:30:07+00:00,3.54,True
 2026-11-27,tomate_saladette,verdura,taquera,Tomate Saladette - Primera,Kilogramo,kg,Jalisco,Colima,06002,40.0,42.0,42.0,,sniim_diario_20261204T163010Z.csv,2026-12-04 16:30:10+00:00,3.37,False
 2026-12-01,tomate_saladette,verdura,taquera,Tomate Saladette - Primera,Kilogramo,kg,Jalisco,Colima,06002,40.0,45.0,45.0,,sniim_diario_20261208T163004Z.csv,2026-12-08 16:30:04+00:00,3.88,True
-2026-12-04,tomate_saladette,verdura,taquera,Tomate Saladette - Primera,Kilogramo,kg,Jalisco,Colima,06002,40.0,45.0,45.0,,sniim_diario_20261209T015045Z.csv,2026-12-09 01:50:45+00:00,3.71,True
-2026-12-08,tomate_saladette,verdura,taquera,Tomate Saladette - Primera,Kilogramo,kg,Jalisco,Colima,06002,40.0,42.0,42.0,,sniim_diario_20261209T015045Z.csv,2026-12-09 01:50:45+00:00,2.87,False
+2026-12-04,tomate_saladette,verdura,taquera,Tomate Saladette - Primera,Kilogramo,kg,Jalisco,Colima,06002,40.0,45.0,45.0,,sniim_diario_20261211T163005Z.csv,2026-12-11 16:30:05+00:00,3.71,True
+2026-12-08,tomate_saladette,verdura,taquera,Tomate Saladette - Primera,Kilogramo,kg,Jalisco,Colima,06002,40.0,42.0,42.0,,sniim_diario_20261211T163005Z.csv,2026-12-11 16:30:05+00:00,2.87,False
+2026-12-11,tomate_saladette,verdura,taquera,Tomate Saladette - Primera,Kilogramo,kg,Jalisco,Colima,06002,40.0,42.0,42.0,,sniim_diario_20261211T163005Z.csv,2026-12-11 16:30:05+00:00,2.87,False
 2020-01-03,tomate_verde,verdura,taquera,Tomate Verde - Primera,Kilogramo,kg,Jalisco,Colima,06002,17.0,18.0,18.0,,sniim_historico_20261109T080451Z.csv,2026-11-09 08:04:51+00:00,,False
 2020-01-07,tomate_verde,verdura,taquera,Tomate Verde - Primera,Kilogramo,kg,Jalisco,Colima,06002,17.0,20.0,20.0,,sniim_historico_20261109T080451Z.csv,2026-11-09 08:04:51+00:00,,False
 2020-01-10,tomate_verde,verdura,taquera,Tomate Verde - Primera,Kilogramo,kg,Jalisco,Colima,06002,17.0,20.0,20.0,,sniim_historico_20261109T080451Z.csv,2026-11-09 08:04:51+00:00,,False
@@ -5191,5 +5198,6 @@ fecha,insumo,tipo,canasta,producto_sniim,presentacion,unidad,origen,mercado,muni
 2026-11-24,tomate_verde,verdura,taquera,Tomate Verde - Primera,Kilogramo,kg,Jalisco,Colima,06002,35.0,38.0,38.0,,sniim_diario_20261201T163007Z.csv,2026-12-01 16:30:07+00:00,2.7,False
 2026-11-27,tomate_verde,verdura,taquera,Tomate Verde - Primera,Kilogramo,kg,Jalisco,Colima,06002,35.0,38.0,38.0,,sniim_diario_20261204T163010Z.csv,2026-12-04 16:30:10+00:00,2.7,False
 2026-12-01,tomate_verde,verdura,taquera,Tomate Verde - Primera,Kilogramo,kg,Jalisco,Colima,06002,35.0,38.0,38.0,,sniim_diario_20261208T163004Z.csv,2026-12-08 16:30:04+00:00,2.7,False
-2026-12-04,tomate_verde,verdura,taquera,Tomate Verde - Primera,Kilogramo,kg,Jalisco,Colima,06002,35.0,38.0,38.0,,sniim_diario_20261209T015045Z.csv,2026-12-09 01:50:45+00:00,2.7,False
-2026-12-08,tomate_verde,verdura,taquera,Tomate Verde - Primera,Kilogramo,kg,Jalisco,Colima,06002,35.0,38.0,38.0,,sniim_diario_20261209T015045Z.csv,2026-12-09 01:50:45+00:00,2.7,False
+2026-12-04,tomate_verde,verdura,taquera,Tomate Verde - Primera,Kilogramo,kg,Jalisco,Colima,06002,35.0,38.0,38.0,,sniim_diario_20261211T163005Z.csv,2026-12-11 16:30:05+00:00,2.7,False
+2026-12-08,tomate_verde,verdura,taquera,Tomate Verde - Primera,Kilogramo,kg,Jalisco,Colima,06002,35.0,38.0,38.0,,sniim_diario_20261211T163005Z.csv,2026-12-11 16:30:05+00:00,2.7,False
+2026-12-11,tomate_verde,verdura,taquera,Tomate Verde - Primera,Kilogramo,kg,Jalisco,Colima,06002,35.0,38.0,38.0,,sniim_diario_20261211T163005Z.csv,2026-12-11 16:30:05+00:00,2.7,False
