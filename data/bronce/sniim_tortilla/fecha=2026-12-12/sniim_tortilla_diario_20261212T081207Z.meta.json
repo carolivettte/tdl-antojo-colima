@@ -1,0 +1,21 @@
+{
+  "fuente": "sniim_tortilla",
+  "archivo": "sniim_tortilla_diario_20261212T081207Z.csv",
+  "capturado_utc": "2026-12-12T08:12:07.712854+00:00",
+  "registros": 5,
+  "columnas": [
+    "fecha",
+    "dia_sniim",
+    "estado",
+    "ciudad",
+    "canal",
+    "precio"
+  ],
+  "sha256": "e99dd72431f46cc6640362ae6e89f39208a462c664e69c27a6dd07db0a396d55",
+  "url": "http://www.economia-sniim.gob.mx/TortillaMesPorDia.asp",
+  "ciudad": "Colima",
+  "canal": "tortillerias",
+  "desde": "2026-12-05",
+  "hasta": "2026-12-12",
+  "unidad": "pesos por kilogramo"
+}

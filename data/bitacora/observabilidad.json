@@ -1,16 +1,16 @@
 {
-  "evaluado_utc": "2026-12-11T16:30:17+00:00",
+  "evaluado_utc": "2026-12-12T08:12:14+00:00",
   "sanos": 5,
   "frescura": {
-    "ultimo_dato_nuevo_utc": "2026-12-11T16:30:05.126792+00:00",
+    "ultimo_dato_nuevo_utc": "2026-12-12T08:12:06.978772+00:00",
     "dias": 0.0,
     "umbral_dias": 5,
     "ok": true
   },
   "volumen": {
-    "ultima_captura": 24,
+    "ultima_captura": 16,
     "mediana": 16.0,
-    "relacion": 1.5,
+    "relacion": 1.0,
     "ok": true
   },
   "esquema": {
@@ -24,8 +24,8 @@
     "ok": true
   },
   "linaje": {
-    "archivos": 16,
-    "integros": 16,
+    "archivos": 17,
+    "integros": 17,
     "ok": true
   }
 }

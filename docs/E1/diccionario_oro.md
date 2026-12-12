@@ -14,9 +14,9 @@ Filas: **8**
 | `tipo` | str | Subcategoría: fruta, verdura o chile. | chile |
 | `canasta` | str | Categoría: canasta del tipo de negocio al que pertenece (taquera). | taquera |
 | `producto_sniim` | str | Nombre original del producto en el SNIIM (resolución de nombres). | Chile Jalapeño - Primera |
-| `archivos_bronce` | str | Linaje: archivos de data/bronce de los que sale la fila (separados por ;). | sniim_diario_20261113T215740Z.csv;sniim_diario_20261117T232942Z.csv;sniim_diario_20261120T223919Z.csv;sniim_diario_20261124T163009Z.csv;sniim_diario_20261127T163009Z.csv;sniim_diario_20261201T163007Z.csv;sniim_diario_20261204T163010Z.csv;sniim_diario_20261208T163004Z.csv;sniim_diario_20261211T163005Z.csv;sniim_historico_20261109T080451Z.csv |
+| `archivos_bronce` | str | Linaje: archivos de data/bronce de los que sale la fila (separados por ;). | sniim_diario_20261113T215740Z.csv;sniim_diario_20261117T232942Z.csv;sniim_diario_20261120T223919Z.csv;sniim_diario_20261124T163009Z.csv;sniim_diario_20261127T163009Z.csv;sniim_diario_20261201T163007Z.csv;sniim_diario_20261204T163010Z.csv;sniim_diario_20261208T163004Z.csv;sniim_diario_20261211T163005Z.csv;sniim_diario_20261212T081206Z.csv;sniim_historico_20261109T080451Z.csv |
 | `ingesta_min` | str | Linaje: primera fecha de ingesta (UTC) de los registros de bronce usados. | 2026-11-09T08:04:51Z |
-| `ingesta_max` | str | Linaje: última fecha de ingesta (UTC) de los registros de bronce usados. | 2026-12-11T16:30:05Z |
+| `ingesta_max` | str | Linaje: última fecha de ingesta (UTC) de los registros de bronce usados. | 2026-12-12T08:12:06Z |
 
 ## `dim_municipio.csv`
 
@@ -218,7 +218,7 @@ Filas: **3,278**
 
 Catálogo de linaje: cada archivo de bronce que alimenta cada tabla de oro.
 
-Filas: **67**
+Filas: **72**
 
 | Columna | Tipo | Descripción | Ejemplo |
 |---|---|---|---|
