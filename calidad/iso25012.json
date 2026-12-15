@@ -1,5 +1,5 @@
 {
-  "calculado_utc": "2026-12-15T12:38:37+00:00",
+  "calculado_utc": "2026-12-15T16:30:11+00:00",
   "resultados": [
     {
       "caracteristica": "Exactitud",
@@ -44,7 +44,7 @@
       "valor": 100.0,
       "umbral": ">= 100",
       "cumple": true,
-      "evidencia": "Antigüedad de la última ingesta por fuente: denue: 36.2 días (máx. 365); denue_afluencia: 24.9 días (máx. 365); marco_geo: 24.9 días (máx. 365); sniim: 3.2 días (máx. 7); sniim_tortilla: 0.0 días (máx. 7)"
+      "evidencia": "Antigüedad de la última ingesta por fuente: denue: 36.3 días (máx. 365); denue_afluencia: 25.1 días (máx. 365); marco_geo: 25.1 días (máx. 365); sniim: 0.0 días (máx. 7); sniim_tortilla: 0.2 días (máx. 7)"
     },
     {
       "caracteristica": "Accesibilidad",
@@ -134,7 +134,7 @@
       "valor": 100.0,
       "umbral": ">= 100",
       "cumple": true,
-      "evidencia": "62 de 62 archivos de bronce con .meta.json y SHA-256: oro se reconstruye desde bronce con `python -m pipeline.ejecutar`; respaldos con scripts/respaldo.py."
+      "evidencia": "63 de 63 archivos de bronce con .meta.json y SHA-256: oro se reconstruye desde bronce con `python -m pipeline.ejecutar`; respaldos con scripts/respaldo.py."
     }
   ]
 }
