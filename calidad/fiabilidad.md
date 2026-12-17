@@ -1,26 +1,26 @@
 # Fiabilidad y disponibilidad de la captura
 
-Generado automáticamente por `scripts/fiabilidad.py` el 2026-12-16T23:02:04+00:00 a partir de `data/bitacora/ejecuciones.csv`. Se recalcula después de cada captura.
+Generado automáticamente por `scripts/fiabilidad.py` el 2026-12-17T16:30:06+00:00 a partir de `data/bitacora/ejecuciones.csv`. Se recalcula después de cada captura.
 
-Servicio medido: captura diaria del SNIIM en bronce. Periodo: 2026-11-09 a 2026-12-16T23:02+00:00 UTC (911.0 h).
+Servicio medido: captura diaria del SNIIM en bronce. Periodo: 2026-11-09 a 2026-12-17T16:30+00:00 UTC (928.5 h).
 
 Ventana que pide E1: 2026-11-06 a 2026-11-13. La captura programada empezó a operar el 2026-11-09: los días anteriores no había sistema que medir, así que la medición cubre 38 días y no 7.
 
 | Métrica | Valor | Cómo se calcula |
 |---|---|---|
-| **Tasa de éxito por ejecución** | **98.2 %** | 112 de 114 ejecuciones de todas las fuentes terminaron sin error |
-| Tasa de éxito de las ejecuciones programadas | 100.0 % | de 37 ejecuciones programadas del SNIIM |
+| **Tasa de éxito por ejecución** | **98.3 %** | 114 de 116 ejecuciones de todas las fuentes terminaron sin error |
+| Tasa de éxito de las ejecuciones programadas | 100.0 % | de 38 ejecuciones programadas del SNIIM |
 | Días esperados | 38 | Un día por cada ventana programada cerrada (16:00–18:00 UTC) |
 | Días exitosos | 37 | Ejecución programada con estado ok |
 | **Tasa de éxito por día** | **97.4 %** | exitosos / esperados (objetivo ≥ 95%: cumple) |
 | Fallas | 1 | Días sin ejecución programada o con error |
-| **MTBF** | **905.69 h** | tiempo en operación / fallas |
+| **MTBF** | **923.16 h** | tiempo en operación / fallas |
 | **MTTR** | **5.34 h** | tiempo de reparación total / fallas |
 | **Disponibilidad A** | **99.4 %** | MTBF / (MTBF + MTTR) |
 
 ## Últimos 14 días (criterio del Sello TDL: disponibilidad ≥ 95 %)
 
-Del 2026-12-03 al 2026-12-16: 14 de 14 días exitosos (**100.0 %**), 0 fallas, **disponibilidad A = 100.0 %**.
+Del 2026-12-03 al 2026-12-17: 14 de 14 días exitosos (**100.0 %**), 0 fallas, **disponibilidad A = 100.0 %**.
 
 ## Fallas
 
@@ -85,6 +85,6 @@ Causas y acciones correctivas: `calidad/incidentes.csv`.
 | sniim | manual | error | 1 |
 | sniim | manual | ok | 40 |
 | sniim | manual | vacio | 1 |
-| sniim | programada | ok | 37 |
+| sniim | programada | ok | 38 |
 | sniim_tortilla | manual | ok | 14 |
-| sniim_tortilla | programada | ok | 14 |
+| sniim_tortilla | programada | ok | 15 |
