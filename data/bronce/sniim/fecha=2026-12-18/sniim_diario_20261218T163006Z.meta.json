@@ -1,0 +1,34 @@
+{
+  "fuente": "sniim",
+  "archivo": "sniim_diario_20261218T163006Z.csv",
+  "capturado_utc": "2026-12-18T16:30:06.507063+00:00",
+  "registros": 24,
+  "columnas": [
+    "producto",
+    "producto_id",
+    "fecha",
+    "presentacion",
+    "origen",
+    "destino",
+    "precio_min",
+    "precio_max",
+    "precio_frec",
+    "obs"
+  ],
+  "sha256": "fb3d78798c3b0feddc04180658f0a569c338ad486695d0fb4304efcde3e58f2a",
+  "url": "https://www.economia-sniim.gob.mx/NUEVO/Consultas/MercadosNacionales/PreciosDeMercado/Agricolas/ResultadosConsultaFechaFrutasYHortalizas.aspx",
+  "rango": "2026-12-11..2026-12-18",
+  "destino": "Colima:",
+  "productos": [
+    "Aguacate Hass - Primera",
+    "Cebolla Bola - Primera",
+    "Chile Jalapeño - Primera",
+    "Chile Serrano - Primera",
+    "Limón c/semilla # 5 - Primera",
+    "Papa Alpha - Primera",
+    "Tomate Saladette - Primera",
+    "Tomate Verde - Primera"
+  ],
+  "avisos": [],
+  "user_agent": "TDL-Observatorio/1.0 (proyecto academico TecNM Colima; contacto: 23460709@colima.tecnm.mx)"
+}
