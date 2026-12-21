@@ -1,9 +1,9 @@
 {
-  "evaluado_utc": "2026-12-20T19:59:34+00:00",
+  "evaluado_utc": "2026-12-21T16:30:11+00:00",
   "sanos": 5,
   "frescura": {
     "ultimo_dato_nuevo_utc": "2026-12-19T16:30:17.686407+00:00",
-    "dias": 1.15,
+    "dias": 2.0,
     "umbral_dias": 5,
     "ok": true
   },
