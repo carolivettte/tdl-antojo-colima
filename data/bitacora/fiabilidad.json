@@ -1,19 +1,19 @@
 {
-  "calculado_utc": "2026-12-26T20:06:23+00:00",
+  "calculado_utc": "2026-12-27T16:30:09+00:00",
   "fuente": "sniim",
   "periodo": {
     "desde": "2026-11-09",
-    "hasta": "2026-12-26T20:06+00:00",
-    "horas": 1148.1
+    "hasta": "2026-12-27T16:30+00:00",
+    "horas": 1168.5
   },
   "ventana_pedida": {
     "desde": "2026-11-06",
     "hasta": "2026-11-13"
   },
-  "ejecuciones_totales": 154,
-  "ejecuciones_exitosas": 152,
-  "tasa_exito_ejecucion": 0.987,
-  "ejecuciones_programadas": 47,
+  "ejecuciones_totales": 156,
+  "ejecuciones_exitosas": 154,
+  "tasa_exito_ejecucion": 0.9872,
+  "ejecuciones_programadas": 48,
   "tasa_exito_programadas": 1.0,
   "dias_esperados": 48,
   "dias_exitosos": 47,
@@ -28,9 +28,9 @@
       "horas_reparacion": 5.34
     }
   ],
-  "mtbf_h": 1142.77,
+  "mtbf_h": 1163.16,
   "mttr_h": 5.34,
-  "disponibilidad": 0.9953,
+  "disponibilidad": 0.9954,
   "dias": [
     {
       "dia": "2026-11-09",
@@ -326,7 +326,7 @@
       "fuente": "sniim",
       "tipo": "programada",
       "estado": "ok",
-      "n": 47
+      "n": 48
     },
     {
       "fuente": "sniim_tortilla",
@@ -338,14 +338,14 @@
       "fuente": "sniim_tortilla",
       "tipo": "programada",
       "estado": "ok",
-      "n": 24
+      "n": 25
     }
   ],
   "ultimos_14_dias": {
     "periodo": {
       "desde": "2026-12-13",
-      "hasta": "2026-12-26T20:06+00:00",
-      "horas": 332.1
+      "hasta": "2026-12-27T16:30+00:00",
+      "horas": 352.5
     },
     "dias_esperados": 14,
     "dias_exitosos": 14,
