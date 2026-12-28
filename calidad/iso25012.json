@@ -1,5 +1,5 @@
 {
-  "calculado_utc": "2026-12-27T20:37:35+00:00",
+  "calculado_utc": "2026-12-28T16:29:59+00:00",
   "resultados": [
     {
       "caracteristica": "Exactitud",
@@ -44,7 +44,7 @@
       "valor": 100.0,
       "umbral": ">= 100",
       "cumple": true,
-      "evidencia": "Antigüedad de la última ingesta por fuente: denue: 48.5 días (máx. 365); denue_afluencia: 37.2 días (máx. 365); marco_geo: 37.2 días (máx. 365); sniim: 1.2 días (máx. 7); sniim_tortilla: 3.0 días (máx. 7)"
+      "evidencia": "Antigüedad de la última ingesta por fuente: denue: 49.3 días (máx. 365); denue_afluencia: 38.1 días (máx. 365); marco_geo: 38.1 días (máx. 365); sniim: 2.0 días (máx. 7); sniim_tortilla: 3.8 días (máx. 7)"
     },
     {
       "caracteristica": "Accesibilidad",
@@ -113,10 +113,10 @@
       "caracteristica": "Disponibilidad",
       "categoria": "Dependiente del sistema",
       "metrica": "Disponibilidad A de la captura (%)",
-      "valor": 99.54,
+      "valor": 99.55,
       "umbral": ">= 95",
       "cumple": true,
-      "evidencia": "A = MTBF / (MTBF + MTTR) de la captura diaria (scripts/fiabilidad.py), calculada el 2026-12-27."
+      "evidencia": "A = MTBF / (MTBF + MTTR) de la captura diaria (scripts/fiabilidad.py), calculada el 2026-12-28."
     },
     {
       "caracteristica": "Portabilidad",
