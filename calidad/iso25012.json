@@ -1,5 +1,5 @@
 {
-  "calculado_utc": "2026-12-29T00:37:35+00:00",
+  "calculado_utc": "2026-12-29T16:30:21+00:00",
   "resultados": [
     {
       "caracteristica": "Exactitud",
@@ -44,7 +44,7 @@
       "valor": 100.0,
       "umbral": ">= 100",
       "cumple": true,
-      "evidencia": "Antigüedad de la última ingesta por fuente: denue: 49.7 días (máx. 365); denue_afluencia: 38.4 días (máx. 365); marco_geo: 38.4 días (máx. 365); sniim: 2.3 días (máx. 7); sniim_tortilla: 0.0 días (máx. 7)"
+      "evidencia": "Antigüedad de la última ingesta por fuente: denue: 50.3 días (máx. 365); denue_afluencia: 39.1 días (máx. 365); marco_geo: 39.1 días (máx. 365); sniim: 0.0 días (máx. 7); sniim_tortilla: 0.7 días (máx. 7)"
     },
     {
       "caracteristica": "Accesibilidad",
@@ -80,7 +80,7 @@
       "valor": 1.1,
       "umbral": "<= 25",
       "cumple": true,
-      "evidencia": "1.10 MB para 4,905 filas (223 bytes por fila)."
+      "evidencia": "1.10 MB para 4,906 filas (223 bytes por fila)."
     },
     {
       "caracteristica": "Precisión",
@@ -98,7 +98,7 @@
       "valor": 100.0,
       "umbral": ">= 100",
       "cumple": true,
-      "evidencia": "4,813 de 4,813 filas de oro apuntan a bronce (directo o vía derivado_de); 21 de 21 archivos de bronce con SHA-256 íntegro."
+      "evidencia": "4,814 de 4,814 filas de oro apuntan a bronce (directo o vía derivado_de); 21 de 21 archivos de bronce con SHA-256 íntegro."
     },
     {
       "caracteristica": "Comprensibilidad",
@@ -134,7 +134,7 @@
       "valor": 100.0,
       "umbral": ">= 100",
       "cumple": true,
-      "evidencia": "76 de 76 archivos de bronce con .meta.json y SHA-256: oro se reconstruye desde bronce con `python -m pipeline.ejecutar`; respaldos con scripts/respaldo.py."
+      "evidencia": "77 de 77 archivos de bronce con .meta.json y SHA-256: oro se reconstruye desde bronce con `python -m pipeline.ejecutar`; respaldos con scripts/respaldo.py."
     }
   ]
 }

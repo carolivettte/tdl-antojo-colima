@@ -161,3 +161,5 @@ inicio_utc,fin_utc,fuente,modo,estado,registros,duracion_s,mensaje
 2026-12-28T16:29:56.934604+00:00,2026-12-28T16:29:57.730352+00:00,sniim_tortilla,diaria,ok,11,0.8,"sin cambios: igual a sniim_tortilla_diario_20261224T211620Z.csv, no se escribio bronce"
 2026-12-29T00:37:10.383697+00:00,2026-12-29T00:37:28.906221+00:00,sniim,diaria,ok,16,18.5,"sin cambios: igual a sniim_diario_20261226T162957Z.csv, no se escribio bronce"
 2026-12-29T00:37:28.906362+00:00,2026-12-29T00:37:29.576294+00:00,sniim_tortilla,diaria,ok,12,0.7,
+2026-12-29T16:29:52.877765+00:00,2026-12-29T16:30:15.235079+00:00,sniim,diaria,ok,24,22.4,
+2026-12-29T16:30:15.235209+00:00,2026-12-29T16:30:15.962598+00:00,sniim_tortilla,diaria,ok,12,0.7,"sin cambios: igual a sniim_tortilla_diario_20261229T003729Z.csv, no se escribio bronce"

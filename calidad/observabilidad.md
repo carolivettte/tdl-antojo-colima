@@ -1,11 +1,11 @@
 # Observabilidad de datos
 
-Generado por `python -m scripts.observabilidad` el 2026-12-29 00:37 UTC, después de cada captura. **5 de 5 pilares sanos.**
+Generado por `python -m scripts.observabilidad` el 2026-12-29 16:30 UTC, después de cada captura. **5 de 5 pilares sanos.**
 
 | Pilar | Estado | Qué se midió |
 |---|---|---|
-| Frescura | 🟢 | Último dato nuevo del SNIIM hace 2.34 días (alerta si pasan más de 5) |
-| Volumen | 🟢 | La última captura con datos nuevos trajo 16 filas; mediana 16 (alerta fuera de 0.5× a 2×) |
+| Frescura | 🟢 | Último dato nuevo del SNIIM hace 0.0 días (alerta si pasan más de 5) |
+| Volumen | 🟢 | La última captura con datos nuevos trajo 24 filas; mediana 16 (alerta fuera de 0.5× a 2×) |
 | Esquema | 🟢 | Columnas faltantes: ninguna; nuevas: ninguna |
 | Distribución | 🟢 | Cambio mensual de precio con z robusto > 3.5: ninguno |
 | Linaje | 🟢 | 21 de 21 archivos de bronce íntegros |

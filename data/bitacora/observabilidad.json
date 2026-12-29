@@ -1,16 +1,16 @@
 {
-  "evaluado_utc": "2026-12-29T00:37:36+00:00",
+  "evaluado_utc": "2026-12-29T16:30:21+00:00",
   "sanos": 5,
   "frescura": {
-    "ultimo_dato_nuevo_utc": "2026-12-26T16:29:57.653478+00:00",
-    "dias": 2.34,
+    "ultimo_dato_nuevo_utc": "2026-12-29T16:30:15.232738+00:00",
+    "dias": 0.0,
     "umbral_dias": 5,
     "ok": true
   },
   "volumen": {
-    "ultima_captura": 16,
+    "ultima_captura": 24,
     "mediana": 16.0,
-    "relacion": 1.0,
+    "relacion": 1.5,
     "ok": true
   },
   "esquema": {
