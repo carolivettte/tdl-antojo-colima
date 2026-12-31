@@ -1,5 +1,5 @@
 modelo,mae,rmse,mape,aic,detalle,elegido,derivado_de
-Holt-Winters,14.285,16.716,10.739,547.356,,True,indice_costo_taco
-SES,14.226,17.039,11.022,531.362,,False,indice_costo_taco
-Holt,14.228,17.04,11.024,537.305,,False,indice_costo_taco
-ARIMA,14.308,17.094,11.113,518.139,"orden (2, 1, 0)",False,indice_costo_taco
+Holt-Winters,14.524,17.158,10.856,547.356,,True,indice_costo_taco
+SES,14.465,17.474,11.139,531.362,,False,indice_costo_taco
+Holt,14.466,17.475,11.141,537.305,,False,indice_costo_taco
+ARIMA,14.546,17.523,11.231,518.139,"orden (2, 1, 0)",False,indice_costo_taco

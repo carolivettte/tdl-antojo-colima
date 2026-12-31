@@ -14,9 +14,9 @@ Filas: **8**
 | `tipo` | str | Subcategoría: fruta, verdura o chile. | chile |
 | `canasta` | str | Categoría: canasta del tipo de negocio al que pertenece (taquera). | taquera |
 | `producto_sniim` | str | Nombre original del producto en el SNIIM (resolución de nombres). | Chile Jalapeño - Primera |
-| `archivos_bronce` | str | Linaje: archivos de data/bronce de los que sale la fila (separados por ;). | sniim_diario_20261113T215740Z.csv;sniim_diario_20261117T232942Z.csv;sniim_diario_20261120T223919Z.csv;sniim_diario_20261124T163009Z.csv;sniim_diario_20261127T163009Z.csv;sniim_diario_20261201T163007Z.csv;sniim_diario_20261204T163010Z.csv;sniim_diario_20261208T163004Z.csv;sniim_diario_20261211T163005Z.csv;sniim_diario_20261215T163007Z.csv;sniim_diario_20261218T163006Z.csv;sniim_diario_20261222T163007Z.csv;sniim_diario_20261224T163002Z.csv;sniim_diario_20261229T163015Z.csv;sniim_diario_20261230T172716Z.csv;sniim_historico_20261109T080451Z.csv |
+| `archivos_bronce` | str | Linaje: archivos de data/bronce de los que sale la fila (separados por ;). | sniim_diario_20261113T215740Z.csv;sniim_diario_20261117T232942Z.csv;sniim_diario_20261120T223919Z.csv;sniim_diario_20261124T163009Z.csv;sniim_diario_20261127T163009Z.csv;sniim_diario_20261201T163007Z.csv;sniim_diario_20261204T163010Z.csv;sniim_diario_20261208T163004Z.csv;sniim_diario_20261211T163005Z.csv;sniim_diario_20261215T163007Z.csv;sniim_diario_20261218T163006Z.csv;sniim_diario_20261222T163007Z.csv;sniim_diario_20261224T163002Z.csv;sniim_diario_20261229T163015Z.csv;sniim_diario_20261231T162959Z.csv;sniim_historico_20261109T080451Z.csv |
 | `ingesta_min` | str | Linaje: primera fecha de ingesta (UTC) de los registros de bronce usados. | 2026-11-09T08:04:51Z |
-| `ingesta_max` | str | Linaje: última fecha de ingesta (UTC) de los registros de bronce usados. | 2026-12-30T17:27:16Z |
+| `ingesta_max` | str | Linaje: última fecha de ingesta (UTC) de los registros de bronce usados. | 2026-12-31T16:29:59Z |
 
 ## `dim_municipio.csv`
 
@@ -243,8 +243,8 @@ Filas: **84**
 | `mes` | str | Mes aaaa-mm. | 2020-04 |
 | `valor` | str | Índice observado o pronosticado. | 90.85 |
 | `tipo` | str | observado o pronostico. | observado |
-| `li_95` | str | Límite inferior del intervalo de 95 %. | 138.87 |
-| `ls_95` | str | Límite superior del intervalo de 95 %. | 179.9 |
+| `li_95` | str | Límite inferior del intervalo de 95 %. | 141.63 |
+| `ls_95` | str | Límite superior del intervalo de 95 %. | 182.7 |
 | `modelo` | str | Modelo elegido. | Holt-Winters |
 | `derivado_de` | str | Linaje: tabla de oro de la que se deriva (hereda su archivos_bronce). | indice_costo_taco |
 
@@ -257,9 +257,9 @@ Filas: **4**
 | Columna | Tipo | Descripción | Ejemplo |
 |---|---|---|---|
 | `modelo` | str | SES, Holt, Holt-Winters o ARIMA. | Holt-Winters |
-| `mae` | str | Error absoluto medio. | 14.285 |
-| `rmse` | str | Raíz del error cuadrático medio. | 16.716 |
-| `mape` | str | Error porcentual absoluto medio. | 10.739 |
+| `mae` | str | Error absoluto medio. | 14.524 |
+| `rmse` | str | Raíz del error cuadrático medio. | 17.158 |
+| `mape` | str | Error porcentual absoluto medio. | 10.856 |
 | `aic` | str | Criterio de información de Akaike. | 547.356 |
 | `detalle` | str | Orden del ARIMA. | orden (2, 1, 0) |
 | `elegido` | str | True en el de menor RMSE. | True |

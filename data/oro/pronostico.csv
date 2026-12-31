@@ -79,7 +79,7 @@ mes,valor,tipo,li_95,ls_95,modelo,derivado_de
 2026-09,117.24,observado,,,Holt-Winters,indice_costo_taco
 2026-10,113.82,observado,,,Holt-Winters,indice_costo_taco
 2026-11,159.72,observado,,,Holt-Winters,indice_costo_taco
-2026-12,163.11,observado,,,Holt-Winters,indice_costo_taco
-2027-01,159.39,pronostico,138.87,179.9,Holt-Winters,indice_costo_taco
-2027-02,146.69,pronostico,117.67,175.7,Holt-Winters,indice_costo_taco
-2027-03,150.31,pronostico,114.77,185.84,Holt-Winters,indice_costo_taco
+2026-12,165.97,observado,,,Holt-Winters,indice_costo_taco
+2027-01,162.16,pronostico,141.63,182.7,Holt-Winters,indice_costo_taco
+2027-02,149.42,pronostico,120.38,178.46,Holt-Winters,indice_costo_taco
+2027-03,152.92,pronostico,117.35,188.49,Holt-Winters,indice_costo_taco
