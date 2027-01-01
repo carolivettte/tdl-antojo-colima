@@ -1,5 +1,5 @@
 {
-  "calculado_utc": "2027-01-01T16:30:18+00:00",
+  "calculado_utc": "2027-01-01T22:13:27+00:00",
   "resultados": [
     {
       "caracteristica": "Exactitud",
@@ -44,7 +44,7 @@
       "valor": 100.0,
       "umbral": ">= 100",
       "cumple": true,
-      "evidencia": "Antigüedad de la última ingesta por fuente: denue: 53.3 días (máx. 365); denue_afluencia: 42.1 días (máx. 365); marco_geo: 42.1 días (máx. 365); sniim: 0.0 días (máx. 7); sniim_tortilla: 0.8 días (máx. 7)"
+      "evidencia": "Antigüedad de la última ingesta por fuente: denue: 53.6 días (máx. 365); denue_afluencia: 42.3 días (máx. 365); marco_geo: 42.3 días (máx. 365); sniim: 0.2 días (máx. 7); sniim_tortilla: 1.0 días (máx. 7)"
     },
     {
       "caracteristica": "Accesibilidad",
